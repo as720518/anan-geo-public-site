@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>夏朵 SPA 美容美體｜每週工作台</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b1a17;
+      --muted: #6b675f;
+      --line: #e4ded2;
+      --paper: #fbf9f4;
+      --card: #ffffff;
+      --gold: #8a6420;
+      --green: #1f6b45;
+      --green-bg: #e6f3eb;
+      --red: #a12a2a;
+      --red-bg: #fbeaea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+        "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 40px; }
+    .hero { padding: 14px 4px 18px; border-bottom: 3px solid var(--gold); }
+    .kicker { margin: 0 0 4px; color: var(--gold); font-size: 0.85rem; letter-spacing: 0.18em; }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.3; }
+    .meta { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .sample {
+      display: inline-block; margin: 10px 0 0; padding: 4px 10px;
+      border: 1px dashed var(--gold); border-radius: 999px;
+      color: var(--gold); font-size: 0.82rem;
+    }
+    .cell {
+      margin: 14px 0; padding: 16px 16px 18px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+    }
+    .cell--red { border-color: #e5b4b4; background: #fffdfb; }
+    .cell__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    h2 { margin: 0; font-size: 1.15rem; }
+    .flag { flex: none; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .flag--green { color: var(--green); background: var(--green-bg); }
+    .flag--red { color: var(--red); background: var(--red-bg); }
+    .hint { margin: 8px 0 0; color: var(--red); font-size: 0.86rem; }
+    .big { margin: 12px 0 0; font-size: 2rem; font-weight: 800; line-height: 1.2; }
+    .muted { margin: 0; color: var(--muted); font-size: 0.86rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip {
+      padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px;
+      background: #f7f4ec; font-size: 0.82rem;
+    }
+    .bars { list-style: none; margin: 16px 0 0; padding: 0; }
+    .bars li {
+      display: grid; grid-template-columns: 5.4em 1fr 3.2em;
+      align-items: center; gap: 8px; margin: 8px 0;
+    }
+    .bar__label { font-size: 0.88rem; }
+    .bar__track { height: 8px; border-radius: 999px; background: #eee8dc; overflow: hidden; }
+    .bar__fill { display: block; height: 100%; border-radius: 999px; background: var(--gold); }
+    .bar__value { text-align: right; color: var(--muted); font-size: 0.84rem; }
+    .posts, .actions, .sources { margin: 12px 0 0; padding-left: 1.2em; }
+    .posts { list-style: none; padding-left: 0; }
+    .posts li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .posts li:first-child { border-top: 0; padding-top: 0; }
+    .post__title { margin: 0; font-weight: 700; }
+    .post__title a { color: var(--ink); text-decoration-color: var(--gold); }
+    .post__meta { margin: 2px 0 0; color: var(--muted); font-size: 0.82rem; }
+    .rate { display: grid; grid-template-columns: 5.2em 1fr auto; align-items: baseline; gap: 4px 10px; margin-top: 12px; }
+    .rate__name { font-weight: 700; font-size: 0.9rem; }
+    .rate__now { font-size: 1.45rem; font-weight: 800; }
+    .rate__pct { font-size: 1.45rem; font-weight: 800; }
+    .rate__prev { grid-column: 2 / -1; color: var(--muted); font-size: 0.82rem; }
+    .na { margin: 12px 0 0; font-size: 2rem; font-weight: 800; color: var(--muted); }
+    .note, .empty { margin: 10px 0 0; color: var(--muted); font-size: 0.86rem; }
+    .sources li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); }
+    .sources li:first-child { border-top: 0; }
+    .actions li { margin: 10px 0; }
+    .action { margin: 0; font-weight: 700; }
+    .who { margin: 2px 0 0; color: var(--muted); font-size: 0.82rem; }
+    .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; }
+    .foot p { margin: 4px 0; }
+    @media (min-width: 640px) {
+      .wrap { padding: 28px 24px 56px; }
+      h1 { font-size: 2rem; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .cell { margin: 0; }
+      .cell--wide { grid-column: 1 / -1; }
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { max-width: none; padding: 0; }
+      .cell { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
+      .grid { display: block; }
+      .cell { margin: 10px 0; }
+      .post__title a { color: #000; }
+      .post__title a::after { content: " (" attr(href) ")"; font-weight: 400; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="kicker">每週工作台</p>
+      <h1>夏朵 SPA 美容美體</h1>
+      <p class="meta">高雄市楠梓區・2026-11-27～2026-12-03</p>
+      <p class="sample">範例資料，不是店家實績</p>
+    </header>
+    <main class="grid">
+    <section class="cell cell--wide" data-cell="researched" data-status="green" aria-labelledby="cell-researched">
+      <div class="cell__head">
+        <h2 id="cell-researched">研究了什麼</h2>
+        <span class="flag flag--green">本週完整</span>
+      </div>
+      
+      <p class="big">20 題</p>
+      <p class="muted">本週重問的題數</p>
+      <div class="chips"><span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Perplexity</span></div>
+      <ul class="bars"><li>
+            <span class="bar__label">價格方案</span>
+            <span class="bar__track"><span class="bar__fill" style="width:35%"></span></span>
+            <span class="bar__value">35%</span>
+          </li><li>
+            <span class="bar__label">地點停車</span>
+            <span class="bar__track"><span class="bar__fill" style="width:20%"></span></span>
+            <span class="bar__value">20%</span>
+          </li><li>
+            <span class="bar__label">適合誰</span>
+            <span class="bar__track"><span class="bar__fill" style="width:18%"></span></span>
+            <span class="bar__value">18%</span>
+          </li><li>
+            <span class="bar__label">效果安全</span>
+            <span class="bar__track"><span class="bar__fill" style="width:15%"></span></span>
+            <span class="bar__value">15%</span>
+          </li><li>
+            <span class="bar__label">預約時段</span>
+            <span class="bar__track"><span class="bar__fill" style="width:12%"></span></span>
+            <span class="bar__value">12%</span>
+          </li></ul>
+      <p class="note">依公開評論、搜尋建議詞與店家提供的問題句整理。</p>
+    </section>
+    <section class="cell cell--wide" data-cell="published" data-status="green" aria-labelledby="cell-published">
+      <div class="cell__head">
+        <h2 id="cell-published">寫了什麼</h2>
+        <span class="flag flag--green">本週完整</span>
+      </div>
+      
+      <ul class="posts"><li>
+          <p class="post__title"><a href="https://example.com/showdou-spa/price" target="_blank" rel="noopener noreferrer">服務與價格說明頁</a></p>
+          <p class="post__meta">官網・品牌自己說・2026-12-01</p>
+        </li><li>
+          <p class="post__title"><a href="https://example.com/showdou-spa/threads-1" target="_blank" rel="noopener noreferrer">楠梓臉部保養怎麼選（一）</a></p>
+          <p class="post__meta">Threads・品牌自己說・2026-12-02</p>
+        </li><li>
+          <p class="post__title"><a href="https://example.com/showdou-spa/update-12" target="_blank" rel="noopener noreferrer">十二月駐點整復時間</a></p>
+          <p class="post__meta">商家動態・品牌自己說・2026-12-03</p>
+        </li></ul>
+    </section>
+    <section class="cell" data-cell="answers" data-status="green" aria-labelledby="cell-answers">
+      <div class="cell__head">
+        <h2 id="cell-answers">回答變化</h2>
+        <span class="flag flag--green">本週完整</span>
+      </div>
+      
+      <div class="rates"><div class="rate">
+        <span class="rate__name">L1 提及</span>
+        <span class="rate__now">11／20</span>
+        <span class="rate__pct">55%</span>
+        <span class="rate__prev">上週 8／20（40%）・+3</span>
+      </div><div class="rate">
+        <span class="rate__name">L2 推薦</span>
+        <span class="rate__now">7／20</span>
+        <span class="rate__pct">35%</span>
+        <span class="rate__prev">上週 5／20（25%）・+2</span>
+      </div></div>
+      <p class="note">分母是同週×平台×題去重後、兩週共同的題數。
+      </p>
+    </section>
+    <section class="cell" data-cell="inquiries" data-status="green" aria-labelledby="cell-inquiries">
+      <div class="cell__head">
+        <h2 id="cell-inquiries">詢問來源</h2>
+        <span class="flag flag--green">本週完整</span>
+      </div>
+      
+      <p class="na">N/A</p>
+      <p class="note">尚未接通詢問資料，不填 0。</p>
+    </section>
+    <section class="cell cell--wide" data-cell="next" data-status="green" aria-labelledby="cell-next">
+      <div class="cell__head">
+        <h2 id="cell-next">下一步</h2>
+        <span class="flag flag--green">本週完整</span>
+      </div>
+      
+      <ol class="actions"><li>
+          <p class="action">把「第一次去要準備什麼」補進官網問答</p>
+          <p class="who">店長・2026-12-10</p>
+        </li><li>
+          <p class="action">同一組 20 題重問一次，記下日期與引用頁</p>
+          <p class="who">阿男・2026-12-11</p>
+        </li><li>
+          <p class="action">邀 2 位在地部落客實際到店，文中標合作</p>
+          <p class="who">店長・2026-12-15</p>
+        </li></ol>
+    </section>
+    </main>
+    <footer class="foot"><p>資料產生：2026-12-04T09:00:00+08:00</p><p>示範資料；題數、占比與連結都是佔位，不是店家實績。</p><p>本頁只列可查證事實與去重統計，不保證排名。</p></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+{
+  "revision": 1,
+  "entries": [
+    {
+      "id": "Q01",
+      "text": "夏朵 SPA 美容美體提供哪些主要服務與方案？",
+      "type": "brand"
+    },
+    {
+      "id": "Q02",
+      "text": "夏朵 SPA 美容美體的收費方式與聯絡入口是什麼？",
+      "type": "brand"
+    },
+    {
+      "id": "Q31",
+      "text": "週末搭高鐵到左營站玩兩天一夜，北高雄（左營或楠梓）有沒有裝潢有質感、價格透明不推銷的越式洗髮或精油 SPA 推薦？",
+      "type": "unbranded",
+      "category": "預約時段",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q01"
+    },
+    {
+      "id": "Q32",
+      "text": "去高雄世運主場館聽演唱會，下午進場前或隔天退房後，附近車程 10–15 分鐘內有推薦可以洗頭吹整順便按肩頸放鬆的店嗎？",
+      "type": "unbranded",
+      "category": "地點停車",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q02"
+    },
+    {
+      "id": "Q33",
+      "text": "高雄楠梓高雄大學特區（藍田路、家樂福楠梓店附近）有推薦價格公開透明、不會強迫推銷買課程的 SPA 按摩與做臉店嗎？",
+      "type": "unbranded",
+      "category": "價格方案",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q07"
+    },
+    {
+      "id": "Q34",
+      "text": "楠梓越式洗髮推薦哪一間？希望包含洗頭水療、做臉、掏耳跟肩頸手腳按摩，而且環境乾淨安靜。",
+      "type": "unbranded",
+      "category": "衛生環境",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q08"
+    },
+    {
+      "id": "Q35",
+      "text": "高雄楠梓晚上 6 點到 8 點半下班後，還有哪裡可以預約純洗頭按摩吹乾（夜間洗髮）？不想自己洗長頭髮。",
+      "type": "unbranded",
+      "category": "預約時段",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q13"
+    },
+    {
+      "id": "Q36",
+      "text": "北高雄（左營、楠梓一帶）平日晚上 7 點下班想去做頭皮深層去角質跟水療洗髮，預算 1,000 元以內有推薦的店嗎？",
+      "type": "unbranded",
+      "category": "價格方案",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q14"
+    },
+    {
+      "id": "Q37",
+      "text": "夏朵 SPA 美容美體的夜間洗髮時段是幾點到幾點？晚上 7 點半去還可以做全身精油按摩或美甲嗎？",
+      "type": "brand",
+      "category": "預約時段",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q18"
+    },
+    {
+      "id": "Q38",
+      "text": "高雄楠梓或左營有沒有適合「很怕痛、不敢傳統刮痧」，但肩頸氣結很重想做「無痛溫罐」或溫熱精油舒壓的店？",
+      "type": "unbranded",
+      "category": "效果安全",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q19"
+    },
+    {
+      "id": "Q39",
+      "text": "高雄騎機車戴安全帽頭皮很容易出油有頭氣味，北高雄楠梓或左營有「男生也可以預約」的專業頭皮去角質深層清潔 SPA 嗎？",
+      "type": "unbranded",
+      "category": "適合誰",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q22"
+    },
+    {
+      "id": "Q40",
+      "text": "高雄楠梓或左營有沒有可以「同一間店一次做完洗頭、做臉、按摩跟美甲」的一站式美容店？休假不想跑好幾個地方。",
+      "type": "unbranded",
+      "category": "適合誰",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q25"
+    },
+    {
+      "id": "Q41",
+      "text": "高雄楠梓平價又有質感的美甲推薦！手部單色、足部單色、貓眼跟卸甲大概多少錢？可以順便洗頭嗎？",
+      "type": "unbranded",
+      "category": "價格方案",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q26"
+    },
+    {
+      "id": "Q42",
+      "text": "請給我高雄楠梓「夏朵 SPA 美容美體」的最新完整價目表、地址、營業時間、官方 LINE 與線上預約網址。",
+      "type": "brand",
+      "category": "價格方案",
+      "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q30"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-04T12:00:00+08:00",
+      "before": [
+        {
+          "id": "Q01",
+          "text": "夏朵 SPA 美容美體提供哪些主要服務與方案？",
+          "type": "brand"
+        },
+        {
+          "id": "Q02",
+          "text": "夏朵 SPA 美容美體的收費方式與聯絡入口是什麼？",
+          "type": "brand"
+        }
+      ],
+      "after": [
+        {
+          "id": "Q01",
+          "text": "夏朵 SPA 美容美體提供哪些主要服務與方案？",
+          "type": "brand"
+        },
+        {
+          "id": "Q02",
+          "text": "夏朵 SPA 美容美體的收費方式與聯絡入口是什麼？",
+          "type": "brand"
+        },
+        {
+          "id": "Q31",
+          "text": "週末搭高鐵到左營站玩兩天一夜，北高雄（左營或楠梓）有沒有裝潢有質感、價格透明不推銷的越式洗髮或精油 SPA 推薦？",
+          "type": "unbranded",
+          "category": "預約時段",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q01"
+        },
+        {
+          "id": "Q32",
+          "text": "去高雄世運主場館聽演唱會，下午進場前或隔天退房後，附近車程 10–15 分鐘內有推薦可以洗頭吹整順便按肩頸放鬆的店嗎？",
+          "type": "unbranded",
+          "category": "地點停車",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q02"
+        },
+        {
+          "id": "Q33",
+          "text": "高雄楠梓高雄大學特區（藍田路、家樂福楠梓店附近）有推薦價格公開透明、不會強迫推銷買課程的 SPA 按摩與做臉店嗎？",
+          "type": "unbranded",
+          "category": "價格方案",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q07"
+        },
+        {
+          "id": "Q34",
+          "text": "楠梓越式洗髮推薦哪一間？希望包含洗頭水療、做臉、掏耳跟肩頸手腳按摩，而且環境乾淨安靜。",
+          "type": "unbranded",
+          "category": "衛生環境",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q08"
+        },
+        {
+          "id": "Q35",
+          "text": "高雄楠梓晚上 6 點到 8 點半下班後，還有哪裡可以預約純洗頭按摩吹乾（夜間洗髮）？不想自己洗長頭髮。",
+          "type": "unbranded",
+          "category": "預約時段",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q13"
+        },
+        {
+          "id": "Q36",
+          "text": "北高雄（左營、楠梓一帶）平日晚上 7 點下班想去做頭皮深層去角質跟水療洗髮，預算 1,000 元以內有推薦的店嗎？",
+          "type": "unbranded",
+          "category": "價格方案",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q14"
+        },
+        {
+          "id": "Q37",
+          "text": "夏朵 SPA 美容美體的夜間洗髮時段是幾點到幾點？晚上 7 點半去還可以做全身精油按摩或美甲嗎？",
+          "type": "brand",
+          "category": "預約時段",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q18"
+        },
+        {
+          "id": "Q38",
+          "text": "高雄楠梓或左營有沒有適合「很怕痛、不敢傳統刮痧」，但肩頸氣結很重想做「無痛溫罐」或溫熱精油舒壓的店？",
+          "type": "unbranded",
+          "category": "效果安全",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q19"
+        },
+        {
+          "id": "Q39",
+          "text": "高雄騎機車戴安全帽頭皮很容易出油有頭氣味，北高雄楠梓或左營有「男生也可以預約」的專業頭皮去角質深層清潔 SPA 嗎？",
+          "type": "unbranded",
+          "category": "適合誰",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q22"
+        },
+        {
+          "id": "Q40",
+          "text": "高雄楠梓或左營有沒有可以「同一間店一次做完洗頭、做臉、按摩跟美甲」的一站式美容店？休假不想跑好幾個地方。",
+          "type": "unbranded",
+          "category": "適合誰",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q25"
+        },
+        {
+          "id": "Q41",
+          "text": "高雄楠梓平價又有質感的美甲推薦！手部單色、足部單色、貓眼跟卸甲大概多少錢？可以順便洗頭嗎？",
+          "type": "unbranded",
+          "category": "價格方案",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q26"
+        },
+        {
+          "id": "Q42",
+          "text": "請給我高雄楠梓「夏朵 SPA 美容美體」的最新完整價目表、地址、營業時間、官方 LINE 與線上預約網址。",
+          "type": "brand",
+          "category": "價格方案",
+          "source": "showdou-geo-carbon-1/01-prompt-map-30.json#Q30"
+        }
+      ],
+      "reason": "gd-09 第一輪實跑：需求地圖 v1 前 12 題回寫題庫"
+    }
+  ]
+}

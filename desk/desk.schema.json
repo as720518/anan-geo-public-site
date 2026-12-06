@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anangeo.com/desk/desk.schema.json",
+  "title": "店家 GEO 工作台 desk.json",
+  "description": "每週一頁工作台的固定資料形狀。五格固定順序：研究了什麼、寫了什麼、回答變化、詢問來源、下一步。",
+  "type": "object",
+  "required": ["schema_version", "tenant", "cells"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "description": "契約版本；欄位不相容時才升版。"
+    },
+    "sample": {
+      "type": "boolean",
+      "description": "true 表示範例或測試資料，數字與連結為佔位，不可當成店家實績。"
+    },
+    "tenant": {
+      "$ref": "#/$defs/tenant"
+    },
+    "cells": {
+      "type": "object",
+      "required": ["researched", "published", "answers", "inquiries", "next"],
+      "additionalProperties": false,
+      "properties": {
+        "researched": { "$ref": "#/$defs/researched" },
+        "published": { "$ref": "#/$defs/published" },
+        "answers": { "$ref": "#/$defs/answers" },
+        "inquiries": { "$ref": "#/$defs/inquiries" },
+        "next": { "$ref": "#/$defs/next" }
+      }
+    }
+  },
+  "$defs": {
+    "tenant": {
+      "type": "object",
+      "required": ["slug", "name", "district", "generated_at", "period"],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "對齊 relay tenants.slug，也是 desk/<tenant>/ 的資料夾名。"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "district": { "type": "string", "minLength": 1, "description": "例：高雄市楠梓區。" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "period": {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "string", "format": "date" },
+            "end": { "type": "string", "format": "date" }
+          }
+        },
+        "source_note": { "type": "string" }
+      }
+    },
+    "researched": {
+      "type": "object",
+      "required": ["label", "question_count", "platforms", "top_needs"],
+      "properties": {
+        "label": { "const": "研究了什麼" },
+        "question_count": { "type": "integer", "minimum": 1, "description": "本週實際重問的題數。" },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "本週實測的回答平台。"
+        },
+        "top_needs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["category", "share"],
+            "properties": {
+              "category": { "type": "string", "minLength": 1 },
+              "share": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          },
+          "description": "需求地圖前 5 類與占比；合計不可超過 100。"
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "published": {
+      "type": "object",
+      "required": ["label", "items"],
+      "properties": {
+        "label": { "const": "寫了什麼" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["channel", "title", "url", "source_type"],
+            "properties": {
+              "channel": { "type": "string", "minLength": 1, "description": "官網／Threads／商家動態／媒體／邀訪。" },
+              "title": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+              "source_type": {
+                "enum": ["品牌自己說", "媒體說", "專家達人說", "客人說", "品牌方揭露"]
+              },
+              "platform": {
+                "enum": ["website", "threads", "facebook", "instagram", "x", "linkedin", "gbp"],
+                "description": "台帳平台鍵；同平台多篇合併成一列。"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "同平台合併後的篇數。"
+              },
+              "published_at": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    },
+    "rate": {
+      "type": "object",
+      "required": ["current", "previous", "of"],
+      "properties": {
+        "current": { "type": "integer", "minimum": 0 },
+        "previous": { "type": "integer", "minimum": 0 },
+        "of": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "required": ["label", "dedupe_rule"],
+      "properties": {
+        "label": { "const": "回答變化" },
+        "status": { "enum": ["ok", "na"], "description": "缺監測資料時為 na，整格顯示 N/A。" },
+        "l1_mention": { "$ref": "#/$defs/rate", "description": "L1 提及：本週與上週，分母為同週×平台×題去重後的共同題數。" },
+        "l2_recommend": { "$ref": "#/$defs/rate", "description": "L2 推薦：本週與上週，同一去重規則。" },
+        "dedupe_rule": { "type": "string", "minLength": 1, "description": "例：同週×平台×題去重。" },
+        "note": { "type": "string", "description": "缺資料原因或只比共同題目的說明。" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "na" } }, "required": ["status"] },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["l1_mention"] },
+                { "required": ["l2_recommend"] }
+              ]
+            }
+          },
+          "else": { "required": ["l1_mention", "l2_recommend"] }
+        }
+      ]
+    },
+    "inquiries": {
+      "type": "object",
+      "required": ["label", "status"],
+      "properties": {
+        "label": { "const": "詢問來源" },
+        "status": {
+          "enum": ["connected", "na"],
+          "description": "connected＝有接詢問資料；na＝未接通，頁面顯示 N/A，不填 0。"
+        },
+        "count_30d": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "近 30 天去重詢問數；status=na 時留空或 null。"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "count"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "description": "自報來源明細；合計要等於 count_30d。status=na 時不列。"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": { "status": { "const": "connected" } },
+          "required": ["status", "count_30d", "sources"]
+        },
+        {
+          "properties": {
+            "status": { "const": "na" },
+            "count_30d": { "type": ["integer", "null"] }
+          },
+          "required": ["status"]
+        }
+      ]
+    },
+    "next": {
+      "type": "object",
+      "required": ["label", "actions"],
+      "properties": {
+        "label": { "const": "下一步" },
+        "actions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["action", "owner", "due"],
+            "properties": {
+              "action": { "type": "string", "minLength": 1 },
+              "owner": { "type": "string", "minLength": 1 },
+              "due": { "type": "string", "format": "date" }
+            }
+          },
+          "description": "剛好 3 條，每條寫誰做、何時。"
+        }
+      }
+    }
+  }
+}

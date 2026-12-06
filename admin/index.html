@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
   <!-- 登入鎖屏視圖 -->
   <main id="login-view" class="login-shell" aria-label="後台管理員登入">
     <section class="login-card">
@@ -97,6 +98,7 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <button type="button" id="tour-open-btn" class="tour-open-btn" aria-label="開啟新手教學">❓ 教學</button>
           <button type="button" id="refresh-btn" class="icon-btn" aria-label="重新整理資料" title="重新整理">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
@@ -133,6 +135,22 @@
 
       <!-- 分頁 1：總覽 -->
       <section id="tab-overview" class="tab-panel" data-tab-panel="overview">
+        <!-- geo-share-1：分享我的網頁卡片（後台首頁最上方） -->
+        <div id="share-links-card" class="card stack-sm share-links-card">
+          <div class="card-head">
+            <h2>🔗 分享我的網頁</h2>
+            <span class="tag-brass">公開站</span>
+          </div>
+          <p class="muted-text share-links-note">
+            你分享的連結不用綁定；合夥人分享的連結會自動帶他的推薦碼。
+          </p>
+          <div id="share-links-list" class="share-links-list"></div>
+          <div class="share-link-manual" hidden>
+            <span class="field-label">複製失敗，已為您選取連結文字，請手動複製：</span>
+            <input class="share-link-manual-input" type="text" readonly aria-label="分享連結文字">
+          </div>
+        </div>
+
         <!-- 雲端總覽戰績卡（對接 GET /api/admin/overview-summary，免開本機掌握最新戰績） -->
         <div id="cloud-summary-card" class="card stack-sm cloud-summary-card">
           <div class="card-head">
@@ -272,6 +290,22 @@
               placeholder="例如：林小美顧問／高雄特約夥伴"
             >
           </label>
+        </div>
+
+        <!-- geo-share-1：合夥人分享我的網頁（合夥人工作台最上方，連結自動帶他的推薦碼） -->
+        <div id="share-links-card-partner" class="card stack-sm share-links-card">
+          <div class="card-head">
+            <h2>🔗 分享我的網頁</h2>
+            <span class="tag-brass">公開站</span>
+          </div>
+          <p class="muted-text share-links-note">
+            你分享的連結不用綁定；合夥人分享的連結會自動帶他的推薦碼。
+          </p>
+          <div id="share-links-list-partner" class="share-links-list"></div>
+          <div class="share-link-manual" hidden>
+            <span class="field-label">複製失敗，已為您選取連結文字，請手動複製：</span>
+            <input class="share-link-manual-input" type="text" readonly aria-label="分享連結文字">
+          </div>
         </div>
 
         <!-- 工作區子分頁切換（站長與合夥人皆可用：健檢 PK / 方案分潤試算） -->
@@ -461,7 +495,7 @@
             <div class="calc-cost-row">
               <label class="field" style="flex:1 1 180px;">
                 <span class="field-label">必要實支金額（NT$，例：獨立網域年費）</span>
-                <input id="calc-direct-cost" type="number" min="0" max="50000" step="50" inputmode="numeric" value="400">
+                <input id="calc-direct-cost" type="number" min="0" max="50000" step="50" inputmode="numeric" value="0">
               </label>
               <button type="button" id="calc-cost-reset" class="ghost-mini calc-cost-reset">恢復方案預設</button>
             </div>
@@ -477,18 +511,18 @@
             <div class="calc-summary-grid">
               <article class="calc-stat-card calc-stat-client">
                 <span class="calc-stat-label">客戶實付金額</span>
-                <strong id="calc-out-client" class="calc-stat-value mono">NT$25,000</strong>
-                <span id="calc-out-client-sub" class="calc-stat-sub">原價 NT$25,000</span>
+                <strong id="calc-out-client" class="calc-stat-value mono">NT$18,000</strong>
+                <span id="calc-out-client-sub" class="calc-stat-sub">標準原價 NT$18,000</span>
               </article>
               <article class="calc-stat-card calc-stat-partner">
-                <span class="calc-stat-label">合夥人分潤金額</span>
-                <strong id="calc-out-partner" class="calc-stat-value mono">NT$6,150</strong>
-                <span id="calc-out-partner-sub" class="calc-stat-sub">分潤比例 25%</span>
+                <span class="calc-stat-label">合夥人回饋金額</span>
+                <strong id="calc-out-partner" class="calc-stat-value mono">NT$1,800</strong>
+                <span id="calc-out-partner-sub" class="calc-stat-sub">單層合夥人 10%</span>
               </article>
               <article class="calc-stat-card calc-stat-anan">
                 <span class="calc-stat-label">阿男實拿淨利</span>
-                <strong id="calc-out-anan" class="calc-stat-value mono">NT$18,450</strong>
-                <span id="calc-out-anan-sub" class="calc-stat-sub">已扣實支 NT$400</span>
+                <strong id="calc-out-anan" class="calc-stat-value mono">NT$16,200</strong>
+                <span id="calc-out-anan-sub" class="calc-stat-sub">已扣實支 NT$0</span>
               </article>
             </div>
 
@@ -521,6 +555,72 @@
           <p class="muted-text" style="margin-bottom:0;">
             寫好標題與摘要就能直接登上官網首頁，也能順手同步到 Threads（脆）；右側／下方會即時預覽首頁卡片長相。
           </p>
+
+          <!-- geo-radar-1：🔎 問題雷達（真實公開提問→寫成解決文章／擬友善回覆；只產生草稿，不會自動發布或留言） -->
+          <div id="geo-radar" class="geo-radar">
+            <div class="gr-head">
+              <h3 class="gr-title">🔎 問題雷達</h3>
+              <span id="gr-usage" class="tag-mono"></span>
+            </div>
+            <p class="gr-hint">收集網路上老闆們真的在問的 GEO／SEO 問題（我們自己改寫過，不存原文、不另外存帳號欄位；Threads 的來源連結本身含作者帳號）。每題可以「寫成解決文章」或「擬一則友善回覆」——都只是草稿，<strong>不會自動發布、不會自動在別人貼文下留言</strong>。</p>
+            <div id="gr-status" class="gr-status" role="status" hidden></div>
+            <h4 class="gr-sub">本週熱門問題</h4>
+            <div id="gr-list" class="gr-list" aria-live="polite"></div>
+
+            <div id="gr-reply-box" class="gr-reply-box" hidden>
+              <label class="field" for="gr-reply-text">
+                <span class="field-label">💬 友善回覆草稿（請自己到原貼文回覆）</span>
+                <textarea id="gr-reply-text" rows="5" maxlength="400"></textarea>
+              </label>
+              <button type="button" id="gr-reply-copy" class="gr-small-btn">📋 複製</button>
+            </div>
+
+            <details class="gr-panel" open>
+              <summary>📎 手動貼網址（PTT、Dcard、Mobile01、Threads 都可以）</summary>
+              <p class="gr-note">我們不會去抓那個網站。請貼網址，再把那則提問的重點複製貼上，我幫你改寫成問題、去重、合併相似的。</p>
+              <label class="field" for="gr-paste-url">
+                <span class="field-label">網址</span>
+                <input id="gr-paste-url" type="url" inputmode="url" maxlength="500" placeholder="https://www.dcard.tw/f/…">
+              </label>
+              <label class="field" for="gr-paste-text">
+                <span class="field-label">提問重點（只用來整理，不會存原文）</span>
+                <textarea id="gr-paste-text" rows="3" maxlength="3000" placeholder="例如：開咖啡店兩年，Google 搜店名都找不到，是哪裡沒做好？"></textarea>
+              </label>
+              <label class="field" for="gr-paste-heat">
+                <span class="field-label">熱度（留言數或按讚數，選填）</span>
+                <input id="gr-paste-heat" type="number" inputmode="numeric" min="0" max="9999" placeholder="0">
+              </label>
+              <button type="button" id="gr-paste-btn" class="gr-big-btn gr-primary">🧹 整理成問題</button>
+            </details>
+
+            <details class="gr-panel">
+              <summary>🧭 關鍵字與 Threads 自動搜尋</summary>
+              <p class="gr-note">每天早上 9 點會用這些關鍵字搜一次 Threads 公開貼文（官方 API，次數控制在官方上限內）。權限還沒開通時只會顯示「未開通」，請先用手動貼網址。</p>
+              <div id="gr-keywords" class="gr-keywords"></div>
+              <div class="gr-kw-row">
+                <input id="gr-kw-input" type="text" maxlength="30" placeholder="新增關鍵字，例如：AI 搜尋">
+                <button type="button" id="gr-kw-add" class="gr-small-btn">＋ 加入</button>
+              </div>
+              <button type="button" id="gr-search-btn" class="gr-big-btn">🔎 現在搜一次 Threads</button>
+            </details>
+          </div>
+
+          <!-- geo-writer-1：✨ 文章助手（出題／一句話寫成草稿，只填表單不自動發布） -->
+          <div id="geo-writer" class="geo-writer">
+            <div class="gw-head">
+              <h3 class="gw-title">✨ 文章助手</h3>
+              <span id="gw-usage" class="tag-mono"></span>
+            </div>
+            <p class="gw-hint">不知道寫什麼？按「幫我出題」挑一題。已經有想法？講一句話，我幫你寫成貼文草稿，填進下面的表單讓你改——<strong>不會自動發布</strong>。</p>
+            <button type="button" id="gw-topics-btn" class="gw-big-btn">💡 幫我出題</button>
+            <div id="gw-topics" class="gw-topics" aria-live="polite"></div>
+            <label class="field gw-idea-field" for="gw-idea">
+              <span class="field-label">講一句話（也可以貼上幾句想法）</span>
+              <textarea id="gw-idea" rows="4" maxlength="1000" placeholder="例如：今天幫一間診所查，問 AI「附近推薦哪家」完全沒提到他們，其實是網站寫得 AI 看不懂。"></textarea>
+            </label>
+            <button type="button" id="gw-write-btn" class="gw-big-btn gw-primary">✍️ 幫我寫成貼文</button>
+            <div id="gw-status" class="gw-status" role="status" hidden></div>
+          </div>
 
           <div class="posts-compose-layout">
             <form id="post-create-form" class="stack" autocomplete="off">
@@ -579,6 +679,7 @@
                   <small>勾選後將一併送出至已綁定的 Threads 帳號，未綁定時仍會正常上架官網。</small>
                 </span>
               </label>
+              <div id="post-threads-bytes" class="gw-threads-hint" role="status" hidden></div>
 
               <div id="post-form-error" class="form-error" role="alert" hidden></div>
               <div id="post-form-status" class="notice-banner notice-info" role="status" hidden></div>
@@ -612,6 +713,354 @@
 
           <div id="posts-list-notice" class="notice-banner notice-warn" hidden></div>
           <div id="posts-list" class="record-list"></div>
+        </div>
+      </section>
+
+      <!-- 分頁 6：靈感點／VIP 體驗券／直播密語／簽約合作夥伴／心得審核（嚴格限站長，合夥人隱藏且後端回 403） -->
+      <section id="tab-points" class="tab-panel" data-tab-panel="points" hidden>
+        <div id="points-hub-notice" class="notice-banner notice-warn" hidden></div>
+
+        <!-- 0. 靈感點總覽（wallet-v1：只讀，不能在這裡加點或扣點） -->
+        <div id="pts-totals-card" class="card stack">
+          <div class="card-head">
+            <h2>📊 靈感點總覽</h2>
+            <a class="ghost-mini" href="/wallet/" target="_blank" rel="noopener">開會員錢包頁</a>
+          </div>
+          <div class="kpi-grid pts-totals-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">發出</span>
+              <span id="pts-total-issued" class="kpi-value">—</span>
+              <span id="pts-total-issued-sub" class="kpi-sub">回饋 — ・創作 —</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">已用</span>
+              <span id="pts-total-used" class="kpi-value">—</span>
+              <span id="pts-total-used-sub" class="kpi-sub">回饋 — ・創作 —</span>
+            </div>
+            <div class="kpi-card kpi-highlight">
+              <span class="kpi-label">流通（還在會員手上）</span>
+              <span id="pts-total-circulating" class="kpi-value">—</span>
+              <span id="pts-total-circulating-sub" class="kpi-sub">回饋 — ・創作 —</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">即將到期（30 天內）</span>
+              <span id="pts-total-expiring" class="kpi-value">—</span>
+              <span id="pts-total-expiring-sub" class="kpi-sub">—</span>
+            </div>
+          </div>
+          <p id="pts-totals-note" class="muted-text" style="margin-bottom:0;">這裡只看數字，不能加點或扣點。</p>
+        </div>
+
+        <!-- 1. 一鍵產生 VIP 券號 -->
+        <div class="card stack">
+          <div class="card-head">
+            <h2>🔑 發體驗券</h2>
+            <button type="button" id="points-refresh-btn" class="ghost-mini">🔄 重新整理</button>
+          </div>
+          <p class="muted-text" style="margin-bottom:0;">
+            產生的體驗券號碼只會顯示這一次（系統只存加密後的紀錄），可一鍵複製帶白話問候語直接貼進 LINE 給客人。
+          </p>
+          <form id="pts-voucher-form" class="stack" autocomplete="off">
+            <label class="field">
+              <span class="field-label">體驗券種類（6 種）</span>
+              <select id="pts-voucher-type" name="voucher_type">
+                <option value="song_590_free">🎵 免費兌換 1 首 590 客製完整歌</option>
+                <option value="lyrics_3x">✍️ 免費多寫／重寫 3 次歌詞</option>
+                <option value="geo_trial_14d">🚀 免費開通 GEO 14 天體驗</option>
+                <option value="grant_free_points">🌱 贈送指定任務回饋點</option>
+                <option value="grant_paid_points">💎 贈送指定創作點</option>
+                <option value="namecard_pro_30d">📇 名片專業版 30 天</option>
+              </select>
+            </label>
+            <div class="form-grid">
+              <label id="pts-voucher-points-wrap" class="field" hidden>
+                <span class="field-label">贈送點數（1～10,000）</span>
+                <input id="pts-voucher-points" type="number" min="1" max="10000" value="30">
+              </label>
+              <label class="field">
+                <span class="field-label">有效天數（預設 30 天）</span>
+                <input id="pts-voucher-days" type="number" min="1" max="3650" value="30">
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">領用人備註（選填，會帶入下方問候語）</span>
+              <input id="pts-voucher-note" type="text" maxlength="200" placeholder="例如：送高雄花店林老闆試玩">
+            </label>
+            <div id="pts-voucher-err" class="form-error" role="alert" hidden></div>
+            <button type="submit" id="pts-voucher-submit" class="btn-primary btn-block">🔑 產生體驗券</button>
+          </form>
+
+          <div id="pts-voucher-output" class="stack-sm" hidden>
+            <div class="card-head">
+              <h3>已產生體驗券（號碼只顯示這一次）</h3>
+              <strong id="pts-voucher-raw-code" class="mono"></strong>
+            </div>
+            <pre id="pts-voucher-greeting" class="vip-greeting-preview"></pre>
+            <button type="button" id="pts-voucher-copy-btn" class="btn-primary btn-block">📋 一鍵複製券號＋白話問候語</button>
+          </div>
+
+          <div class="stack-sm">
+            <h3>最近發出的體驗券</h3>
+            <div id="pts-vouchers-list" class="record-list"></div>
+          </div>
+        </div>
+
+        <!-- 2. 設定今日直播密語 -->
+        <div class="card stack">
+          <div class="card-head">
+            <h2>🎙️ 設定今日直播通關密語</h2>
+            <span class="tag-brass">週三／週五直播</span>
+          </div>
+          <form id="pts-passphrase-form" class="stack" autocomplete="off">
+            <label class="field">
+              <span class="field-label">通關密語文字（必填）</span>
+              <input id="pts-lp-keyword" type="text" maxlength="60" placeholder="例如：週五聽故事" required>
+            </label>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">有效時數（預設 4 小時）</span>
+                <input id="pts-lp-hours" type="number" min="1" max="72" value="4">
+              </label>
+              <label class="field">
+                <span class="field-label">點數（預設 15 點）</span>
+                <input id="pts-lp-points" type="number" min="1" max="100" value="15">
+              </label>
+              <label class="field">
+                <span class="field-label">名額上限（預設 200 人）</span>
+                <input id="pts-lp-max" type="number" min="1" max="5000" value="200">
+              </label>
+            </div>
+            <div id="pts-lp-err" class="form-error" role="alert" hidden></div>
+            <button type="submit" id="pts-lp-submit" class="btn-primary btn-block">🎙️ 啟用直播通關密語</button>
+          </form>
+          <div id="pts-passphrases-list" class="record-list"></div>
+        </div>
+
+        <!-- 3. 簽約合作夥伴設定、線下成交登錄與月度分潤 CSV -->
+        <div class="card stack">
+          <div class="card-head">
+            <h2>🤝 簽約合作夥伴與月度分潤對帳</h2>
+            <span class="tag-mono">單層現金分潤</span>
+          </div>
+          <p class="notice-banner notice-info" style="margin:0;">
+            預設分潤比例 10%（1000 bps，站長可調整）。本功能僅適用阿男自有業務（阿男音樂／阿男 GEO）；異業合作店家（如夏朵 SPA）第一階段走既有 <code>?shop=</code> 導客分潤，絕不跨店收受付費點數。
+          </p>
+
+          <form id="pts-partner-form" class="stack" autocomplete="off">
+            <h3>新增／更新簽約合作夥伴</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">夥伴 Email（必填）</span>
+                <input id="pts-partner-email" type="email" placeholder="partner@example.com" required>
+              </label>
+              <label class="field">
+                <span class="field-label">夥伴名稱</span>
+                <input id="pts-partner-name" type="text" maxlength="100" placeholder="例如：高雄林顧問">
+              </label>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">分潤比例（%，預設 10%，可調至 15%～20%）</span>
+                <input id="pts-partner-pct" type="number" min="0" max="50" step="0.5" value="10">
+              </label>
+              <label class="field">
+                <span class="field-label">狀態</span>
+                <select id="pts-partner-status">
+                  <option value="active">啟用中</option>
+                  <option value="suspended">暫停</option>
+                  <option value="none">取消夥伴身分</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">內部對帳聯絡備註（選填）</span>
+              <input id="pts-partner-note" type="text" maxlength="300" placeholder="例如：月底網銀匯款核對">
+            </label>
+            <div id="pts-partner-err" class="form-error" role="alert" hidden></div>
+            <button type="submit" id="pts-partner-submit" class="btn-secondary btn-block">💾 儲存合作夥伴設定</button>
+          </form>
+          <div id="pts-partners-list" class="record-list"></div>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:4px 0;">
+
+          <form id="pts-deal-form" class="stack" autocomplete="off">
+            <h3>線下專案成交登錄（銀行轉帳收款）</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">客戶 Email（必填）</span>
+                <input id="pts-deal-email" type="email" placeholder="client@example.com" required>
+              </label>
+              <label class="field">
+                <span class="field-label">推薦碼／夥伴代碼</span>
+                <input id="pts-deal-ref" type="text" maxlength="64" placeholder="例如：AN8K3M2P">
+              </label>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">專案類型</span>
+                <select id="pts-deal-source">
+                  <option value="geo_audit_3800">GEO 深度健檢（NT$3,800）</option>
+                  <option value="geo_project">GEO 官網改造專案</option>
+                  <option value="music_custom_abcd">真人客製歌曲（A/B/C/D）</option>
+                  <option value="music_arrange">幫我編曲專案</option>
+                  <option value="music_590">590 客製歌曲線下轉帳</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">訂單／單據編號</span>
+                <input id="pts-deal-refno" type="text" maxlength="64" placeholder="例如：GEO-20261127-01">
+              </label>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">實收現金金額（NT$）</span>
+                <input id="pts-deal-gross" type="number" min="1" value="3800" required>
+              </label>
+              <label class="field">
+                <span class="field-label">必要實支扣除（NT$，例：網域費）</span>
+                <input id="pts-deal-cost" type="number" min="0" value="0">
+              </label>
+            </div>
+            <div id="pts-deal-err" class="form-error" role="alert" hidden></div>
+            <button type="submit" id="pts-deal-submit" class="btn-primary btn-block">✅ 登錄線下成交並結算分潤</button>
+          </form>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:4px 0;">
+
+          <div class="stack-sm">
+            <div class="card-head">
+              <h3>月度分潤對帳明細</h3>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input id="pts-comm-month" type="month" style="width:auto;">
+                <a id="pts-comm-csv-btn" class="ghost-mini" href="/api/admin/points/commissions-csv" download>⬇️ 匯出月度 CSV</a>
+              </div>
+            </div>
+            <div id="pts-commissions-list" class="record-list"></div>
+          </div>
+
+          <!-- ref-bind-1：每位夥伴綁了誰、各產品成交與應付分潤 -->
+          <div id="admin-ref-bindings" class="stack-sm">
+            <div class="card-head">
+              <h3>每位夥伴綁了誰、各產品成交與應付分潤</h3>
+              <button type="button" id="ref-bindings-reload" class="ghost-mini">↻ 重新整理</button>
+            </div>
+            <p class="notice-banner notice-info" style="margin:0;">
+              被推薦的客人按過「確認綁定」後，在我們任何產品（阿男音樂、GEO、發文幫手、名片）付款都會算給推薦人。
+              綁定有效 1 年，到期前 30 天會提醒雙方，客人可免費續綁。付款後過 7 天退款期，分潤才會變成「可付」。
+              匯款前要先替夥伴登錄「領款驗證」（手機＋本人銀行帳戶）。
+            </p>
+            <div id="ref-bindings-flagged" class="record-list"></div>
+            <div id="ref-bindings-list" class="record-list"></div>
+          </div>
+        </div>
+
+        <!-- geo-pay-1：線上付款（綠界）— 客製付款單與訂單清單 -->
+        <div class="card stack" id="pay-card">
+          <div class="card-head">
+            <h2>💳 線上付款（綠界）</h2>
+            <button type="button" id="pay-refresh-btn" class="ghost-mini">🔄 重新整理</button>
+          </div>
+          <div id="pay-mode-notice" class="notice-banner notice-warn" hidden></div>
+          <p class="muted-text" style="margin-bottom:0;">
+            客製報價用這裡開「付款單」：填客戶、品項、金額，系統產生客戶專屬付款網址（信用卡／ATM／超商）。金額只存在伺服器，客戶改不了。客戶付款成功後訂單會自動變「已付款」、寄信通知你，有推薦碼的會自動結算推薦。
+          </p>
+          <!-- geo-plans-1：方案線上付款開關（名額滿了就關） -->
+          <div class="stack-sm" id="pay-plans-box">
+            <h3>方案線上付款開關（名額滿了就關）</h3>
+            <p class="muted-text" style="margin:0;">關閉後，首頁那個方案的「線上付款」按鈕會收起來，改顯示「本月名額已滿」，客人也付不了。舊客續費請用下面的付款單，不受開關影響。</p>
+            <div id="pay-plans-list" class="record-list"></div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:4px 0;">
+
+          <form id="pay-invoice-form" class="stack" autocomplete="off">
+            <h3>建立付款單</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">套用方案（每月續費用；選了就不用填品項與金額）</span>
+                <select id="pay-inv-plan">
+                  <option value="">不套用（自己填品項與金額）</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">續費月數（1～12）</span>
+                <input id="pay-inv-months" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+              </label>
+            </div>
+            <p id="pay-inv-plan-hint" class="muted-text" style="margin:0;" hidden></p>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">客戶名稱（必填）</span>
+                <input id="pay-inv-customer" type="text" maxlength="60" placeholder="例如：台南陳老闆" required>
+              </label>
+              <label class="field">
+                <span class="field-label">金額（NT$，必填）</span>
+                <input id="pay-inv-amount" type="number" min="1" max="199999" step="1" inputmode="numeric" placeholder="例如：14200" required>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">品項（必填，客戶付款頁會看到）</span>
+              <input id="pay-inv-item" type="text" maxlength="100" placeholder="例如：小型官網 AI 地基一次改造（健檢折抵後）" required>
+            </label>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">專案類型</span>
+                <select id="pay-inv-source">
+                  <option value="geo_project">GEO 官網改造／客製專案</option>
+                  <option value="geo_audit_3800">GEO 深度健檢</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">付款期限（天，1～60）</span>
+                <input id="pay-inv-days" type="number" min="1" max="60" step="1" value="7">
+              </label>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">客戶 Email（有推薦碼時必填）</span>
+                <input id="pay-inv-email" type="email" maxlength="254" placeholder="client@example.com">
+              </label>
+              <label class="field">
+                <span class="field-label">推薦碼（選填）</span>
+                <input id="pay-inv-ref" type="text" maxlength="32" placeholder="例如：AN8K3M2P">
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">備註（選填，只有你看得到）</span>
+              <input id="pay-inv-note" type="text" maxlength="200">
+            </label>
+            <div id="pay-inv-err" class="form-error" role="alert" hidden></div>
+            <button type="submit" id="pay-inv-submit" class="btn-primary btn-block">🧾 建立付款單並產生付款網址</button>
+          </form>
+
+          <div id="pay-link-box" class="stack-sm" hidden>
+            <h3>客戶專屬付款網址（只顯示這一次）</h3>
+            <p class="muted-text" style="margin:0;">系統只存加密後的紀錄，離開這頁就看不到了。弄丟了可以在下面清單按「重新產生連結」，舊連結會失效。</p>
+            <input id="pay-link-url" type="text" readonly aria-label="客戶專屬付款網址">
+            <div class="record-actions">
+              <button type="button" id="pay-link-copy" class="ghost-mini">📋 複製網址</button>
+              <button type="button" id="pay-link-copy-msg" class="ghost-mini">💬 複製給客戶的 LINE 訊息</button>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:4px 0;">
+
+          <div class="stack-sm">
+            <h3>訂單與付款單清單（最新 200 筆）</h3>
+            <div id="pay-orders-list" class="record-list"></div>
+          </div>
+        </div>
+
+        <!-- 4. 真實心得待審列表與一鍵確認發放 +30 點 -->
+        <div class="card stack">
+          <div class="card-head">
+            <h2>💬 真實心得待審列表（+30 點）</h2>
+            <span class="tag-brass">不看好評壞評</span>
+          </div>
+          <p class="muted-text" style="margin-bottom:0;">
+            不區分好評或壞評、也不區分是否公開，只要確認為真實消費體驗即一鍵發放 +30 點回饋點（絕不獎勵 Google 評論）。
+          </p>
+          <div id="pts-reviews-list" class="record-list"></div>
         </div>
       </section>
 
@@ -688,6 +1137,13 @@
         </svg>
         <span>官網貼文</span>
       </button>
+      <button type="button" class="nav-btn" data-tab="points">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span>靈感點/VIP</span>
+      </button>
       <button type="button" class="nav-btn" data-tab="reports">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -695,7 +1151,7 @@
           <line x1="8" y1="13" x2="16" y2="13"/>
           <line x1="8" y1="17" x2="13" y2="17"/>
         </svg>
-        <span>單頁報告/設定</span>
+        <span>報告設定</span>
       </button>
     </nav>
   </div>
@@ -737,8 +1193,33 @@
   <!-- 輕量回饋氣泡 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- 新手教學：一步一頁，對應底部 6 個分頁（夥伴只顯示健檢步驟） -->
+  <div
+    id="geo-tour"
+    class="geo-tour"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="geo-tour-title"
+    aria-describedby="geo-tour-body"
+    hidden
+  >
+    <div class="geo-tour-panel">
+      <p id="geo-tour-step-count" class="geo-tour-step-count">第 1 步／共 6 步</p>
+      <h2 id="geo-tour-title" class="geo-tour-title">新手教學</h2>
+      <div id="geo-tour-body" class="geo-tour-body"></div>
+      <div class="geo-tour-actions">
+        <button type="button" id="geo-tour-prev" class="geo-tour-btn geo-tour-btn-ghost">上一步</button>
+        <button type="button" id="geo-tour-skip" class="geo-tour-btn geo-tour-btn-ghost">跳過</button>
+        <button type="button" id="geo-tour-next" class="geo-tour-btn geo-tour-btn-primary">下一步</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="/admin/boss-report.js"></script>
   <script type="module" src="/admin/pricing-calc.js"></script>
   <script src="/admin/admin.js" defer></script>
+  <script type="module" src="/admin/geo-writer.js"></script>
+  <script type="module" src="/admin/geo-radar.js"></script>
+  <script src="/announcements.js" defer></script>
 </body>
 </html>

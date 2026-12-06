@@ -3,7 +3,13 @@ wrangler.jsonc
 functions/
 scripts/
 docs/
+test/
+desk/
+.wrangler/
 *.bak-*
+結果-*
+判定-*
+計畫-*
 .git
 .gitignore
 README.md

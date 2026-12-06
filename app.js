@@ -2,6 +2,23 @@
 (() => {
   "use strict";
 
+  // geo-articles-1：文章已獨立成頁。首頁舊錨點（#relay-updates、#relay-<id>、#prm_<id>）有人分享過 → 導到新網址
+  (function redirectLegacyArticleHash() {
+    try {
+      const pathName = window.location.pathname;
+      if (pathName !== "/" && pathName !== "/index.html") return;
+      const hash = decodeURIComponent(window.location.hash || "");
+      if (hash === "#relay-updates") {
+        window.location.replace("/articles/");
+        return;
+      }
+      const m = hash.match(/^#(?:relay-)?(prm_[A-Za-z0-9_-]{4,64})$/);
+      if (m) window.location.replace(`/articles/${m[1]}/`);
+    } catch {
+      // 解析失敗就留在首頁
+    }
+  })();
+
   const QUIZ_LAYERS = [
     { id: "access", name: "第 1 關｜訪問層", total: 3, advice: "先打通第 1 關：確認介紹與價格都是文字版、網站沒有擋掉搜尋引擎，並關閉殘留的舊測試站。" },
     { id: "orientation", name: "第 2 關｜定向層", total: 3, advice: "先補第 2 關：整理乾淨的公開頁面目錄、固定正式網址與核心頁面導覽名片。" },
@@ -139,6 +156,78 @@
   ];
 
   const LEAD_UNLOCK_STORAGE_KEY = "anangeo_lead_unlocked_v1";
+  const REF_ATTRIBUTION_STORAGE_KEY = "anangeo_ref_code_v1";
+  const REF_CODE_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;
+  const REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+  // geo-pay-1：線上付款按鈕預設隱藏，伺服器回報已開放（online_available）才顯示
+  function revealOnlinePayButtons() {
+    const buttons = document.querySelectorAll("[data-pay-online]");
+    if (!buttons.length || typeof fetch !== "function") return;
+    // geo-plans-1：一次問所有方案；每顆按鈕只在「它那個方案」開放時顯示，名額滿的顯示候補說明
+    fetch("/api/pay/plans", { credentials: "same-origin" })
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((data) => {
+        if (!data || !data.ok || !Array.isArray(data.plans)) return;
+        const byId = {};
+        data.plans.forEach((p) => {
+          byId[p.id] = p;
+        });
+        buttons.forEach((btn) => {
+          const plan = byId[btn.getAttribute("data-pay-plan") || "entry-audit"];
+          if (plan && plan.online_available === true) btn.hidden = false;
+        });
+        document.querySelectorAll("[data-pay-closed]").forEach((el) => {
+          const plan = byId[el.getAttribute("data-pay-closed")];
+          if (plan && plan.closed === true) el.hidden = false;
+        });
+      })
+      .catch(() => {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", revealOnlinePayButtons);
+  } else {
+    revealOnlinePayButtons();
+  }
+
+  function syncUrlRefAttribution() {
+    let refCode = "";
+    try {
+      const sp = new URLSearchParams(window.location.search || "");
+      const fromUrl = String(sp.get("ref") || "").trim().toUpperCase();
+      if (fromUrl && REF_CODE_RE.test(fromUrl)) {
+        refCode = fromUrl;
+        window.localStorage?.setItem(
+          REF_ATTRIBUTION_STORAGE_KEY,
+          JSON.stringify({ refCode, savedAt: Date.now() })
+        );
+        document.cookie = `anangeo_ref=${encodeURIComponent(refCode)}; Path=/; Max-Age=${30 * 86400}; SameSite=Lax`;
+        // 非同步通報後端記錄推薦來源
+        fetch("/api/points/ref", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ref_code: refCode }),
+        }).catch(() => {});
+        return refCode;
+      }
+      const raw = window.localStorage?.getItem(REF_ATTRIBUTION_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          typeof parsed.refCode === "string" &&
+          REF_CODE_RE.test(parsed.refCode) &&
+          Number.isFinite(parsed.savedAt) &&
+          Date.now() - parsed.savedAt <= REF_TTL_MS
+        ) {
+          return parsed.refCode;
+        }
+      }
+    } catch {
+      // 無痕模式略過
+    }
+    return refCode;
+  }
 
   function readSessionUnlock() {
     try {
@@ -151,11 +240,58 @@
     }
   }
 
-  function saveSessionUnlock(email) {
+  // geo-mail-1-fx1：重新整理後仍記得信有沒有寄出，才能繼續顯示「請看促銷內容」提醒
+  function readSessionMail() {
+    try {
+      const parsed = JSON.parse(window.sessionStorage?.getItem(LEAD_UNLOCK_STORAGE_KEY) || "null");
+      const sent = Boolean(parsed && parsed.mailSent === true);
+      return { sent, hint: sent && typeof parsed.mailHint === "string" ? parsed.mailHint : "" };
+    } catch {
+      return { sent: false, hint: "" };
+    }
+  }
+
+  // geo-mail-1：報告信「看完整報告」連結（?report=網址&vs=對手）。只把網址填好並展開明細，由客人自己按檢查。
+  // geo-home-live-1：新首頁／導流頁「免費 10 秒健檢」表單帶 ?url= 連到 /all/#live-check 時自動填入並立即初檢。
+  function applyReportLinkFromUrl() {
+    try {
+      const sp = new URLSearchParams(window.location.search || "");
+      const report = String(sp.get("report") || "").trim();
+      const vs = String(sp.get("vs") || "").trim();
+      const input = el("live-check-url");
+      const compInput = el("live-competitor-url");
+      if (report && /^https?:\/\//i.test(report) && report.length <= 2048) {
+        if (!input) return;
+        input.value = report;
+        if (compInput && /^https?:\/\//i.test(vs) && vs.length <= 2048) compInput.value = vs;
+        state.leadUnlocked = true;
+        setLiveStatus("網址已經幫你填好，按「開始免費初檢」就能看完整報告。", "idle");
+        return;
+      }
+      const rawUrlParam = String(sp.get("url") || "").trim();
+      if (rawUrlParam && rawUrlParam.length <= 2048 && input) {
+        const normalizedUrl = /^https?:\/\//i.test(rawUrlParam) ? rawUrlParam : `https://${rawUrlParam}`;
+        if (/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(normalizedUrl)) {
+          input.value = normalizedUrl;
+          runLiveCheck(normalizedUrl, "");
+        }
+      }
+    } catch {
+      // 網址參數異常時略過，維持原本畫面
+    }
+  }
+
+  function saveSessionUnlock(email, mailSent = false, mailHint = "") {
     try {
       window.sessionStorage?.setItem(
         LEAD_UNLOCK_STORAGE_KEY,
-        JSON.stringify({ unlocked: true, email, unlockedAt: new Date().toISOString() })
+        JSON.stringify({
+          unlocked: true,
+          email,
+          unlockedAt: new Date().toISOString(),
+          mailSent: mailSent === true,
+          mailHint: mailSent === true ? mailHint : "",
+        })
       );
     } catch {
       // 無痕模式或停用 sessionStorage 時安全略過
@@ -188,6 +324,7 @@
     "faq-preview": "guides",
   };
 
+  const savedMail = readSessionMail();
   const state = {
     caseData: null,
     activeCategory: "tools",
@@ -202,6 +339,8 @@
     leadSubmitting: false,
     leadUnlocked: readSessionUnlock(),
     lastLeadMessage: "",
+    lastLeadMailSent: savedMail.sent,
+    lastLeadMailHint: savedMail.hint,
     lastLiveReport: null,
     lastCompetitorReport: null,
     activeLineIndustry: "marketing",
@@ -619,6 +758,11 @@
           unlockedMsg.textContent =
             state.lastLeadMessage ||
             "本次瀏覽已自動記住解鎖狀態，可直接檢視完整三項紅綠燈明細與白話修復建議。";
+        }
+        const mailHint = el("live-unlocked-mail-hint");
+        if (mailHint) {
+          if (state.lastLeadMailHint) mailHint.textContent = state.lastLeadMailHint;
+          mailHint.hidden = !state.lastLeadMailSent;
         }
       }
       if (pkBreakdown) {
@@ -1245,6 +1389,7 @@
 
     const email = String(emailInput?.value || "").trim();
     const consent = Boolean(consentInput?.checked);
+    const shopName = String(el("live-lead-shop")?.value || "").trim();
 
     if (!state.lastLiveReport) {
       setLeadStatus("請先執行一次免費初檢，再解鎖完整報告。", "error");
@@ -1274,12 +1419,14 @@
       const payload = {
         email,
         consent: true,
+        shop_name: shopName,
         target_url: state.lastLiveReport.target_url,
         competitor_url: state.lastCompetitorReport?.target_url || "",
         score: state.lastLiveReport.score,
         competitor_score: state.lastCompetitorReport ? state.lastCompetitorReport.score : null,
         report: compactReportForLead(state.lastLiveReport),
         competitor_report: compactReportForLead(state.lastCompetitorReport),
+        ...(state.refCode ? { ref_code: state.refCode } : {}),
       };
 
       const resp = await fetch("/api/lead", {
@@ -1304,12 +1451,14 @@
       }
 
       state.leadUnlocked = true;
+      state.lastLeadMailSent = data.mail_sent === true;
+      state.lastLeadMailHint = typeof data.mail_hint === "string" ? data.mail_hint : "";
       state.lastLeadMessage =
         data.message ||
         (data.mail_sent
           ? "完整報告已解鎖並寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約深度健檢。"
           : "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約完整 20 題與 9 維度健檢。");
-      saveSessionUnlock(email);
+      saveSessionUnlock(email, state.lastLeadMailSent, state.lastLeadMailHint);
 
       const metaNote = el("live-meta-note");
       if (metaNote && state.lastLiveReport?.checks) {
@@ -1543,6 +1692,8 @@
         runLiveCheck(input.value, chosenCompetitor);
       });
     }
+
+    applyReportLinkFromUrl();
 
     const leadForm = el("live-lead-form");
     if (leadForm) {
@@ -1829,7 +1980,7 @@
       };
     });
 
-    let tier = "地基待補強｜AI 目前幾乎看不見你";
+    let tier = "地基待補強｜先挑 3 個小地方補，一步一步來";
     let tierClass = "pill-coral";
     if (score >= 11) {
       tier = "已具實戰水準｜可轉入長期固定題庫追蹤";
@@ -2924,10 +3075,217 @@
     renderLineQuestionHelper(state.activeLineIndustry);
   }
 
+  function bindPointsPublicRedeem() {
+    state.refCode = syncUrlRefAttribution();
+    const refBadge = el("points-ref-badge");
+    if (refBadge && state.refCode) {
+      refBadge.textContent = `已記錄好友推薦來源（${state.refCode}）`;
+      refBadge.hidden = false;
+    }
+
+    const emailInput = el("points-pk-email");
+    const sendOtpBtn = el("points-send-otp-btn");
+    const otpInput = el("points-otp-input");
+    const verifyOtpBtn = el("points-verify-otp-btn");
+    const checkBtn = el("points-check-balance-btn");
+    const balStatus = el("points-balance-status");
+    const pkForm = el("points-pk-form");
+    const pkCompInput = el("points-pk-comp-urls");
+    const pkSubmitBtn = el("points-pk-submit-btn");
+    const pkStatus = el("points-pk-status");
+    const pkResult = el("points-pk-result");
+
+    if (sendOtpBtn && emailInput && balStatus) {
+      sendOtpBtn.addEventListener("click", async () => {
+        const email = String(emailInput.value || "").trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          balStatus.textContent = "請先輸入正確的 Email 信箱。";
+          return;
+        }
+        sendOtpBtn.disabled = true;
+        balStatus.textContent = "寄送 6 碼信箱驗證碼中…";
+        try {
+          const resp = await fetch("/api/points/otp/request", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email,
+              ...(state.refCode ? { ref_code: state.refCode } : {}),
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data?.ok) {
+            balStatus.textContent = data?.error || "寄送驗證碼失敗，請稍後再試。";
+            return;
+          }
+          balStatus.textContent = data.message || "已寄出 6 位數驗證碼，請查收信箱並輸入完成驗證。";
+        } catch {
+          balStatus.textContent = "寄送驗證碼連線異常，請稍後再試。";
+        } finally {
+          sendOtpBtn.disabled = false;
+        }
+      });
+    }
+
+    if (verifyOtpBtn && emailInput && otpInput && balStatus) {
+      verifyOtpBtn.addEventListener("click", async () => {
+        const email = String(emailInput.value || "").trim();
+        const otpCode = String(otpInput.value || "").trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          balStatus.textContent = "請先輸入正確的 Email 信箱。";
+          return;
+        }
+        if (!/^\d{6}$/.test(otpCode)) {
+          balStatus.textContent = "請輸入信箱收到的 6 位數字驗證碼。";
+          return;
+        }
+        verifyOtpBtn.disabled = true;
+        balStatus.textContent = "驗證信箱並讀取靈感點餘額中…";
+        try {
+          const resp = await fetch("/api/points/otp/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, otp_code: otpCode }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data?.ok) {
+            balStatus.textContent = data?.error || "驗證碼不正確或已過期，請重新確認。";
+            return;
+          }
+          state.pointsSessionToken = data.session_token || "";
+          if (checkBtn) checkBtn.hidden = false;
+          balStatus.textContent = data.message || `驗證完成！目前共有 ${Number(data.total_points || 0)} 點靈感點。`;
+        } catch {
+          balStatus.textContent = "驗證連線異常，請稍後再試。";
+        } finally {
+          verifyOtpBtn.disabled = false;
+        }
+      });
+    }
+
+    if (checkBtn && emailInput && balStatus) {
+      checkBtn.addEventListener("click", async () => {
+        const email = String(emailInput.value || "").trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          balStatus.textContent = "請先輸入正確的 Email 信箱。";
+          return;
+        }
+        checkBtn.disabled = true;
+        balStatus.textContent = "查詢靈感點餘額中…";
+        try {
+          const headers = {};
+          if (state.pointsSessionToken) headers["X-Points-Session"] = state.pointsSessionToken;
+          const resp = await fetch(`/api/points/balance?email=${encodeURIComponent(email)}`, {
+            method: "GET",
+            headers,
+            cache: "no-store",
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data?.ok) {
+            balStatus.textContent = data?.error || "請先完成 6 碼信箱驗證碼認證後再查詢餘額。";
+            return;
+          }
+          balStatus.textContent = data.message || `目前共有 ${Number(data.total_points || 0)} 點靈感點。`;
+        } catch {
+          balStatus.textContent = "查詢餘額連線異常，請稍後再試。";
+        } finally {
+          checkBtn.disabled = false;
+        }
+      });
+    }
+
+    if (pkForm && emailInput && pkStatus && pkResult) {
+      pkForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const email = String(emailInput.value || "").trim();
+        const targetUrl = String(el("live-check-url")?.value || state.lastLiveReport?.target_url || "").trim();
+        const extraComps = String(pkCompInput?.value || "")
+          .split(/[,\n\r]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const fallbackComp = String(el("live-competitor-url")?.value || state.lastCompetitorReport?.target_url || "").trim();
+        const competitorUrls = extraComps.length > 0 ? extraComps : fallbackComp ? [fallbackComp] : [];
+
+        if (!email) {
+          pkStatus.textContent = "請輸入已綁定靈感點的 Email。";
+          return;
+        }
+        if (!state.pointsSessionToken && !/^\d{6}$/.test(String(otpInput?.value || "").trim())) {
+          pkStatus.textContent = "請先點「寄送 6 碼驗證碼」並完成信箱驗證，再兌換對手進階比對。";
+          return;
+        }
+        if (!targetUrl) {
+          pkStatus.textContent = "請先在上方填寫「我的官網網址」。";
+          return;
+        }
+        if (competitorUrls.length === 0) {
+          pkStatus.textContent = "請填寫至少 1 個同行對手網址（最多 3 個）。";
+          return;
+        }
+
+        if (pkSubmitBtn) {
+          pkSubmitBtn.disabled = true;
+          pkSubmitBtn.textContent = "扣點並比對中…";
+        }
+        pkStatus.textContent = "正在驗證靈感點並掃描對手網站結構…";
+        pkResult.hidden = true;
+        clearNode(pkResult);
+
+        try {
+          const reqHeaders = { "Content-Type": "application/json" };
+          if (state.pointsSessionToken) reqHeaders["X-Points-Session"] = state.pointsSessionToken;
+          const inlineOtp = !state.pointsSessionToken ? String(otpInput?.value || "").trim() : "";
+          const resp = await fetch("/api/points/redeem-pk", {
+            method: "POST",
+            headers: reqHeaders,
+            body: JSON.stringify({
+              email,
+              target_url: targetUrl,
+              competitor_urls: competitorUrls.slice(0, 3),
+              ...(inlineOtp ? { otp_code: inlineOtp } : {}),
+              ...(state.refCode ? { ref_code: state.refCode } : {}),
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data?.ok) {
+            pkStatus.textContent = data?.error || "兌換未成功，請確認餘額或網址格式後再試。";
+            return;
+          }
+          pkStatus.textContent = `${data.message || "已完成進階比對！"}（剩餘 ${Number(data.balance?.total_points ?? 0)} 點）`;
+          const comps = Array.isArray(data.comparison?.competitors) ? data.comparison.competitors : [];
+          comps.forEach((c) => {
+            const box = document.createElement("div");
+            box.className = "check-light-card";
+            const h4 = document.createElement("h4");
+            const diffText = c.diff >= 0 ? `我方領先 +${c.diff} 分` : `我方落後 ${Math.abs(c.diff)} 分`;
+            h4.textContent = `對手 ${getHostLabel(c.target_url)}（${c.score} 分｜${diffText}）`;
+            const ul = document.createElement("ul");
+            (Array.isArray(c.priority_gaps) ? c.priority_gaps : []).forEach((g) => {
+              const li = document.createElement("li");
+              li.textContent = g;
+              ul.appendChild(li);
+            });
+            box.append(h4, ul);
+            pkResult.appendChild(box);
+          });
+          pkResult.hidden = comps.length === 0;
+        } catch {
+          pkStatus.textContent = "連線至點數比對服務失敗，請稍後再試。";
+        } finally {
+          if (pkSubmitBtn) {
+            pkSubmitBtn.disabled = false;
+            pkSubmitBtn.textContent = "用 20 點兌換對手進階比對";
+          }
+        }
+      });
+    }
+  }
+
   async function init() {
     bindInteractions();
+    bindPointsPublicRedeem();
     try {
-      const resp = await fetch("./data/case-cccnan.json", { cache: "no-store" });
+      const resp = await fetch("/data/case-cccnan.json", { cache: "no-store" });
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }

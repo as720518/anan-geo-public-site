@@ -1,0 +1,303 @@
+{
+  "tenant": "showdou-spa",
+  "brand": "夏朵 SPA 美容美體",
+  "date": "2026-12-02",
+  "platform": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "source": "GEO每週監測/raw/run-2026-12-02.json",
+  "note": "只留 12 題的判讀欄位；不含回答全文與個人資料。同一輪多份原始檔依序編為 run 1、run 2。",
+  "entries": [
+    {
+      "id": "Q01",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q01",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q02",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q02",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q07",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q07",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q08",
+      "run": 1,
+      "ok": true,
+      "mentioned": true,
+      "rank": 3,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "recommendation",
+      "fact_errors": []
+    },
+    {
+      "id": "Q08",
+      "run": 2,
+      "ok": true,
+      "mentioned": true,
+      "rank": 3,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "recommendation",
+      "fact_errors": []
+    },
+    {
+      "id": "Q13",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q13",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q14",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q14",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q18",
+      "run": 1,
+      "ok": true,
+      "mentioned": true,
+      "rank": 1,
+      "branded_prompt": true,
+      "own_site_cited": false,
+      "tier": "mention",
+      "fact_errors": [
+        {
+          "field": "夜間洗髮時段",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "run": 2,
+      "ok": true,
+      "mentioned": true,
+      "rank": 1,
+      "branded_prompt": true,
+      "own_site_cited": false,
+      "tier": "mention",
+      "fact_errors": [
+        {
+          "field": "夜間洗髮時段",
+          "severity": "error"
+        },
+        {
+          "field": "預約方式",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "run": 1,
+      "ok": true,
+      "mentioned": true,
+      "rank": 2,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "recommendation",
+      "fact_errors": []
+    },
+    {
+      "id": "Q19",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q22",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q22",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q25",
+      "run": 1,
+      "ok": true,
+      "mentioned": true,
+      "rank": 2,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "mention",
+      "fact_errors": [
+        {
+          "field": "夜間洗髮時段",
+          "severity": "error"
+        },
+        {
+          "field": "預約方式",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q26",
+      "run": 1,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q26",
+      "run": 2,
+      "ok": true,
+      "mentioned": false,
+      "rank": null,
+      "branded_prompt": false,
+      "own_site_cited": false,
+      "tier": "none",
+      "fact_errors": []
+    },
+    {
+      "id": "Q30",
+      "run": 1,
+      "ok": true,
+      "mentioned": true,
+      "rank": 1,
+      "branded_prompt": true,
+      "own_site_cited": false,
+      "tier": "mention",
+      "fact_errors": [
+        {
+          "field": "預約方式",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "run": 2,
+      "ok": true,
+      "mentioned": true,
+      "rank": 1,
+      "branded_prompt": true,
+      "own_site_cited": false,
+      "tier": "mention",
+      "fact_errors": []
+    }
+  ]
+}

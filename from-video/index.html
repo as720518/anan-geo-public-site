@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>實測證據與免費 10 秒健檢｜阿男 GEO 實戰工坊</title>
+  <meta name="description" content="不畫大餅、先看真實改站前後抽測證據：1,298 筆跨平台實測原答、0/22 到 50% 露出紀錄與免費 10 秒官網健檢。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anangeo.com/from-video/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="阿男 GEO 實戰工坊 RSS" href="https://anangeo.com/rss.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="阿男 GEO 實戰工坊">
+  <meta property="og:title" content="實測證據與免費 10 秒健檢｜阿男 GEO 實戰工坊">
+  <meta property="og:description" content="改站前後真實抽測對照（0/22 → 50% 露出，1,298 筆原答），免費 10 秒測你的官網得幾分。">
+  <meta property="og:url" content="https://anangeo.com/from-video/">
+  <meta property="og:image" content="https://anangeo.com/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* ==========================================================================
+       阿男 GEO 實戰工坊 — /from-video/（版面 B：證據優先・短影音導流落地頁）
+       ========================================================================== */
+    :root {
+      --bg-canvas: #0b1117;
+      --bg-alt: #101820;
+      --bg-surface: #141f29;
+      --bg-elevated: #1a2734;
+      --border-subtle: #253646;
+      --border-strong: #354b5f;
+
+      --ink-primary: #ecf1f6;
+      --ink-secondary: #a8b7c6;
+      --ink-muted: #7f91a3;
+
+      --accent-brass: #d9a74a;
+      --accent-brass-soft: rgba(217, 167, 74, 0.14);
+      --accent-teal: #34b399;
+      --accent-teal-soft: rgba(52, 179, 153, 0.14);
+      --accent-coral: #e26d5a;
+      --accent-coral-soft: rgba(226, 109, 90, 0.14);
+
+      --font-display: "Songti TC", "STSong", "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --font-sans: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg-canvas); color: var(--ink-primary); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      background:
+        radial-gradient(circle at 85% 4%, rgba(52, 179, 153, 0.10), transparent 34%),
+        radial-gradient(circle at 12% 0%, rgba(217, 167, 74, 0.08), transparent 30%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-brass); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-primary); }
+    .brand:hover { text-decoration: none; }
+    .brand strong { font-size: 15px; display: block; line-height: 1.25; }
+    .brand small { font-size: 11.5px; color: var(--ink-muted); display: block; line-height: 1.3; }
+    .badge-verified {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-teal-soft);
+      border: 1px solid rgba(52, 179, 153, 0.4);
+      color: var(--accent-teal);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero { padding: 28px 0 30px; border-bottom: 1px solid var(--border-subtle); }
+    .hero-eyebrow { margin: 0 0 9px; font-size: 12.5px; color: var(--accent-teal); font-weight: 700; }
+    .hero h1 { margin: 0 0 10px; font-family: var(--font-display); font-size: 27px; line-height: 1.34; color: var(--ink-primary); }
+    .hero-lede { margin: 0 0 18px; font-size: 14.5px; color: var(--ink-secondary); }
+
+    .evidence-card {
+      padding: 15px;
+      margin-bottom: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+    }
+    .evidence-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .evidence-head strong { color: var(--ink-primary); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .compare-cell { padding: 11px; border-radius: 10px; }
+    .compare-cell.before { background: var(--accent-coral-soft); border: 1px solid rgba(226, 109, 90, 0.35); }
+    .compare-cell.after { background: var(--accent-teal-soft); border: 1px solid rgba(52, 179, 153, 0.4); }
+    .cell-tag { display: block; font-size: 11.5px; color: var(--ink-secondary); margin-bottom: 3px; }
+    .compare-cell strong { display: block; font-size: 21px; line-height: 1.2; margin-bottom: 4px; }
+    .compare-cell.before strong { color: var(--accent-coral); }
+    .compare-cell.after strong { color: var(--accent-teal); }
+    .compare-cell p { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.44; }
+    .evidence-foot { margin: 9px 0 0; font-size: 11.5px; color: var(--ink-muted); }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-brass);
+      color: #0b1117;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.05); }
+
+    /* Sections */
+    .section { padding: 28px 0; border-bottom: 1px solid var(--border-subtle); }
+    .section-alt { background: var(--bg-alt); }
+    .sec-title { margin: 0 0 6px; font-family: var(--font-display); font-size: 21px; line-height: 1.35; }
+    .sec-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-secondary); }
+
+    .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 13px; }
+    .metric-box {
+      padding: 11px 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .metric-box strong { display: block; font-size: 17px; color: var(--accent-brass); margin-bottom: 2px; }
+    .metric-box span { font-size: 11.5px; color: var(--ink-muted); }
+
+    .qa-proof {
+      padding: 13px 15px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .qa-q { margin: 0 0 6px; font-weight: 700; color: var(--ink-primary); }
+    .qa-line { margin: 4px 0; color: var(--ink-secondary); }
+    .qa-line b.bad { color: var(--accent-coral); }
+    .qa-line b.good { color: var(--accent-teal); }
+
+    .inline-check {
+      padding: 15px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+    }
+    .inline-check label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; color: var(--ink-primary); }
+    .inline-row { display: flex; gap: 8px; }
+    .inline-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 14.5px;
+    }
+    .inline-submit {
+      padding: 0 16px;
+      min-height: 46px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent-brass);
+      color: #0b1117;
+      font-weight: 800;
+      font-size: 14.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Plans */
+    .cards-3 { display: flex; flex-direction: column; gap: 11px; }
+    .plan-card { padding: 15px 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 13px; }
+    .plan-card.featured {
+      border-color: var(--accent-teal);
+      background: linear-gradient(180deg, rgba(52, 179, 153, 0.09), var(--bg-surface) 52%);
+    }
+    .plan-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+    .plan-header h3 { margin: 0; font-size: 17px; color: var(--ink-primary); }
+    .plan-cost { font-size: 19px; font-weight: 800; color: var(--accent-brass); white-space: nowrap; }
+    .plan-cost small { font-size: 12px; font-weight: 500; color: var(--ink-secondary); }
+    .plan-body { margin: 0 0 9px; font-size: 13.5px; color: var(--ink-secondary); }
+    .plan-cta { font-size: 13.5px; font-weight: 700; color: var(--accent-brass); }
+
+    .all-plans { margin-top: 11px; background: var(--bg-alt); border: 1px solid var(--border-strong); border-radius: 11px; }
+    .all-plans summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .all-plans summary::-webkit-details-marker { display: none; }
+    .all-plans summary em { font-style: normal; font-size: 12px; color: var(--accent-brass); }
+    .all-plans-list { padding: 0 15px 13px; border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--ink-secondary); }
+    .all-plans-list div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+    .boundary-note {
+      margin: 11px 0 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--accent-coral-soft);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    /* Link Rows */
+    .link-rows {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      font-size: 14px;
+      gap: 10px;
+    }
+    .link-row:last-child { border-bottom: none; }
+    .link-row span { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+
+    /* Official Slim Footer */
+    .site-footer {
+      padding: 20px 0 24px;
+      background: var(--bg-canvas);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .site-footer .container { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 20px; }
+    .site-footer .footer-brand { display: block; font-size: 14px; color: var(--ink-primary); margin-bottom: 4px; }
+    .site-footer .footer-note { margin: 0 0 6px; font-size: 12px; line-height: 1.55; color: var(--ink-secondary); }
+    .site-footer .footer-updated { margin: 0 0 10px; font-size: 12.5px; color: var(--accent-teal); font-weight: 600; }
+    .site-footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .site-footer .footer-links a { font-size: 12px; color: var(--ink-secondary); }
+    .site-footer .footer-legal {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .site-footer .footer-legal a { color: var(--ink-secondary); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://anangeo.com/from-video/",
+    "name": "實測證據與免費 10 秒健檢｜阿男 GEO 實戰工坊",
+    "inLanguage": "zh-Hant",
+    "dateModified": "2026-12-02T12:00:00+08:00"
+  }
+  </script>
+</head>
+<body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+          <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+        </svg>
+        <span>
+          <strong>阿男 GEO 實戰工坊</strong>
+          <small>每題開無痕新視窗・原答留證</small>
+        </span>
+      </a>
+      <span class="badge-verified mono">1,298 筆實測</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第 1 屏：證據優先首屏 -->
+    <section class="hero" id="top">
+      <div class="shell">
+        <p class="hero-eyebrow">不畫大餅・先看真實改站前後回答</p>
+        <h1>讓 ChatGPT 與 Google 點名你的店、說對價錢。</h1>
+        <p class="hero-lede">
+          很多小店官網明明改價了，搜尋卻還在背舊價或找不到人。我們用可核對的實測證據幫你修好。
+        </p>
+
+        <div class="evidence-card" aria-label="1 號案例改站前後對照">
+          <div class="evidence-head">
+            <strong>單一案例｜阿男音樂改站抽測對照</strong>
+            <span class="mono">0/22 → 50%</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-cell before">
+              <span class="cell-tag">改站前（未提店名）</span>
+              <strong class="mono">0 / 22</strong>
+              <p>完全沒出現，還報錯舊價與舊流程。</p>
+            </div>
+            <div class="compare-cell after">
+              <span class="cell-tag">改站後（特定題組抽測）</span>
+              <strong class="mono">50% 露出</strong>
+              <p>ChatGPT 與 Perplexity 抽測主動點名推薦。</p>
+            </div>
+          </div>
+          <p class="evidence-foot">註：單一品牌特定題組抽測結果，各店成效依產業與題目不同。</p>
+        </div>
+
+        <a class="btn-primary" href="/all/#live-check">免費 10 秒健檢</a>
+      </div>
+    </section>
+
+    <!-- 第 2 屏：三大實測指標 ＋ 真實問答節錄 ＋ 10 秒健檢框 -->
+    <section class="section section-alt" id="audit-tool">
+      <div class="shell">
+        <h2 class="sec-title">公開實測紀錄與免費初檢</h2>
+        <p class="sec-sub">不餵答案、不美化未達標項目，先測你的網站得幾分。</p>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <strong class="mono">1,298 筆</strong>
+            <span>跨平台原答</span>
+          </div>
+          <div class="metric-box">
+            <strong class="mono">41 → 89</strong>
+            <span>網站體檢分</span>
+          </div>
+          <div class="metric-box">
+            <strong class="mono">7 / 7</strong>
+            <span>LINE 抽測答對</span>
+          </div>
+        </div>
+
+        <div class="qa-proof">
+          <p class="qa-q">實測提問：「想送家人客製紀念歌曲，怎麼聯絡？」</p>
+          <p class="qa-line"><b class="bad">改前：</b>漏掉聯絡入口，混用已停用的舊流程。</p>
+          <p class="qa-line"><b class="good">改後：</b>該次抽測 <span class="mono">7/7</span> 給對官方 LINE <span class="mono">@954pwtpz</span> 與現行價目（單一品牌特定題組抽測，各店成效不同）。</p>
+        </div>
+
+        <form class="inline-check" id="quick-check-form" action="/all/#live-check" method="get">
+          <label for="url-b">輸入你的官網網址（免費 10 秒看紅綠燈）</label>
+          <div class="inline-row">
+            <input class="inline-input" id="url-b" name="url" type="url" placeholder="https://你的官網網址" inputmode="url" required>
+            <button class="inline-submit" type="submit">立即檢測</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 第 3 屏：3 張主力方案卡 ＋ 其餘收進「看全部方案」 -->
+    <section class="section" id="plans">
+      <div class="shell">
+        <h2 class="sec-title">從單次摸底到專人把關</h2>
+        <p class="sec-sub">建議先做單次健檢看清底子，再決定自己改或交給我們。</p>
+
+        <div class="cards-3">
+          <article class="plan-card featured">
+            <div class="plan-header">
+              <h3>GEO 健檢（推薦起步）</h3>
+              <span class="plan-cost mono">NT$3,800<small>／單次</small></span>
+            </div>
+            <p class="plan-body">20 題真實客問跨平台實測截圖＋舊頁殘留檢查＋白話優先修復清單（30 天內升級改造全額折抵）。</p>
+            <a class="plan-cta" href="/pay/?plan=entry-audit">預約 20 題實測健檢 →</a>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-header">
+              <h3>自助發文幫手</h3>
+              <span class="plan-cost mono">NT$590<small>／月</small></span>
+            </div>
+            <p class="plan-body">你在 LINE 講一句話，工具寫好貼文，親自按確認才發到官網＋Threads（每天最多 1 篇，到期提醒）。</p>
+            <a class="plan-cta" href="/pay/?plan=self-1p-month">選官網＋Threads 自助版 →</a>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-header">
+              <h3>半代操</h3>
+              <span class="plan-cost mono">NT$4,800<small>／月起</small></span>
+            </div>
+            <p class="plan-body">半代操 4,800 方案起：每月交服務頁、常見問答、Google 商家整理、站外真實提及、影片腳本、Threads 社群發文與同題重測報告（代操 3 個月起、每月限名額）；不保證排名。</p>
+            <a class="plan-cta" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">LINE 詢問本月名額 →</a>
+          </article>
+        </div>
+
+        <details class="all-plans">
+          <summary>
+            <span>看全部方案</span>
+            <em>全代操・官網改造・企業專案 ＋</em>
+          </summary>
+          <div class="all-plans-list">
+            <div><span>半代操 6,800 方案（服務頁、問答、站外提及加量，影片每月 1 支）</span><strong class="mono">NT$6,800／月</strong></div>
+            <div><span>全代操＋GEO（含商家貼文與月報）</span><strong class="mono">NT$16,800／月</strong></div>
+            <div><span>小型官網地基一次改造</span><strong class="mono">NT$18,000／專案</strong></div>
+            <div><span>企業深度健檢／月費陪跑（含 NDA）</span><strong class="mono">NT$25,000／月起</strong></div>
+          </div>
+        </details>
+
+        <p class="boundary-note">誠實邊界：不保證排名第一、不含付費廣告投放、線上付款不加收手續費。</p>
+      </div>
+    </section>
+
+    <!-- 精簡連結列 -->
+    <section class="section section-alt" id="hub-links">
+      <div class="shell">
+        <h2 class="sec-title">延伸閱讀與完整站</h2>
+        <nav class="link-rows" aria-label="微課、文章、FAQ 與完整站連結列">
+          <a class="link-row" href="/guides/store-owner-lesson-1/">
+            <strong>實戰微課｜實體店網路吸客第 1 堂</strong>
+            <span>免費閱讀</span>
+          </a>
+          <a class="link-row" href="/articles/">
+            <strong>實戰文章｜官網改價卻報舊價破案實錄</strong>
+            <span>案例專頁</span>
+          </a>
+          <a class="link-row" href="/faq/">
+            <strong>常見問答｜老闆最常問的 12 個問題</strong>
+            <span>完整 FAQ</span>
+          </a>
+          <a class="link-row" href="/all/">
+            <strong>看全部功能｜完整實測儀表板與 12 題自檢</strong>
+            <span>前往完整站</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
+        <p class="footer-note">
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
+        </p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2026-12-02 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
+    </div>
+  </footer>
+
+  <script src="/home-landing.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
+</body>
+</html>

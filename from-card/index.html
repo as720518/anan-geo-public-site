@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配合步驟與透明價目表｜阿男 GEO 實戰工坊</title>
+  <meta name="description" content="3 步把店名與價目推上推薦名單：先免費 10 秒健檢，再依預算選 GEO 健檢 NT$3,800、自助發文幫手 NT$590 或半代操 NT$4,800 起。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anangeo.com/from-card/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="阿男 GEO 實戰工坊 RSS" href="https://anangeo.com/rss.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="阿男 GEO 實戰工坊">
+  <meta property="og:title" content="配合步驟與透明價目表｜阿男 GEO 實戰工坊">
+  <meta property="og:description" content="3 步做法＋3 張公開透明價目卡，不加收手續費，先跑免費 10 秒健檢看官網哪裡卡住。">
+  <meta property="og:url" content="https://anangeo.com/from-card/">
+  <meta property="og:image" content="https://anangeo.com/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* ==========================================================================
+       阿男 GEO 實戰工坊 — /from-card/（版面 C：價格與步驟優先・LINE 名片承接頁）
+       ========================================================================== */
+    :root {
+      --bg-canvas: #0b1117;
+      --bg-alt: #101820;
+      --bg-surface: #141f29;
+      --bg-elevated: #1a2734;
+      --border-subtle: #253646;
+      --border-strong: #354b5f;
+
+      --ink-primary: #ecf1f6;
+      --ink-secondary: #a8b7c6;
+      --ink-muted: #7f91a3;
+
+      --accent-brass: #d9a74a;
+      --accent-brass-soft: rgba(217, 167, 74, 0.14);
+      --accent-teal: #34b399;
+      --accent-teal-soft: rgba(52, 179, 153, 0.14);
+      --accent-coral: #e26d5a;
+
+      --font-display: "Songti TC", "STSong", "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --font-sans: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg-canvas); color: var(--ink-primary); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(217, 167, 74, 0.10), transparent 36%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-brass); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 23, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink-primary); }
+    .brand:hover { text-decoration: none; }
+    .brand strong { font-size: 15px; display: block; line-height: 1.25; }
+    .brand small { font-size: 11.5px; color: var(--ink-muted); display: block; line-height: 1.3; }
+    .jump-pricing {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-brass);
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--accent-brass-soft);
+      border: 1px solid rgba(217, 167, 74, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero { padding: 30px 0 28px; border-bottom: 1px solid var(--border-subtle); }
+    .hero-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .hero h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: 28px; line-height: 1.33; color: var(--ink-primary); }
+    .hero-desc { margin: 0 0 18px; font-size: 14.8px; color: var(--ink-secondary); }
+
+    .proof-pill-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+    }
+    .proof-pill-box strong { font-size: 17.5px; color: var(--accent-teal); white-space: nowrap; }
+    .proof-pill-box span { color: var(--ink-secondary); }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-brass);
+      color: #0b1117;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.05); }
+
+    .quick-anchors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .quick-anchors a {
+      padding: 9px 6px;
+      border-radius: 8px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Blocks */
+    .block { padding: 26px 0; border-bottom: 1px solid var(--border-subtle); }
+    .block-alt { background: var(--bg-alt); }
+    .block-title { margin: 0 0 6px; font-family: var(--font-display); font-size: 21px; line-height: 1.35; }
+    .block-sub { margin: 0 0 14px; font-size: 13.8px; color: var(--ink-secondary); }
+
+    .steps-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-brass-soft);
+      border: 1px solid rgba(217, 167, 74, 0.4);
+      color: var(--accent-brass);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-row strong { display: block; font-size: 14.5px; color: var(--ink-primary); margin-bottom: 2px; }
+    .step-row p { margin: 0; font-size: 13px; color: var(--ink-secondary); }
+
+    /* Menu Cards */
+    .menu-cards { display: flex; flex-direction: column; gap: 12px; }
+    .menu-card { padding: 15px 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; }
+    .menu-card.highlight {
+      border-color: var(--accent-brass);
+      background: linear-gradient(180deg, rgba(217, 167, 74, 0.09), var(--bg-surface) 50%);
+    }
+    .fit-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--accent-teal); margin-bottom: 4px; }
+    .menu-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+    .menu-head h3 { margin: 0; font-size: 17.5px; color: var(--ink-primary); }
+    .menu-price { font-size: 19.5px; font-weight: 800; color: var(--accent-brass); white-space: nowrap; }
+    .menu-price small { font-size: 12px; font-weight: 500; color: var(--ink-secondary); }
+    .menu-points { margin: 0 0 11px; padding-left: 18px; font-size: 13px; color: var(--ink-secondary); }
+    .menu-points li { margin-bottom: 3px; }
+    .menu-btn {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .menu-card.highlight .menu-btn { background: var(--accent-brass); border-color: var(--accent-brass); color: #0b1117; }
+
+    .drawer-all { margin-top: 11px; border: 1px solid var(--border-strong); border-radius: 11px; background: var(--bg-alt); }
+    .drawer-all summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-all summary::-webkit-details-marker { display: none; }
+    .drawer-all summary span:last-child { font-size: 12px; color: var(--accent-brass); }
+    .drawer-content { padding: 0 15px 13px; border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--ink-secondary); }
+    .drawer-content p { display: flex; justify-content: space-between; margin: 8px 0; }
+    .terms-line { margin: 10px 0 0; font-size: 12px; color: var(--ink-muted); }
+
+    /* Mini Check + Compact Links */
+    .mini-check {
+      padding: 15px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .mini-check h3 { margin: 0 0 5px; font-size: 16px; }
+    .mini-check p { margin: 0 0 10px; font-size: 13px; color: var(--ink-secondary); }
+    .mini-form { display: flex; gap: 8px; }
+    .mini-form input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 14.5px;
+    }
+    .mini-form button {
+      min-height: 46px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent-brass);
+      color: #0b1117;
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .compact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .compact-links a {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .compact-links a small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Official Slim Footer */
+    .site-footer { padding: 20px 0 24px; background: var(--bg-canvas); font-size: 12.5px; color: var(--ink-muted); }
+    .site-footer .container { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 20px; }
+    .site-footer .footer-brand { display: block; font-size: 14px; color: var(--ink-primary); margin-bottom: 4px; }
+    .site-footer .footer-note { margin: 0 0 6px; font-size: 12px; line-height: 1.55; color: var(--ink-secondary); }
+    .site-footer .footer-updated { margin: 0 0 10px; font-size: 12.5px; color: var(--accent-teal); font-weight: 600; }
+    .site-footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .site-footer .footer-links a { font-size: 12px; color: var(--ink-secondary); }
+    .site-footer .footer-legal {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .site-footer .footer-legal a { color: var(--ink-secondary); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://anangeo.com/from-card/",
+    "name": "配合步驟與透明價目表｜阿男 GEO 實戰工坊",
+    "inLanguage": "zh-Hant",
+    "dateModified": "2026-12-02T12:00:00+08:00"
+  }
+  </script>
+</head>
+<body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+          <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+        </svg>
+        <span>
+          <strong>阿男 GEO 實戰工坊</strong>
+          <small>公開定價・不加收手續費</small>
+        </span>
+      </a>
+      <a class="jump-pricing" href="#plans-c">看價目表</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第 1 屏：一句話 ＋ 抽測證據（0/22→50%） ＋ 主按鈕「免費 10 秒健檢」 -->
+    <section class="hero" id="top">
+      <div class="shell">
+        <span class="hero-tag">美容・美甲・餐飲・工作室適用</span>
+        <h1>店名價目寫清楚，客人問 ChatGPT 就找得到你。</h1>
+        <p class="hero-desc">
+          不用懂技術名詞。先免費測官網哪裡卡住，再依預算選單次健檢、自己發或專人把關。
+        </p>
+
+        <div class="proof-pill-box" aria-label="單一案例抽測證據">
+          <span>單一品牌抽測露出（<span class="mono">1,298 筆</span>原答）</span>
+          <strong class="mono">0/22 → 50%</strong>
+        </div>
+
+        <a class="btn-primary" href="/all/#live-check">免費 10 秒健檢</a>
+
+        <nav class="quick-anchors" aria-label="本頁快速跳轉">
+          <a href="#steps-c">怎麼配合</a>
+          <a href="#plans-c">3 種價位</a>
+          <a href="#links-c">微課與完整站</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 第 2 屏：3 步配合流程 -->
+    <section class="block block-alt" id="steps-c">
+      <div class="shell">
+        <h2 class="block-title">3 步把店名與價目推上推薦名單</h2>
+        <p class="block-sub">單一案例依此流程體檢分由 <span class="mono">41 → 89</span>，該次抽測官方 LINE <span class="mono">7/7</span> 答對（各店成效不同）。</p>
+
+        <ol class="steps-list">
+          <li class="step-row">
+            <span class="step-num mono">1</span>
+            <div>
+              <strong>先測現況留底</strong>
+              <p>先跑免費 10 秒初檢，或預約 20 題無痕實測看現在怎麼被介紹。</p>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num mono">2</span>
+            <div>
+              <strong>清舊站、補文字價目表</strong>
+              <p>關掉過期舊頁，把服務價格與問答整理成搜尋引擎一眼讀懂的格式。</p>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num mono">3</span>
+            <div>
+              <strong>持續發文與定期複測</strong>
+              <p>用 LINE 發文幫手或半代操穩定累積內容，持續追蹤推薦變化。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 第 3 屏：價格只放 3 張卡 ＋ 其餘收進「看全部方案」 -->
+    <section class="block" id="plans-c">
+      <div class="shell">
+        <h2 class="block-title">選擇適合你的起步方案</h2>
+        <p class="block-sub">寫多少就付多少，不加收手續費，方案不含付費廣告投放。</p>
+
+        <div class="menu-cards">
+          <article class="menu-card highlight">
+            <span class="fit-tag">適合：想先看真實證據再決定</span>
+            <div class="menu-head">
+              <h3>GEO 健檢</h3>
+              <span class="menu-price mono">NT$3,800<small>／單次</small></span>
+            </div>
+            <ul class="menu-points">
+              <li>20 題真實客問實測＋白話修復清單（5 個工作天）</li>
+              <li>30 天內升級小型官網改造可全額折抵 NT$3,800</li>
+            </ul>
+            <a class="menu-btn" href="/pay/?plan=entry-audit">線上預約 GEO 健檢</a>
+          </article>
+
+          <article class="menu-card">
+            <span class="fit-tag">適合：願意每天花幾分鐘自己按確認</span>
+            <div class="menu-head">
+              <h3>自助發文幫手</h3>
+              <span class="menu-price mono">NT$590<small>／月</small></span>
+            </div>
+            <ul class="menu-points">
+              <li>LINE 講一句話寫好貼文，按確認同步官網＋Threads（每天 1 篇）</li>
+              <li>一次付 1 個月，到期前提醒，不會自動扣款</li>
+            </ul>
+            <a class="menu-btn" href="/pay/?plan=self-1p-month">開通自助版 NT$590</a>
+          </article>
+
+          <article class="menu-card">
+            <span class="fit-tag">適合：店忙沒空寫文，要專人把關</span>
+            <div class="menu-head">
+              <h3>半代操</h3>
+              <span class="menu-price mono">NT$4,800<small>／月起</small></span>
+            </div>
+            <ul class="menu-points">
+              <li>半代操 4,800 方案起：服務頁、常見問答、Google 商家整理、站外真實提及、影片腳本（代操 3 個月起，每月限名額）</li>
+              <li>社群發文只做 Threads，阿男看過改好才發；每月同題重測報告，不保證排名</li>
+            </ul>
+            <a class="menu-btn" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 洽詢名額</a>
+          </article>
+        </div>
+
+        <details class="drawer-all">
+          <summary>
+            <span>看全部方案</span>
+            <span>全代操・官網改造・企業專案 ＋</span>
+          </summary>
+          <div class="drawer-content">
+            <p><span>半代操 6,800 方案（服務頁、問答、站外提及加量，影片每月 1 支）</span><strong class="mono">NT$6,800／月</strong></p>
+            <p><span>全代操＋GEO（含商家貼文與月報）</span><strong class="mono">NT$16,800／月</strong></p>
+            <p><span>小型官網地基一次改造</span><strong class="mono">NT$18,000／專案</strong></p>
+            <p><span>企業深度健檢／月費陪跑（含 NDA）</span><strong class="mono">NT$25,000／月起</strong></p>
+          </div>
+        </details>
+        <p class="terms-line">邊界說明：不保證排名第一或必成交，只交付可驗證的實測原答與結構改造。</p>
+      </div>
+    </section>
+
+    <!-- 免費 10 秒健檢框 ＋ 微課／文章／FAQ／完整站連結列 -->
+    <section class="block block-alt" id="free-check-c">
+      <div class="shell">
+        <form class="mini-check" id="quick-check-form" action="/all/#live-check" method="get">
+          <h3>還沒決定？先跑免費 10 秒健檢</h3>
+          <p>輸入網址立即看網站開放程度與價目表讀取分數。</p>
+          <div class="mini-form">
+            <label for="url-c" style="position:absolute;left:-9999px;">官網網址</label>
+            <input id="url-c" name="url" type="url" placeholder="https://你的官網網址" inputmode="url" required>
+            <button type="submit">免費檢測</button>
+          </div>
+        </form>
+
+        <div id="links-c">
+          <h2 class="block-title" style="font-size:18px;margin-bottom:10px;">更多指南與完整站</h2>
+          <nav class="compact-links" aria-label="微課、文章、FAQ 與完整站連結列">
+            <a href="/guides/store-owner-lesson-1/">實戰微課<small>實體店吸客 5 堂課</small></a>
+            <a href="/articles/">實戰文章<small>報錯舊價破案實錄</small></a>
+            <a href="/faq/">常見問答 FAQ<small>12 題完整解答</small></a>
+            <a href="/all/">看全部功能<small>儀表板・12 題自檢</small></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
+        <p class="footer-note">
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
+        </p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2026-12-02 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
+    </div>
+  </footer>
+
+  <script src="/home-landing.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
+</body>
+</html>

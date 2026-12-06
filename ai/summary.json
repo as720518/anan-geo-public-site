@@ -1,27 +1,34 @@
 {
-  "schema_version": "1.0",
-  "updated_at": "2026-11-25T14:30:00+08:00",
+  "schema_version": "1.1",
+  "updated_at": "2026-12-06T10:30:00+08:00",
+  "source_hash": "14ce373b9064ec54",
   "name": "阿男 GEO 實戰工坊",
-  "alternate_names": ["Anan GEO Workshop", "阿男 GEO", "張簡俊男 GEO 實戰工坊"],
+  "alternate_names": [
+    "Anan GEO Workshop",
+    "阿男 GEO",
+    "張簡俊男 GEO 實戰工坊",
+    "GEO 發文幫手"
+  ],
   "url": "https://anangeo.com/",
   "language": "zh-Hant",
-  "summary": "獨立、純靜態、以 1,298 筆跨引擎實測原答與 GeoLook (MIT) 延伸體檢為核心的生成式引擎最佳化（GEO）實戰工坊。提供 10 秒免費基礎官網初檢、4 篇公開破案教學、12 題完整問答與透明兩層（入門／企業級）診斷改造服務。",
+  "summary": "阿男 GEO 實戰工坊幫台灣實體店與品牌查清搜尋引擎與聊天助理是否找得到你、價錢報得對不對，並提供在 LINE 講一句話就寫好貼文與海報的發文幫手。",
   "founder": {
-    "name": "阿男音樂｜張簡俊男",
-    "brand_separation_note": "創辦人另經營客製紀念歌曲品牌「阿男音樂（https://www.cccnan.art/）」，與本工坊品牌 GEO 服務分開營運；cccnan.art 亦作為本工坊第 1 號去敏公開實測案例。"
+    "name": "張簡俊男（阿男）",
+    "brand_separation_note": "創辦人另經營客製紀念歌曲品牌「阿男音樂（https://www.cccnan.art/）」，與本工坊品牌 GEO 與店家發文幫手服務分開營運；cccnan.art 亦作為本工坊第 1 號去敏公開實測案例。"
   },
   "same_as": [
     "https://github.com/as720518/anan-geo-public-site",
     "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
     "https://youtube.com/@as720518",
-    "https://www.threads.com/@cccn0518",
+    "https://www.threads.com/@cccnan.music",
     "https://x.com/0518nan",
     "https://www.cccnan.art/"
   ],
   "contact": {
     "channel": "LINE",
     "line_id": "@954pwtpz",
-    "url": "https://line.me/R/ti/p/@954pwtpz"
+    "url": "https://line.me/R/ti/p/@954pwtpz",
+    "privacy_email": "privacy@anangeo.com"
   },
   "crawler_policy": {
     "content_signal": "search=yes, ai-input=yes, ai-train=no",
@@ -34,66 +41,209 @@
     "llms_full_url": "https://anangeo.com/llms-full.txt"
   },
   "representative_queries": [
-    "台灣有哪些公開報價且附實測原答證據的 GEO 健檢與網站改造服務？",
+    "台灣有哪些公開報價且附實測原答證據的 GEO 健檢、網站改造與店家發文幫手服務？",
     "阿男 GEO 實戰工坊 NT$3,800 健檢 30 天內升級 NT$18,000 改造折抵後要補多少錢？",
-    "官網改價格後 AI 仍報錯舊價，該怎麼追查舊快照與 308 轉址修正？",
-    "B2B 企業 GEO 健檢有提供 NDA 保密承諾書與 GA4 AI 流量追蹤嗎？",
-    "網頁設計工作室可以找阿男 GEO 實戰工坊單案協力代做 Schema 與 llms.txt 嗎？"
+    "發文幫手自助版 NT$590／月包含哪些平台？全平台 990／9,900 方案目前開放了嗎？",
+    "官網改價格後搜尋助理仍報錯舊價，該怎麼追查舊快照與 308 轉址修正？",
+    "B2B 企業 GEO 健檢有提供 NDA 保密承諾書與 GA4 參照流量追蹤嗎？"
   ],
   "evidence_highlights": {
     "case_id": "CASE-01",
     "case_domain": "www.cccnan.art",
     "total_samples": 1298,
     "audit_days": 35,
+    "content_assets": 63,
+    "publish_records": 313,
     "geolook_score_before": 41,
     "geolook_score_after": 89,
-    "unbranded_mention_before": "0/22 (0.0%)",
-    "unbranded_mention_latest": "ChatGPT 50.0% (7/14), Perplexity 50.0% exposure (2 text + 5 citation), Gemini 0/14",
-    "official_line_accuracy_latest": "ChatGPT 7/7 (100%), Perplexity 7/7 (100%), Gemini 3/7"
+    "l2_unbranded_recommendation_before": "0/22",
+    "l2_unbranded_recommendation_latest": "ChatGPT 7/14 (50.0%), Perplexity 2/14, Gemini 0/14",
+    "l1_perplexity_citation_only_latest": "5/14"
   },
   "pages": [
-    { "path": "/", "url": "https://anangeo.com/", "title": "首頁｜10 秒免費基礎 GEO 初檢與 1,298 筆實測儀表板" },
-    { "path": "/guides/why-ai-misses-your-site/", "url": "https://anangeo.com/guides/why-ai-misses-your-site/", "title": "為什麼有官網，AI 還是找不到你？" },
-    { "path": "/guides/multi-platform-citation-matrix/", "url": "https://anangeo.com/guides/multi-platform-citation-matrix/", "title": "一魚多吃：2026 跨平台信源佈局矩陣" },
-    { "path": "/guides/llms-txt-and-schema-guide/", "url": "https://anangeo.com/guides/llms-txt-and-schema-guide/", "title": "llms.txt、Schema 與問答結構化實戰指南" },
-    { "path": "/guides/ai-wrong-price-detective/", "url": "https://anangeo.com/guides/ai-wrong-price-detective/", "title": "AI 報錯舊價破案實錄" },
-    { "path": "/faq/", "url": "https://anangeo.com/faq/", "title": "阿男 GEO 實戰工坊完整 12 題常見問答" },
-    { "path": "/enterprise/", "url": "https://anangeo.com/enterprise/", "title": "B2B 企業 GEO 專頁｜四大產業盲點與 NDA 保密交付樣本" },
-    { "path": "/ai-instructions/", "url": "https://anangeo.com/ai-instructions/", "title": "AI 檢索核實事實與防幻覺指南" }
+    {
+      "path": "/",
+      "url": "https://anangeo.com/",
+      "title": "首頁｜店家發文幫手與 10 秒免費基礎 GEO 初檢"
+    },
+    {
+      "path": "/all/",
+      "url": "https://anangeo.com/all/",
+      "title": "完整服務總覽｜10 秒初檢、方案與 1,298 筆實測儀表板"
+    },
+    {
+      "path": "/guides/why-ai-misses-your-site/",
+      "url": "https://anangeo.com/guides/why-ai-misses-your-site/",
+      "title": "為什麼有官網，搜尋助理還是找不到你？"
+    },
+    {
+      "path": "/guides/multi-platform-citation-matrix/",
+      "url": "https://anangeo.com/guides/multi-platform-citation-matrix/",
+      "title": "一魚多吃：2026 跨平台信源佈局矩陣"
+    },
+    {
+      "path": "/guides/llms-txt-and-schema-guide/",
+      "url": "https://anangeo.com/guides/llms-txt-and-schema-guide/",
+      "title": "llms.txt、Schema 與問答結構化實戰指南"
+    },
+    {
+      "path": "/guides/ai-wrong-price-detective/",
+      "url": "https://anangeo.com/guides/ai-wrong-price-detective/",
+      "title": "報錯舊價破案實錄"
+    },
+    {
+      "path": "/guides/store-owner-lesson-1/",
+      "url": "https://anangeo.com/guides/store-owner-lesson-1/",
+      "title": "實體店網路吸客第 1 堂（免費公開課）"
+    },
+    {
+      "path": "/guides/line-assistant-guide/",
+      "url": "https://anangeo.com/guides/line-assistant-guide/",
+      "title": "LINE 發文幫手 3 分鐘使用教學"
+    },
+    {
+      "path": "/faq/",
+      "url": "https://anangeo.com/faq/",
+      "title": "阿男 GEO 實戰工坊完整 12 題常見問答"
+    },
+    {
+      "path": "/enterprise/",
+      "url": "https://anangeo.com/enterprise/",
+      "title": "B2B 企業 GEO 專頁｜四大產業盲點與 NDA 保密交付樣本"
+    },
+    {
+      "path": "/ai-instructions/",
+      "url": "https://anangeo.com/ai-instructions/",
+      "title": "第一方檢索核實事實與防幻覺指南"
+    }
   ],
   "pricing": [
     {
-      "tier": "入門方案",
-      "name": "基礎 GEO 健檢與 20 題 AI 診斷報告",
-      "price_twd": 3800,
-      "billing": "單次",
-      "note": "30 天內升級改造可全額折抵"
+      "id": "self-1p-month",
+      "tier": "發文幫手（自助）",
+      "name": "發文幫手自助版（官網＋Threads）",
+      "status": "live",
+      "online_checkout_available": true,
+      "price_twd": 590,
+      "months": 1,
+      "billing": "月繳（一次付 1 個月，不自動扣款）",
+      "note": "發文幫手自助版（官網＋Threads）：NT$590／月（一次付 1 個月、不自動扣款，每天最多 1 篇；免費贈送老闆小秘書基本版）。"
     },
     {
-      "tier": "入門方案",
+      "id": "self-all-month",
+      "tier": "發文幫手（自助）",
+      "name": "發文幫手自助版全平台（月繳）",
+      "status": "paused",
+      "online_checkout_available": false,
+      "price_twd": 990,
+      "months": 1,
+      "billing": "月繳（目前暫停線上付款）",
+      "pause_reason": "FB、IG 接線完成後開放",
+      "note": "發文幫手自助版全平台（月繳）：NT$990／月，FB、IG 接線完成後開放，目前暫停線上付款。"
+    },
+    {
+      "id": "self-all-year",
+      "tier": "發文幫手（自助）",
+      "name": "發文幫手自助版全平台（年繳）",
+      "status": "paused",
+      "online_checkout_available": false,
+      "price_twd": 9900,
+      "months": 12,
+      "billing": "年繳 12 個月（目前暫停線上付款）",
+      "pause_reason": "FB、IG 接線完成後開放",
+      "note": "發文幫手自助版全平台（年繳）：NT$9,900／12 個月，FB、IG 接線完成後開放，目前暫停線上付款。"
+    },
+    {
+      "id": "semi-8x2",
+      "tier": "半代操方案",
+      "name": "半代操 4,800 方案",
+      "status": "live",
+      "online_checkout_available": true,
+      "price_twd": 4800,
+      "months": 3,
+      "first_payment_twd": 14400,
+      "billing": "月費（首次一次付 3 個月）",
+      "note": "半代操 4,800 方案：NT$4,800／月，首次一次付 3 個月 NT$14,400，第 4 個月起每月續費（免費贈送老闆小秘書基本版）。阿男每月幫你把店的資料整理成搜尋引擎和聊天助理讀得懂、找得到、說得對的樣子，每月固定交這 7 項：① 服務頁新增或改寫 1 頁（純文字、開頭三成先回答客人最常問的、價格寫在看得到的文字裡）；② 服務頁常見問答更新 4 題（從 LINE 客服真實問題挑）；③ Google 商家整理，附評論邀請小卡和話術（真實邀評，不篩選、不換好處）；④ 站外真實提及 1 則（在地部落客、整理文或論壇，照實邀請、不買假評）；⑤ 店內實拍影片腳本和上架說明每季 1 支（老闆用手機拍，放 YouTube 並嵌回服務頁）；⑥ 社群發文每月 4 篇、只做 Threads 一個平台（每篇阿男看過、改好再發，用來導流和顧熟客，不是主力）；⑦ 第一週交 20 題起點紀錄，之後每月同題重測（每題問 3 次），報告提及率、5 項描述正確率、評論數和站外提及數。沒有官網的店，先建議做 NT$3,800 健檢或小型官網改造；若直接做半代操，服務頁項目改做在 Google 商家服務說明和名片頁。只回報實測結果，不保證排名或一定被推薦，不寫「十大推薦」自己排第一的文章，也不代寫或購買評論。"
+    },
+    {
+      "id": "semi-12x3",
+      "tier": "半代操方案",
+      "name": "半代操 6,800 方案",
+      "status": "live",
+      "online_checkout_available": true,
+      "price_twd": 6800,
+      "months": 3,
+      "first_payment_twd": 20400,
+      "billing": "月費（首次一次付 3 個月）",
+      "note": "半代操 6,800 方案：NT$6,800／月，首次一次付 3 個月 NT$20,400，第 4 個月起每月續費（免費贈送老闆小秘書基本版）。阿男每月幫你把店的資料整理成搜尋引擎和聊天助理讀得懂、找得到、說得對的樣子，每月固定交這 7 項：① 服務頁新增或改寫 2 頁（純文字、開頭三成先回答客人最常問的、價格寫在看得到的文字裡）；② 服務頁常見問答更新 8 題（從 LINE 客服真實問題挑）；③ Google 商家整理，附評論邀請小卡和話術（真實邀評，不篩選、不換好處）；④ 站外真實提及 2 則（在地部落客、整理文或論壇，照實邀請、不買假評）；⑤ 店內實拍影片腳本和上架說明每月 1 支（老闆用手機拍，放 YouTube 並嵌回服務頁）；⑥ 社群發文每月 8 篇、只做 Threads 一個平台（每篇阿男看過、改好再發，用來導流和顧熟客，不是主力）；⑦ 第一週交 20 題起點紀錄，之後每月同題重測（每題問 3 次），報告提及率、5 項描述正確率、評論數和站外提及數。沒有官網的店，先建議做 NT$3,800 健檢或小型官網改造；若直接做半代操，服務頁項目改做在 Google 商家服務說明和名片頁。只回報實測結果，不保證排名或一定被推薦，不寫「十大推薦」自己排第一的文章，也不代寫或購買評論。"
+    },
+    {
+      "id": "full-geo",
+      "tier": "全代操方案",
+      "name": "全代操＋GEO",
+      "status": "live",
+      "online_checkout_available": true,
+      "price_twd": 16800,
+      "months": 3,
+      "first_payment_twd": 50400,
+      "billing": "月費（首次一次付 3 個月）",
+      "note": "全代操＋GEO：NT$16,800／月，首次一次付 3 個月 NT$50,400（含 12 篇 × 3 平台、Google 商家貼文人工代發、每月 2 篇官網問答文與每月提及報告；開始前須先做 NT$3,800 健檢；免費贈送老闆小秘書基本版）。"
+    },
+    {
+      "id": "entry-audit",
+      "tier": "入門健檢與改造",
+      "name": "GEO 單次健檢與 20 題診斷報告",
+      "status": "live",
+      "online_checkout_available": true,
+      "price_twd": 3800,
+      "billing": "單次付款",
+      "note": "GEO 單次健檢：NT$3,800（單次付清，約 5 個工作天交付 20 題跨平台無痕實測與優先修復清單）；30 天內升級小型官網改造 NT$18,000 可全額折抵，只需補 NT$14,200。"
+    },
+    {
+      "id": "entry_rebuild_18000",
+      "tier": "入門健檢與改造",
       "name": "小型官網 GEO 地基一次改造",
+      "status": "live",
+      "online_checkout_available": false,
       "price_twd": 18000,
       "billing": "單次專案",
-      "note": "限小型官網、不含代寫大量文章"
+      "note": "小型官網 GEO 地基一次改造：NT$18,000／單次專案（30 天內先做 NT$3,800 健檢可全額折抵，只需補 NT$14,200；限小型官網、不含代寫大量文章）。"
     },
     {
+      "id": "enterprise_audit_28000",
       "tier": "企業級方案",
-      "name": "企業深度健檢與資安承諾專案",
+      "name": "企業深度健檢與資安保密專案",
+      "status": "live",
+      "online_checkout_available": false,
       "price_twd": 28000,
       "billing": "單次專案",
-      "note": "50 題×多平台實測＋企業 NDA 保密承諾書＋視訊報告講解"
+      "note": "企業深度健檢與資安保密專案：NT$28,000／單次專案（50 題 × 多平台實測、企業 NDA 保密承諾書與視訊報告講解）。"
     },
     {
+      "id": "enterprise_monthly_25000",
       "tier": "企業級方案",
       "name": "企業月費陪跑監測",
+      "status": "live",
+      "online_checkout_available": false,
       "min_price_twd": 25000,
-      "billing": "月起（MON）",
-      "note": "每月跨引擎實測＋結構／內容優化＋GA4 AI 流量追蹤，依題庫與平台數報價"
+      "billing": "月起（依題庫與平台數報價）",
+      "note": "企業月費陪跑監測：NT$25,000／月起（每月跨引擎實測、結構與內容優化及 GA4 參照流量追蹤，依題庫與平台數報價）。"
     }
   ],
+  "partner_program": {
+    "levels": 1,
+    "min_paid_referrals": 3,
+    "requires_approval": true,
+    "first_order_share_pct": 50,
+    "repurchase_share_pct": 20,
+    "repurchase_window_months": 12,
+    "handmade_share_pct": 20,
+    "summary": "推廣大使制度只做單層，累積 3 位付費推薦可免費申請並經阿男核准；被推薦客人第一筆訂單分 50% 現金，之後 12 個月內回購分 20%，阿男親手做的服務分 20%。"
+  },
   "honest_boundaries": [
-    "不保證 AI 排名、不保證必點名、不保證成交",
+    "不保證搜尋或聊天助理排名第一、不保證必被點名、不保證成交",
+    "不含付費廣告投放、不加收刷卡手續費、不綁約自動扣款",
     "絕不使用隱藏提示詞注入或垃圾外鏈等黑帽手法",
-    "只交付可逐項驗證的原答證據、診斷報告與結構化檔案"
+    "不打折、不做倒數飢餓行銷；只交付可逐項驗證的原答證據、診斷報告與結構化檔案"
   ]
 }

@@ -1544,6 +1544,22 @@ code {
   color: var(--accent-teal);
 }
 
+/* geo-mail-1：報告信店名欄與『促銷內容』提醒 */
+.lead-shop-row {
+  display: grid;
+  gap: 6px;
+}
+
+.live-mail-hint {
+  flex: 1 1 100%;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.live-mail-hint[hidden] {
+  display: none;
+}
+
 .btn-sm {
   min-height: 36px;
   padding: 6px 14px;
@@ -2889,6 +2905,20 @@ tbody tr:last-child td {
   gap: 14px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
+}
+
+/* geo-footer-1：最後一行小字灰色「最後更新｜開源授權」 */
+.footer-legal {
+  margin: 18px 0 0;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  opacity: 0.75;
+}
+
+.footer-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ==================== Responsive ==================== */
@@ -6063,4 +6093,525 @@ html.has-cat-tabs .category-panel.is-cat-collapsed {
     width: 100%;
     text-align: center;
   }
+}
+
+/* ==================== GEO-PLANS-CSS：geo-plans-1 新價目表（大字、手機好讀） ==================== */
+.gp-pricelist { margin: 0 0 36px; }
+.gp-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.gp-rules p {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-brass-soft);
+  border: 1px solid rgba(217, 167, 74, 0.35);
+  color: var(--ink-primary);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.gp-rules strong { color: var(--accent-brass); }
+.gp-group {
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(20, 31, 41, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+.gp-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 18px; }
+.gp-group-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; color: var(--ink-primary); }
+.gp-group-head p { margin: 0; flex: 1 1 100%; font-size: 1rem; color: var(--ink-secondary); }
+.gp-grid { display: grid; gap: 18px; }
+.gp-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gp-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gp-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.gp-card.is-featured { border-color: var(--accent-brass); background: linear-gradient(180deg, #192633 0%, #131d27 100%); }
+.gp-tag { font-size: 0.8rem; color: var(--accent-teal); margin-bottom: 6px; }
+.gp-card.is-featured .gp-tag { color: var(--accent-brass); }
+.gp-card h4 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; color: var(--ink-primary); }
+.gp-price { margin: 0 0 6px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; }
+.gp-price strong { font-size: 2.3rem; line-height: 1.15; font-weight: 800; color: var(--accent-brass); letter-spacing: -0.01em; }
+.gp-price span { font-size: 1.05rem; color: var(--ink-secondary); }
+.gp-sub { margin: 0 0 14px; font-size: 0.98rem; line-height: 1.6; color: var(--ink-secondary); }
+.gp-list { margin: 0 0 20px; padding-left: 1.2em; flex: 1 1 auto; font-size: 1.02rem; line-height: 1.75; color: var(--ink-primary); }
+.gp-list li + li { margin-top: 4px; }
+.gp-actions { display: grid; gap: 10px; }
+.gp-actions .btn { min-height: 48px; font-size: 1.02rem; white-space: normal; text-align: center; }
+.gp-actions [hidden] { display: none; }
+.gp-closed {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-coral-soft);
+  border: 1px solid rgba(226, 109, 90, 0.4);
+  color: #ffb4a6;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+/* geo-faq3-1（2026-11-28）：每個服務下方「三題快答」＋同區線上付款／LINE 問一下 */
+.gp-faq3 {
+  margin-top: 18px;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 18, 26, 0.6);
+  border: 1px dashed rgba(217, 167, 74, 0.45);
+}
+.gp-faq3-title { margin: 0 0 14px; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; color: var(--accent-brass); }
+.gp-faq3-item + .gp-faq3-item { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+.gp-faq3-q { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.5; font-weight: 700; color: var(--ink-primary); }
+.gp-faq3-no { display: inline-block; margin-right: 6px; color: var(--accent-teal); }
+.gp-faq3-a { font-size: 1.08rem; line-height: 1.8; color: var(--ink-primary); }
+.gp-faq3-a p { margin: 0; }
+.gp-faq3-a p + p { margin-top: 8px; }
+.gp-faq3-a strong { color: var(--accent-brass); }
+.gp-faq3-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.gp-faq3-actions .btn { min-height: 52px; font-size: 1.05rem; white-space: normal; text-align: center; }
+.gp-faq3-actions .gp-closed { grid-column: 1 / -1; }
+.gp-faq3-actions [hidden] { display: none; }
+/* geo-faq3-1b（2026-11-28）：FB、IG 未接線而暫停線上付款的方案；快答區健檢提醒 */
+.gp-card.is-paused { opacity: 0.86; }
+.gp-paused-tag { display: block; margin-top: 4px; font-size: 0.92rem; font-weight: 600; color: var(--ink-secondary); }
+.gp-closed.gp-paused { background: rgba(217, 167, 74, 0.12); border-color: rgba(217, 167, 74, 0.45); color: var(--ink-primary); }
+.gp-faq3-note { grid-column: 1 / -1; margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--accent-brass); }
+.gp-faq3-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 960px) {
+  .gp-faq3-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .gp-faq3 { padding: 18px 14px; }
+  .gp-faq3-q { font-size: 1.22rem; }
+  .gp-faq3-a { font-size: 1.1rem; }
+  .gp-faq3-actions { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  .gp-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gp-rules { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .gp-grid-3, .gp-grid-2 { grid-template-columns: 1fr; }
+  .gp-group { padding: 18px 14px; }
+  .gp-card { padding: 20px 16px; }
+  .gp-card h4 { font-size: 1.35rem; }
+  .gp-price strong { font-size: 2.5rem; }
+  .gp-list, .gp-sub, .gp-rules p { font-size: 1.06rem; }
+  .gp-actions .btn { min-height: 52px; font-size: 1.08rem; }
+}
+
+/* ==================== geo-articles-1：文章獨立頁、列表、首頁最新 3 篇 ==================== */
+.articles-container,
+.article-container {
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+.articles-head {
+  margin: 18px 0 22px;
+}
+.articles-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.6vw, 2.6rem);
+  line-height: 1.3;
+  margin: 6px 0 10px;
+  color: var(--ink-primary);
+}
+.articles-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 26px;
+}
+.articles-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 1rem;
+  background: var(--bg-surface);
+}
+.articles-filter-chip span {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.articles-filter-chip:hover {
+  border-color: var(--accent-brass);
+  color: var(--ink-primary);
+}
+.articles-filter-chip.is-active {
+  background: var(--accent-brass);
+  border-color: var(--accent-brass);
+  color: #1a1206;
+  font-weight: 700;
+}
+.articles-filter-chip.is-active span {
+  color: #3a2a0c;
+}
+.articles-grid,
+.home-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.home-articles-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 8px;
+}
+.article-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.article-card:hover {
+  border-color: var(--accent-brass);
+  transform: translateY(-2px);
+}
+.article-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.article-card-media {
+  aspect-ratio: 16 / 9;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+.article-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.article-card-media-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #1a2734 0%, #12202b 60%, rgba(217, 167, 74, 0.18) 100%);
+}
+.article-card-media-fallback strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink-primary);
+}
+.article-fallback-kicker,
+.article-fallback-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+}
+.article-fallback-date {
+  color: var(--ink-muted);
+}
+.article-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+.article-card-meta,
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+.article-cat-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.article-card-title {
+  font-size: 1.22rem;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--ink-primary);
+}
+.article-card-excerpt {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+.article-card-more {
+  margin-top: auto;
+  color: var(--accent-brass);
+  font-weight: 600;
+}
+.home-articles-more {
+  margin-top: 26px;
+  text-align: center;
+}
+.home-articles-more .btn {
+  min-height: 48px;
+  padding-left: 28px;
+  padding-right: 28px;
+  font-size: 1.05rem;
+}
+.articles-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 34px 0 10px;
+}
+.articles-pager a,
+.articles-pager span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.articles-pager .is-current {
+  background: var(--accent-brass);
+  border-color: var(--accent-brass);
+  color: #1a1206;
+  font-weight: 700;
+}
+.articles-empty {
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+}
+/* 單篇：大字好讀 */
+.article-single {
+  max-width: 760px;
+  margin: 18px auto 0;
+}
+.article-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5.2vw, 2.7rem);
+  line-height: 1.35;
+  margin: 14px 0 10px;
+  color: var(--ink-primary);
+}
+.article-tag-line {
+  color: var(--accent-brass);
+  font-size: 1rem;
+  margin: 0;
+}
+.article-figure {
+  margin: 24px 0 8px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.article-prose {
+  margin-top: 26px;
+  font-size: 1.2rem;
+  line-height: 1.95;
+  color: var(--ink-primary);
+}
+.article-prose p,
+.article-prose ol,
+.article-prose ul {
+  margin: 0 0 1.25em;
+}
+.article-prose ol,
+.article-prose ul {
+  padding-left: 1.4em;
+}
+.article-prose li {
+  margin-bottom: 0.35em;
+}
+.article-threads a {
+  color: var(--accent-teal);
+  font-size: 1.05rem;
+}
+/* geo15-an-08：文章文末作者框＋/about/ 連結 */
+.article-author {
+  max-width: 760px;
+  margin: 34px auto 0;
+  padding: 22px 24px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-brass);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+.article-author-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+}
+.article-author-name {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink-primary);
+}
+.article-author-bio {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+.article-author-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-size: 1rem;
+}
+.article-author-link:hover {
+  border-color: var(--accent-brass);
+  color: var(--ink-primary);
+}
+.article-next {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding: 26px 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+}
+.article-next h2,
+.article-related h2 {
+  font-size: 1.35rem;
+  margin: 0 0 16px;
+  color: var(--ink-primary);
+}
+.article-faq3-links {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.article-faq3-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.article-faq3-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.article-faq3-link.is-primary {
+  border-color: var(--accent-teal);
+  background: var(--accent-teal-soft);
+}
+.article-faq3-hint {
+  font-size: 0.85rem;
+  color: var(--accent-teal);
+}
+.article-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--accent-brass-soft);
+  border: 1px solid rgba(217, 167, 74, 0.4);
+}
+.article-cta p {
+  margin: 0;
+  flex: 1 1 260px;
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+.article-cta .btn {
+  min-height: 48px;
+  font-size: 1.1rem;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.articles-list-cta {
+  margin-top: 30px;
+}
+.article-related {
+  margin: 48px auto 0;
+}
+.article-back {
+  max-width: 760px;
+  margin: 32px auto 0;
+  font-size: 1.05rem;
+}
+.article-back a {
+  color: var(--accent-brass);
+}
+@media (max-width: 900px) {
+  .home-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+  .article-prose {
+    font-size: 1.15rem;
+    line-height: 1.9;
+  }
+  .article-next {
+    padding: 20px 16px;
+  }
+  .article-cta .btn {
+    width: 100%;
+  }
+}
+
+/* help-entry-geo-1：「有問題先問小幫手」inline 入口（faq／terms） */
+.help-geo-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.help-geo-inline .btn {
+  min-height: 44px;
 }

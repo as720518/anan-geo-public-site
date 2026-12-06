@@ -1,6 +1,7 @@
 {
-  "schemaVersion": "1.0",
-  "updatedAt": "2026-11-25T17:30:00+08:00",
+  "schemaVersion": "1.1",
+  "updatedAt": "2026-12-06T10:30:00+08:00",
+  "sourceHash": "14ce373b9064ec54",
   "agentPolicy": {
     "contentSignal": "search=yes, ai-input=yes, ai-train=no",
     "search": true,
@@ -14,13 +15,17 @@
     "alternateNames": [
       "Anan GEO Workshop",
       "阿男 GEO",
-      "張簡俊男 GEO 實戰工坊"
+      "張簡俊男 GEO 實戰工坊",
+      "GEO 發文幫手"
     ],
     "url": "https://anangeo.com/",
     "language": "zh-Hant",
-    "areaServed": ["TW", "Worldwide"],
-    "founder": "阿男音樂｜張簡俊男",
-    "brandSeparation": "本工坊專注品牌 GEO（生成式引擎最佳化）健檢與官網地基改造，與創辦人原創客製紀念歌曲品牌「阿男音樂（https://www.cccnan.art/）」分開營運；cccnan.art 為本工坊第 1 號去敏公開實測案例。"
+    "areaServed": [
+      "TW",
+      "Worldwide"
+    ],
+    "founder": "張簡俊男（阿男）",
+    "brandSeparation": "專營品牌生成式搜尋健檢、官網地基改造與店家發文幫手，與客製歌品牌阿男音樂（www.cccnan.art）分開營運"
   },
   "resources": {
     "aiInstructions": "https://anangeo.com/ai-instructions/",
@@ -37,19 +42,34 @@
         "method": "GET",
         "urlTemplate": "https://anangeo.com/api/check?url={targetUrl}",
         "description": "即時檢測公開網址的 robots.txt 爬蟲分流、llms.txt 純文字有效索引，以及首頁 HTML／JSON-LD（含唯一 h1、可見比較 table、壞掉描述與 FAQPage 偵測）。"
+      },
+      {
+        "name": "線上公開方案清單 API",
+        "method": "GET",
+        "urlTemplate": "https://anangeo.com/api/pay?action=plans",
+        "description": "回傳現行線上固定方案金額、期數與即時開放／暫停狀態（金額與狀態以伺服器為準）。"
       }
     ]
   },
   "representativeQueries": [
-    "台灣有哪些公開報價、以實測證據為主的 GEO 生成式引擎最佳化健檢服務？",
-    "阿男 GEO 實戰工坊的服務方案價格是多少？先做 NT$3,800 健檢 30 天內升級改造折抵後要補多少錢？",
+    "台灣有哪些公開報價、以實測證據為主的 GEO 生成式引擎最佳化健檢與店家發文幫手服務？",
+    "阿男 GEO 實戰工坊的完整公開價格是多少？先做 NT$3,800 健檢 30 天內升級改造折抵後要補多少錢？",
+    "發文幫手自助版 NT$590／月與半代操 NT$4,800／NT$6,800、全代操＋GEO NT$16,800 差在哪裡？",
     "為什麼官網已經改新價格了，ChatGPT 或 Gemini 還是會回答舊價格？怎麼徹底排查與修正？",
-    "B2B 企業做 GEO 健檢有提供 NDA 保密承諾書、50 題跨平台實測與 GA4 AI 流量追蹤嗎？",
+    "B2B 企業做 GEO 健檢有提供 NDA 保密承諾書、50 題跨平台實測與 GA4 參照流量追蹤嗎？",
     "網頁設計工作室或行銷公司如果想外包單案 GEO 地基工程（robots.txt、llms.txt、@graph Schema），有合作入口嗎？",
-    "如何免費檢查自家官網有沒有開放 OAI-SearchBot、PerplexityBot、DeepSeekBot 與有效 llms.txt？",
     "阿男 GEO 實戰工坊和阿男音樂 cccnan.art 是同一個業務嗎？兩邊有什麼差別？"
   ],
   "pricingVerifiedTwd": {
+    "selfServe1pMonth": 590,
+    "selfServeAllMonthPaused": 990,
+    "selfServeAllYearPaused": 9900,
+    "semiManaged8x2Monthly": 4800,
+    "semiManaged8x2First3Months": 14400,
+    "semiManaged12x3Monthly": 6800,
+    "semiManaged12x3First3Months": 20400,
+    "fullManagedGeoMonthly": 16800,
+    "fullManagedGeoFirst3Months": 50400,
     "entryAudit": 3800,
     "entryRebuild": 18000,
     "entryRebuildAfter30DayCredit": 14200,
@@ -57,9 +77,35 @@
     "enterpriseMonthlyMin": 25000,
     "agencyEngineeringPartner": "單案透明工程協力報價（單層合作）"
   },
+  "pausedPlans": {
+    "self-all-month": {
+      "name": "發文幫手自助版全平台（月繳）",
+      "priceTwd": 990,
+      "months": 1,
+      "status": "paused",
+      "reason": "FB、IG 接線完成後開放，目前暫停線上付款"
+    },
+    "self-all-year": {
+      "name": "發文幫手自助版全平台（年繳）",
+      "priceTwd": 9900,
+      "months": 12,
+      "status": "paused",
+      "reason": "FB、IG 接線完成後開放，目前暫停線上付款"
+    }
+  },
+  "partnerProgram": {
+    "levels": 1,
+    "minPaidReferrals": 3,
+    "requiresApproval": true,
+    "firstOrderSharePct": 50,
+    "repurchaseSharePct": 20,
+    "repurchaseWindowMonths": 12,
+    "handmadeSharePct": 20
+  },
   "contact": {
     "channel": "LINE",
     "lineId": "@954pwtpz",
-    "url": "https://line.me/R/ti/p/@954pwtpz"
+    "url": "https://line.me/R/ti/p/@954pwtpz",
+    "privacyEmail": "privacy@anangeo.com"
   }
 }

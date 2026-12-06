@@ -1,0 +1,102 @@
+{
+  "admin/index.html": [
+    "<link rel=\"icon\" href=\"/admin/icon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"apple-touch-icon\" href=\"/admin/icon.svg\">",
+    "<link rel=\"manifest\" href=\"/admin/manifest.webmanifest\">",
+    "<link rel=\"stylesheet\" href=\"/admin/admin.css\">"
+  ],
+  "ai-instructions/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/ai-instructions/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "data-deletion/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/data-deletion/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "enterprise/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/enterprise/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "faq/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/faq/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "guides/ai-wrong-price-detective/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/guides/ai-wrong-price-detective/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "guides/line-assistant-guide/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/guides/line-assistant-guide/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "guides/llms-txt-and-schema-guide/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/guides/llms-txt-and-schema-guide/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "guides/multi-platform-citation-matrix/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/guides/multi-platform-citation-matrix/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "guides/store-owner-lesson-1/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/guides/store-owner-lesson-1/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "guides/store-owner-vip/index.html": [
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">"
+  ],
+  "guides/why-ai-misses-your-site/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/guides/why-ai-misses-your-site/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"./styles.css\">"
+  ],
+  "pay/index.html": [
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">"
+  ],
+  "privacy/index.html": [
+    "<link rel=\"canonical\" href=\"https://anangeo.com/privacy/\">",
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+    "<link rel=\"alternate icon\" href=\"/favicon.ico\">",
+    "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"阿男 GEO 實戰工坊 RSS\" href=\"https://anangeo.com/rss.xml\">",
+    "<link rel=\"stylesheet\" href=\"/styles.css\">"
+  ],
+  "wallet/index.html": [
+    "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">"
+  ]
+}

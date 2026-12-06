@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "sample": true,
+  "tenant": {
+    "slug": "showdou-spa",
+    "name": "夏朵 SPA 美容美體",
+    "district": "高雄市楠梓區",
+    "generated_at": "2026-12-04T09:00:00+08:00",
+    "period": {
+      "start": "2026-11-27",
+      "end": "2026-12-03"
+    },
+    "source_note": "示範資料；題數、占比與連結都是佔位，不是店家實績。"
+  },
+  "cells": {
+    "researched": {
+      "label": "研究了什麼",
+      "question_count": 20,
+      "platforms": ["ChatGPT", "Gemini", "Perplexity"],
+      "top_needs": [
+        { "category": "價格方案", "share": 35 },
+        { "category": "地點停車", "share": 20 },
+        { "category": "適合誰", "share": 18 },
+        { "category": "效果安全", "share": 15 },
+        { "category": "預約時段", "share": 12 }
+      ],
+      "note": "依公開評論、搜尋建議詞與店家提供的問題句整理。"
+    },
+    "published": {
+      "label": "寫了什麼",
+      "items": [
+        {
+          "channel": "官網",
+          "title": "服務與價格說明頁",
+          "url": "https://example.com/showdou-spa/price",
+          "source_type": "品牌自己說",
+          "published_at": "2026-12-01"
+        },
+        {
+          "channel": "Threads",
+          "title": "楠梓臉部保養怎麼選（一）",
+          "url": "https://example.com/showdou-spa/threads-1",
+          "source_type": "品牌自己說",
+          "published_at": "2026-12-02"
+        },
+        {
+          "channel": "商家動態",
+          "title": "十二月駐點整復時間",
+          "url": "https://example.com/showdou-spa/update-12",
+          "source_type": "品牌自己說",
+          "published_at": "2026-12-03"
+        }
+      ]
+    },
+    "answers": {
+      "label": "回答變化",
+      "l1_mention": { "current": 11, "previous": 8, "of": 20 },
+      "l2_recommend": { "current": 7, "previous": 5, "of": 20 },
+      "dedupe_rule": "同週×平台×題去重"
+    },
+    "inquiries": {
+      "label": "詢問來源",
+      "status": "na"
+    },
+    "next": {
+      "label": "下一步",
+      "actions": [
+        {
+          "action": "把「第一次去要準備什麼」補進官網問答",
+          "owner": "店長",
+          "due": "2026-12-10"
+        },
+        {
+          "action": "同一組 20 題重問一次，記下日期與引用頁",
+          "owner": "阿男",
+          "due": "2026-12-11"
+        },
+        {
+          "action": "邀 2 位在地部落客實際到店，文中標合作",
+          "owner": "店長",
+          "due": "2026-12-15"
+        }
+      ]
+    }
+  }
+}

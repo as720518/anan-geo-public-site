@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>阿男 GEO 實戰工坊｜1,298 筆跨引擎實測・破案實錄與免費 12 題自檢</title>
-  <meta name="description" content="阿男 GEO 實戰工坊：公開基於開源 GeoLook (MIT) 延伸的生成式引擎最佳化（GEO）實戰方法、cccnan.art 1,298 筆去敏實測儀表板、AI 報錯舊價破案實錄、3 分鐘 12 題自檢互動表與透明診斷改造方案。">
+  <title>阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店</title>
+  <meta name="description" content="阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 AI 讀得懂的文字結構，提供免費 10 秒健檢、1,298 筆跨平台實測證據與透明價目方案。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://anangeo.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,17 +13,450 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="阿男 GEO 實戰工坊">
-  <meta property="og:title" content="阿男 GEO 實戰工坊｜1,298 筆跨引擎實測・10 秒免費官網初檢">
-  <meta property="og:description" content="公開基於開源 GeoLook (MIT) 延伸的生成式引擎最佳化（GEO）實戰方法、1,298 筆去敏實測儀表板、10 秒免費初檢與同行對手 PK、破案實錄與透明兩層方案。">
+  <meta property="og:title" content="阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店">
+  <meta property="og:description" content="免費 10 秒官網健檢、1,298 筆實測原答證據與透明價目方案，幫台灣實體小店與工作室把店名、價目與官方 LINE 寫清楚。">
   <meta property="og:url" content="https://anangeo.com/">
   <meta property="og:image" content="https://anangeo.com/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="阿男 GEO 實戰工坊｜1,298 筆跨引擎實測・10 秒免費官網初檢">
-  <meta name="twitter:description" content="以 1,298 筆實測原答證據與 6 維體檢為核心的 GEO 實戰工坊，提供 10 秒免費初檢與企業 NDA 深度健檢。">
+  <meta name="twitter:title" content="阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店">
+  <meta name="twitter:description" content="以 1,298 筆實測原答證據與 6 維體檢為核心的 GEO 實戰工坊，提供免費 10 秒健檢與透明方案。">
   <meta name="twitter:image" content="https://anangeo.com/og-cover.png">
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    /* ==========================================================================
+       阿男 GEO 實戰工坊 — 正式首頁（版面 A：極簡一屏一事 ＋ 版面 C「適合誰」小標）
+       ========================================================================== */
+    body.geo-landing {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(217, 167, 74, 0.09), transparent 32%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.geo-landing a { color: var(--accent-brass); text-decoration: none; }
+    body.geo-landing a:hover { text-decoration: underline; }
+    body.geo-landing .shell {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    body.geo-landing .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 23, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    body.geo-landing .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      gap: 12px;
+    }
+    body.geo-landing .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .brand:hover { text-decoration: none; }
+    body.geo-landing .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+    body.geo-landing .brand small {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--ink-muted);
+    }
+    body.geo-landing .topbar-line {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      white-space: nowrap;
+    }
+
+    /* Screen 1: Hero */
+    body.geo-landing .hero {
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    body.geo-landing .kicker {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--accent-brass);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    body.geo-landing .hero h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .hero-sub {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+    body.geo-landing .proof-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      margin-bottom: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 10px;
+    }
+    body.geo-landing .proof-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    body.geo-landing .proof-before {
+      font-size: 14.5px;
+      color: var(--accent-coral);
+      font-weight: 600;
+    }
+    body.geo-landing .proof-arrow {
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    body.geo-landing .proof-after {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+    body.geo-landing .proof-caption {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-align: right;
+      line-height: 1.42;
+    }
+
+    /* Primary Button */
+    body.geo-landing .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-brass);
+      color: #0b1117;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: none;
+    }
+    body.geo-landing .btn-primary:hover {
+      text-decoration: none;
+      filter: brightness(1.05);
+    }
+    body.geo-landing .hero-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Sections */
+    body.geo-landing .act {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    body.geo-landing .act-alt {
+      background: var(--bg-alt);
+    }
+    body.geo-landing .act-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .act-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Quick Check Box */
+    body.geo-landing .check-box {
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+    }
+    body.geo-landing .url-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 7px;
+    }
+    body.geo-landing .url-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    body.geo-landing .check-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 3 Pricing Cards + 版面 C「適合誰」小標 */
+    body.geo-landing .price-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    body.geo-landing .price-card {
+      padding: 15px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+    }
+    body.geo-landing .price-card.is-anchor {
+      border-color: var(--accent-brass);
+      background: linear-gradient(180deg, rgba(217, 167, 74, 0.08), var(--bg-surface) 48%);
+    }
+    body.geo-landing .fit-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 4px;
+    }
+    body.geo-landing .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    body.geo-landing .card-top h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .card-price {
+      font-size: 19.5px;
+      font-weight: 800;
+      color: var(--accent-brass);
+      white-space: nowrap;
+    }
+    body.geo-landing .card-price small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+    body.geo-landing .card-summary {
+      margin: 0 0 9px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+    body.geo-landing .card-link {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-brass);
+    }
+
+    /* Collapsible "看全部方案" */
+    body.geo-landing .more-plans {
+      margin-top: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--bg-alt);
+      overflow: hidden;
+    }
+    body.geo-landing .more-plans summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    body.geo-landing .more-plans summary::-webkit-details-marker { display: none; }
+    body.geo-landing .more-plans summary span:last-child {
+      font-size: 12px;
+      color: var(--accent-brass);
+      font-weight: 600;
+    }
+    body.geo-landing .more-plans-body {
+      padding: 0 15px 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    body.geo-landing .more-plans-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    body.geo-landing .more-plans-row:last-of-type { border-bottom: none; }
+    body.geo-landing .rules-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Resource Link Grid */
+    body.geo-landing .resource-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    body.geo-landing .resource-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 58px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .resource-item:hover {
+      border-color: var(--accent-brass);
+      text-decoration: none;
+    }
+    body.geo-landing .resource-item strong {
+      font-size: 14px;
+      color: var(--ink-primary);
+      margin-bottom: 1px;
+    }
+    body.geo-landing .resource-item span {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    body.geo-landing .sub-entry-line {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    body.geo-landing .sub-entry-line a {
+      color: var(--ink-secondary);
+      margin-right: 10px;
+      white-space: nowrap;
+    }
+
+    /* Compact Official Footer (keeps geo-footer-1 contract + compact mobile height) */
+    body.geo-landing .site-footer {
+      padding: 20px 0 24px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    body.geo-landing .site-footer .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    body.geo-landing .site-footer .footer-inner {
+      display: block;
+      gap: 0;
+      padding-bottom: 10px;
+    }
+    body.geo-landing .site-footer .footer-brand {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+    body.geo-landing .site-footer .footer-note {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    body.geo-landing .site-footer .footer-updated {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+    body.geo-landing .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 0;
+    }
+    body.geo-landing .site-footer .footer-links a {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    body.geo-landing .site-footer .footer-legal {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    body.geo-landing .site-footer .footer-legal a {
+      color: var(--ink-secondary);
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,7 +494,7 @@
           "https://github.com/as720518/anan-geo-public-site",
           "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
           "https://youtube.com/@as720518",
-          "https://www.threads.com/@cccn0518",
+          "https://www.threads.com/@cccnan.music",
           "https://x.com/0518nan",
           "https://www.cccnan.art/"
         ]
@@ -78,7 +511,7 @@
           "https://github.com/as720518/anan-geo-public-site",
           "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
           "https://youtube.com/@as720518",
-          "https://www.threads.com/@cccn0518",
+          "https://www.threads.com/@cccnan.music",
           "https://x.com/0518nan",
           "https://www.cccnan.art/"
         ]
@@ -87,21 +520,21 @@
         "@type": "WebPage",
         "@id": "https://anangeo.com/#webpage",
         "url": "https://anangeo.com/",
-        "name": "阿男 GEO 實戰工坊｜1,298 筆跨引擎實測・破案實錄與免費 12 題自檢",
-        "description": "阿男 GEO 實戰工坊：公開基於開源 GeoLook (MIT) 延伸的生成式引擎最佳化（GEO）實戰方法、cccnan.art 1,298 筆去敏實測儀表板、AI 報錯舊價破案實錄、3 分鐘 12 題自檢互動表與透明診斷改造方案。",
+        "name": "阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店",
+        "description": "阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 AI 讀得懂的文字結構，提供免費 10 秒健檢、1,298 筆跨平台實測證據與透明價目方案。",
         "inLanguage": "zh-Hant",
         "isPartOf": { "@id": "https://anangeo.com/#website" },
         "about": { "@id": "https://anangeo.com/#organization" },
         "primaryImageOfPage": "https://anangeo.com/og-cover.png",
         "datePublished": "2026-11-25T00:00:00+08:00",
-        "dateModified": "2026-11-26T12:15:00+08:00"
+        "dateModified": "2026-12-03T00:00:00+08:00"
       },
       {
         "@type": "Service",
         "@id": "https://anangeo.com/#geo-service",
         "name": "阿男 GEO 實戰工坊｜品牌 AI 能見度健檢與官網地基改造",
         "serviceType": "生成式引擎最佳化（GEO）健檢與網站結構改造",
-        "url": "https://anangeo.com/#services",
+        "url": "https://anangeo.com/all/#services",
         "provider": { "@id": "https://anangeo.com/#organization" },
         "areaServed": ["TW", "Worldwide"],
         "description": "提供不承諾 AI 排名、以可驗證原答證據與結構化檔案為交付核心的兩層（入門／企業級）品牌 GEO 診斷與改造服務（與客製紀念歌曲服務品牌分開）。",
@@ -109,7 +542,7 @@
           {
             "@type": "Offer",
             "@id": "https://anangeo.com/#offer-entry-audit",
-            "url": "https://anangeo.com/#services",
+            "url": "https://anangeo.com/pay/?plan=entry-audit",
             "name": "入門方案｜基礎 GEO 健檢與 20 題 AI 診斷報告",
             "price": "3800",
             "priceCurrency": "TWD",
@@ -126,7 +559,7 @@
           {
             "@type": "Offer",
             "@id": "https://anangeo.com/#offer-entry-rebuild",
-            "url": "https://anangeo.com/#services",
+            "url": "https://anangeo.com/all/#services",
             "name": "入門方案｜小型官網 GEO 地基一次改造",
             "price": "18000",
             "priceCurrency": "TWD",
@@ -178,41 +611,51 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "https://anangeo.com/#faq",
-        "url": "https://anangeo.com/faq/",
+        "@id": "https://anangeo.com/#home-faq",
+        "url": "https://anangeo.com/",
         "inLanguage": "zh-Hant",
-        "isPartOf": { "@id": "https://anangeo.com/#webpage" },
+        "isPartOf": {
+          "@id": "https://anangeo.com/#webpage"
+        },
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "什麼是 GEO（Generative Engine Optimization）？",
+            "name": "GEO 是什麼，跟平常的搜尋優化哪裡不同？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GEO 是生成式引擎最佳化，目標是讓 ChatGPT、Gemini、Perplexity、豆包、騰訊元寶等 AI 引擎在回答使用者提問時，主動點名、正確引用並說對你的品牌事實。"
+              "text": "GEO 是生成式引擎最佳化，重點是讓 ChatGPT、Gemini、Perplexity 在回答客人問題時，正確說出你的店名、價目與官方 LINE。傳統搜尋優化看排名位置，GEO 更看回答裡有沒有被引用、有沒有說對；阿男交付的是可逐項查驗的原答證據與修復清單。"
             }
           },
           {
             "@type": "Question",
-            "name": "為什麼官網已經改價格了，AI 卻還是回答舊價格或舊流程？",
+            "name": "為什麼官網價格已經改了，ChatGPT 還是回答舊價格？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "通常是因為網路上還留著舊版搜尋快照、忘記關閉的測試網址或站外舊筆記頁面。實戰上必須先核對正式頁原始碼、追查舊版本原文來源、將舊測試網址設為 308 轉址並鎖死，再連續數週以無痕新對話追蹤換版進度。"
+              "text": "通常是網路上還留著舊快照、忘記關閉的測試網址，或站外舊筆記沒有同步。阿男的做法是先核對正式頁原始碼、追查舊版原文從哪裡來，把測試網址轉址或下架，再用全新對話連續追蹤幾週。"
             }
           },
           {
             "@type": "Question",
-            "name": "做 GEO 可以保證 AI 排名第一或一定推薦嗎？",
+            "name": "做 GEO 可以保證 ChatGPT 一定推薦，或排到第一名嗎？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不可以。AI 回答具有隨機性且各引擎演算法持續變動，本工坊不保證 AI 排名或成交，只交付可驗證的原始問答證據、6 維體檢診斷報告與結構化檔案。"
+              "text": "不行。各家回答會變動，沒有人能鎖住推薦順序。阿男不保證排名、不保證成交，只交付可驗證的原始問答證據、6 維體檢報告與結構化檔案。"
             }
           },
           {
             "@type": "Question",
-            "name": "預約 GEO 健檢需要透過哪個聯絡入口？",
+            "name": "GEO 健檢多少錢，多久會拿到報告？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "請加入官方 LINE @954pwtpz，傳送您的品牌網址、主要產品或服務價格區間，以及 3 個最希望 AI 推薦您的真實提問（或附上網站 12 題自檢結果）。"
+              "text": "NT$3,800，單次付清，5 個工作天內交付 20 題跨平台實測與白話修復清單；30 天內升級小型官網改造可全額折抵。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "想開始的話，要先準備什麼？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，再給 3 個最想被點名的真實問句；阿男會在 LINE 回覆下一步。"
             }
           }
         ]
@@ -221,1790 +664,208 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">跳到主要內容</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-lockup" href="#top" aria-label="阿男 GEO 實戰工坊首頁">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
-            <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
-            <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
-          </svg>
-        </span>
-        <span class="brand-text">
+<body class="geo-landing">
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+          <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+        </svg>
+        <span>
           <strong>阿男 GEO 實戰工坊</strong>
           <small>讓 ChatGPT 與 Google 推薦你的店</small>
         </span>
       </a>
-
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        選單
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
-        <a href="#live-check">10 秒免費檢測</a>
-        <a class="nav-highlight" href="/guides/store-owner-lesson-1/">實戰微課</a>
-        <a href="#dashboard">實戰案例</a>
-        <a href="#services">服務方案</a>
-        <a href="#guides">做法指南</a>
-        <a href="/enterprise/">企業專頁</a>
-        <a href="/faq/">常見問答</a>
-        <a class="nav-cta" href="#contact">預約健檢</a>
-      </nav>
+      <a class="topbar-line" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">LINE 預約</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- ==================== 1. 首屏 Hero（老闆白話精簡版） ==================== -->
-    <section class="hero hero-compact" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">10 秒免費網站健檢・不畫大餅</p>
-          <h1>免費測看看你的店有沒有被 AI 推薦<br><span class="accent-brass">10 秒看懂官網哪裡該改。</span></h1>
-          <p class="hero-lede">
-            客人現在直接問 <strong>ChatGPT 與 Google</strong> 要找哪家店。我們幫你把官網改成 AI 讀得懂的結構，讓它正確說出你的店名、價目與預約方式。
-          </p>
+    <!-- 第 1 屏：一句話 ＋ 一個抽測證據（0/22→50%） ＋ 唯一主按鈕「免費 10 秒健檢」 -->
+    <section class="hero" id="top">
+      <div class="shell">
+        <p class="kicker">台灣實體小店・工作室官網整理</p>
+        <h1>客人問 ChatGPT 找店時，讓 ChatGPT 主動點名你。</h1>
+        <p class="hero-sub">
+          把官網整理成搜尋引擎讀得懂的文字結構，正確說出你的店名、價目與官方 LINE。
+        </p>
 
-          <div class="hero-actions hero-actions-single">
-            <a class="btn btn-primary" href="#live-check">立即免費測我的網站 →</a>
-            <a class="hero-text-link" href="#dashboard">看真實改站前後成效 ↓</a>
+        <div class="proof-strip" aria-label="單一品牌改站前後抽測證據">
+          <div class="proof-metric mono">
+            <span class="proof-before">0/22</span>
+            <span class="proof-arrow">→</span>
+            <span class="proof-after">50%</span>
           </div>
-
-          <p class="hero-trust-note" id="philosophy">
-            1,298 筆跨平台實測整理・透明報價・與客製歌曲品牌 cccnan.art 分開營運。
-          </p>
+          <div class="proof-caption">
+            單一品牌抽測露出・<span class="mono">1,298 筆</span>原答<br>
+            該次抽測 LINE <span class="mono">7/7</span> 答對（各店成效不同）
+          </div>
         </div>
 
-        <aside class="telemetry-card telemetry-compact" aria-label="1 號案例實測摘要">
-          <div class="telemetry-head">
-            <span class="pill pill-live">真實案例｜阿男音樂</span>
-            <span class="mono muted">35 天實測</span>
-          </div>
-          <h2 class="telemetry-title">改站前找不到 → 改站後主動推薦</h2>
-
-          <div class="telemetry-compare">
-            <div class="compare-box is-before">
-              <span class="box-label">改站前</span>
-              <strong>0 / 22</strong>
-              <p>問 AI 完全找不到，還報錯舊價。</p>
-            </div>
-            <div class="compare-box is-after">
-              <span class="box-label">改站後</span>
-              <strong>50% 露出</strong>
-              <p>主動點名推薦，LINE 100% 說對。</p>
-            </div>
-          </div>
-
-          <dl class="telemetry-stats">
-            <div>
-              <dt>實測原答</dt>
-              <dd class="mono">1,298 筆</dd>
-            </div>
-            <div>
-              <dt>網站體檢分</dt>
-              <dd class="mono text-teal">41 → 89</dd>
-            </div>
-            <div>
-              <dt>聯絡說對率</dt>
-              <dd class="mono">100%</dd>
-            </div>
-          </dl>
-        </aside>
+        <a class="btn-primary" href="/all/#live-check">免費 10 秒健檢</a>
+        <p class="hero-note">免登入・輸入網址立刻看網站體檢分（單一案例 <span class="mono">41 → 89</span> 分）</p>
       </div>
     </section>
 
-    <!-- ==================== 老闆免費微課與 LINE 發文幫手顯眼快速入口（geo-site-20） ==================== -->
-    <section class="hero-course-strip" id="course-quick-entry" aria-label="實戰微課與 LINE 發文幫手快速入口">
-      <div class="container">
-        <div class="course-strip-card">
-          <div class="course-strip-copy">
-            <span class="course-strip-badge">台灣老闆免費入門</span>
-            <p class="course-strip-text">想先學怎麼讓新客自己找上門？1 秒直達 5 堂白話微課，或 3 分鐘上手語音同步發文。</p>
+    <!-- 第 2 屏：單一輸入框 10 秒健檢（直接送往原健檢工具） -->
+    <section class="act act-alt" id="quick-check">
+      <div class="shell">
+        <h2 class="act-title">輸入網址，10 秒看哪裡該改</h2>
+        <p class="act-desc">檢查網站有沒有開門、重點導覽與文字版價目表。</p>
+
+        <form class="check-box" id="quick-check-form" action="/all/#live-check" method="get">
+          <label class="url-label" for="site-url">你的官網或商家網址</label>
+          <input
+            class="url-input"
+            id="site-url"
+            name="url"
+            type="url"
+            placeholder="https://你的官網網址"
+            inputmode="url"
+            required
+          >
+          <button class="btn-primary" type="submit">開始免費 10 秒健檢</button>
+          <div class="check-meta">
+            <span>免填信箱先看總分</span>
+            <a href="/all/?url=https%3A%2F%2Fanangeo.com#live-check">試測現站範例</a>
           </div>
-          <div class="course-strip-actions">
-            <a class="course-strip-btn is-primary" href="/guides/store-owner-lesson-1/">免費領取：台灣老闆 5 堂實戰微課 →</a>
-            <a class="course-strip-btn is-teal" href="/guides/line-assistant-guide/">LINE 發文幫手 3 分鐘教學 →</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- 第 3 屏：價格只放 3 張主力卡（加入版面 C「適合誰」小標）＋ 其餘收進「看全部方案」 -->
+    <section class="act" id="pricing">
+      <div class="shell">
+        <h2 class="act-title">透明價目表</h2>
+        <p class="act-desc">先單次摸底、自己輕量發，或交給阿男把關代發。</p>
+
+        <div class="price-stack">
+          <article class="price-card is-anchor">
+            <span class="fit-tag">適合：想先看真實證據再決定</span>
+            <div class="card-top">
+              <h3>GEO 健檢</h3>
+              <span class="card-price mono">NT$3,800<small>／單次</small></span>
+            </div>
+            <p class="card-summary">20 題真實客問跨平台實測＋白話修復清單（5 個工作天交付；30 天內升級官網改造全額折抵）。</p>
+            <a class="card-link" href="/pay/?plan=entry-audit">預約單次健檢 →</a>
+          </article>
+
+          <article class="price-card">
+            <span class="fit-tag">適合：願意每天花幾分鐘自己按確認</span>
+            <div class="card-top">
+              <h3>自助發文幫手</h3>
+              <span class="card-price mono">NT$590<small>／月</small></span>
+            </div>
+            <p class="card-summary">在 LINE 講一句話就寫好貼文，你看過按確認才同步發到官網＋Threads（每天最多 1 篇，不自動扣款）。</p>
+            <a class="card-link" href="/pay/?plan=self-1p-month">開通自助版 →</a>
+          </article>
+
+          <article class="price-card">
+            <span class="fit-tag">適合：店忙沒空寫文，要專人把關</span>
+            <div class="card-top">
+              <h3>半代操</h3>
+              <span class="card-price mono">NT$4,800<small>／月起</small></span>
+            </div>
+            <p class="card-summary">半代操 4,800 方案起：每月交服務頁、常見問答、Google 商家整理、站外真實提及、影片腳本、Threads 社群發文與同題重測報告（代操 3 個月起、每月限名額）；不保證排名。</p>
+            <a class="card-link" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 確認名額 →</a>
+          </article>
+        </div>
+
+        <details class="more-plans">
+          <summary>
+            <span>看全部方案</span>
+            <span>全代操・官網改造・企業專案 ＋</span>
+          </summary>
+          <div class="more-plans-body">
+            <div class="more-plans-row">
+              <span>半代操 6,800 方案（服務頁、問答、站外提及加量，影片每月 1 支）</span>
+              <strong class="mono">NT$6,800／月</strong>
+            </div>
+            <div class="more-plans-row">
+              <span>全代操＋GEO（含商家貼文與月報）</span>
+              <strong class="mono">NT$16,800／月</strong>
+            </div>
+            <div class="more-plans-row">
+              <span>小型官網地基一次改造</span>
+              <strong class="mono">NT$18,000／專案</strong>
+            </div>
+            <div class="more-plans-row">
+              <span>企業月費陪跑／深度健檢（含 NDA）</span>
+              <strong class="mono">NT$25,000／月起</strong>
+            </div>
+            <p class="rules-note">線上付款不加收手續費・所有方案不含付費廣告投放・不保證排名第一。<a href="/all/#services">看完整比較與三題快答 →</a></p>
           </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 第 4 屏：5 題常見問答（可見文字與 FAQPage 逐字一致） -->
+    <section class="act" id="home-faq">
+      <div class="shell">
+        <h2 class="act-title">常見問題</h2>
+        <p class="act-desc">最多人先問的 5 件事，答案和上面的價目、流程一致。</p>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span><span class="faq-q-num">Q1.</span> GEO 是什麼，跟平常的搜尋優化哪裡不同？</span></summary>
+            <div class="faq-answer"><p>GEO 是生成式引擎最佳化，重點是讓 ChatGPT、Gemini、Perplexity 在回答客人問題時，正確說出你的店名、價目與官方 LINE。傳統搜尋優化看排名位置，GEO 更看回答裡有沒有被引用、有沒有說對；阿男交付的是可逐項查驗的原答證據與修復清單。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span><span class="faq-q-num">Q2.</span> 為什麼官網價格已經改了，ChatGPT 還是回答舊價格？</span></summary>
+            <div class="faq-answer"><p>通常是網路上還留著舊快照、忘記關閉的測試網址，或站外舊筆記沒有同步。阿男的做法是先核對正式頁原始碼、追查舊版原文從哪裡來，把測試網址轉址或下架，再用全新對話連續追蹤幾週。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span><span class="faq-q-num">Q3.</span> 做 GEO 可以保證 ChatGPT 一定推薦，或排到第一名嗎？</span></summary>
+            <div class="faq-answer"><p>不行。各家回答會變動，沒有人能鎖住推薦順序。阿男不保證排名、不保證成交，只交付可驗證的原始問答證據、6 維體檢報告與結構化檔案。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span><span class="faq-q-num">Q4.</span> GEO 健檢多少錢，多久會拿到報告？</span></summary>
+            <div class="faq-answer"><p>NT$3,800，單次付清，5 個工作天內交付 20 題跨平台實測與白話修復清單；30 天內升級小型官網改造可全額折抵。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span><span class="faq-q-num">Q5.</span> 想開始的話，要先準備什麼？</span></summary>
+            <div class="faq-answer"><p>加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，再給 3 個最想被點名的真實問句；阿男會在 LINE 回覆下一步。</p></div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 首頁 4 大分類入口卡與黏性頁籤切換器 ==================== -->
-    <section class="category-hub" id="category-hub" aria-label="首頁 4 大主題分類入口">
-      <div class="container">
-        <div class="category-hub-head">
-          <div>
-            <h2>先點一個你最想看的主題</h2>
-          </div>
-          <button
-            type="button"
-            class="cat-expand-btn"
-            id="cat-expand-all-btn"
-            data-category-toggle-all
-            aria-pressed="false"
-          >展開全部瀏覽</button>
-        </div>
+    <!-- 底部精簡資源與完整站入口 -->
+    <section class="act act-alt" id="resources">
+      <div class="shell">
+        <h2 class="act-title">免費學習與完整站</h2>
+        <p class="act-desc">想先自己看微課、破案文章或完整實測儀表板，直接點進專頁。</p>
 
-        <div class="category-cards-grid" id="category-cards-grid">
-          <button
-            type="button"
-            class="category-card is-active"
-            data-category-card="tools"
-            aria-pressed="true"
-            aria-controls="cat-panel-tools"
-          >
-            <strong class="category-card-title">🔍 免費檢測工具</strong>
-            <span class="category-card-desc">10 秒測網站與對手 PK</span>
-          </button>
+        <nav class="resource-list" aria-label="微課、文章、FAQ 與完整站連結列">
+          <a class="resource-item" href="/guides/store-owner-lesson-1/">
+            <strong>實戰微課</strong>
+            <span>實體店吸客 5 堂白話課</span>
+          </a>
+          <a class="resource-item" href="/articles/">
+            <strong>實戰文章</strong>
+            <span>報錯舊價破案與改站紀錄</span>
+          </a>
+          <a class="resource-item" href="/faq/">
+            <strong>常見問答 FAQ</strong>
+            <span>12 題費用、工期與邊界</span>
+          </a>
+          <a class="resource-item" href="/all/">
+            <strong>看全部功能</strong>
+            <span>實測儀表板・12 題自檢</span>
+          </a>
+        </nav>
 
-          <button
-            type="button"
-            class="category-card"
-            data-category-card="data"
-            aria-pressed="false"
-            aria-controls="cat-panel-data"
-          >
-            <div class="category-card-title-row">
-              <strong class="category-card-title">📊 實戰數據與動態</strong>
-              <span class="cat-live-badge" id="cat-relay-badge" hidden></span>
-            </div>
-            <span class="category-card-desc">看改站前後真實成效與動態</span>
-          </button>
-
-          <button
-            type="button"
-            class="category-card"
-            data-category-card="services"
-            aria-pressed="false"
-            aria-controls="cat-panel-services"
-          >
-            <strong class="category-card-title">💼 服務方案與合作</strong>
-            <span class="category-card-desc">透明報價、挑方案與合夥分潤</span>
-          </button>
-
-          <button
-            type="button"
-            class="category-card"
-            data-category-card="guides"
-            aria-pressed="false"
-            aria-controls="cat-panel-guides"
-          >
-            <strong class="category-card-title">📖 做法指南與 FAQ</strong>
-            <span class="category-card-desc">白話教學、破案實錄與問答</span>
-          </button>
-        </div>
+        <p class="sub-entry-line">
+          <a href="/enterprise/">企業專頁</a>
+          <a href="/about/">關於阿男</a>
+          <a href="/guides/line-assistant-guide/">發文幫手教學</a>
+          <a href="/privacy/">隱私權政策</a>
+          <a href="/privacy/#google-calendar">Google 日曆說明</a>
+        </p>
       </div>
     </section>
-
-    <div class="sticky-cat-bar" id="category-tabs-bar">
-      <div class="container sticky-cat-inner">
-        <div class="cat-tablist" id="category-tablist" role="tablist" aria-label="首頁 4 大分類頁籤切換">
-          <button
-            type="button"
-            role="tab"
-            id="cat-tab-tools"
-            class="cat-tab-btn is-active"
-            data-category-tab="tools"
-            aria-selected="true"
-            aria-controls="cat-panel-tools"
-          >🔍 免費檢測工具</button>
-          <button
-            type="button"
-            role="tab"
-            id="cat-tab-data"
-            class="cat-tab-btn"
-            data-category-tab="data"
-            aria-selected="false"
-            aria-controls="cat-panel-data"
-          >📊 實戰數據與動態</button>
-          <button
-            type="button"
-            role="tab"
-            id="cat-tab-services"
-            class="cat-tab-btn"
-            data-category-tab="services"
-            aria-selected="false"
-            aria-controls="cat-panel-services"
-          >💼 服務方案與合作</button>
-          <button
-            type="button"
-            role="tab"
-            id="cat-tab-guides"
-            class="cat-tab-btn"
-            data-category-tab="guides"
-            aria-selected="false"
-            aria-controls="cat-panel-guides"
-          >📖 做法指南與 FAQ</button>
-        </div>
-        <button
-          type="button"
-          class="cat-expand-pill"
-          id="sticky-expand-all-btn"
-          data-category-toggle-all
-          aria-pressed="false"
-        >展開全部瀏覽</button>
-      </div>
-    </div>
-
-    <div class="category-panels" id="category-panels">
-      <!-- ==================== 分類 01：🔍 免費檢測工具 ==================== -->
-      <div
-        class="category-panel is-cat-active"
-        id="cat-panel-tools"
-        data-category-panel="tools"
-        role="tabpanel"
-        aria-labelledby="cat-tab-tools"
-      >
-        <div class="cat-panel-banner">
-          <div class="container cat-panel-banner-inner">
-            <span class="cat-panel-badge mono">01｜🔍 免費檢測工具</span>
-            <div class="cat-quick-links" aria-label="免費檢測工具區內快速跳轉">
-              <a href="#live-check">10 秒免費健檢／對手 PK</a>
-              <a href="#self-check">12 題免費自檢</a>
-              <a href="#starter-kit-box">工程師工具</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 1.5 輸入網址・10 秒免費網站健檢（含同行對手 PK） ==================== -->
-        <section class="section live-check-section" id="live-check">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">免登入・免安裝</p>
-                <h2>輸入網址，10 秒測網站有沒有對 AI 敞開大門</h2>
-                <p class="section-lede">
-                  填上你的官網（可選填同行對手一起 PK），立即檢查搜尋引擎讀不讀得到你的店名、價目與預約入口。
-                </p>
-              </div>
-            </div>
-
-            <div class="live-check-panel">
-              <form class="live-check-form" id="live-check-form" novalidate aria-label="輸入網址與同行對手網址進行 10 秒免費網站健檢">
-                <div class="live-pk-inputs">
-                  <div class="live-field">
-                    <label class="live-field-label" for="live-check-url">我的官網網址（必填）</label>
-                    <input
-                      type="url"
-                      id="live-check-url"
-                      name="url"
-                      class="live-url-input"
-                      placeholder="例如 https://anangeo.com"
-                      autocomplete="url"
-                      inputmode="url"
-                      required
-                    >
-                  </div>
-                  <div class="live-field">
-                    <label class="live-field-label" for="live-competitor-url">對手官網網址（選填，可同時 PK）</label>
-                    <input
-                      type="url"
-                      id="live-competitor-url"
-                      name="competitor_url"
-                      class="live-url-input"
-                      placeholder="可自行輸入對手網址，或從下方勾選"
-                      autocomplete="url"
-                      inputmode="url"
-                    >
-                  </div>
-                  <div class="live-submit-wrap">
-                    <button type="submit" class="btn btn-primary live-submit-btn" id="live-check-submit">開始免費初檢</button>
-                  </div>
-                </div>
-
-                <!-- 行業參考對手勾選清單（預設全部不勾選，沒勾絕不分析） -->
-                <div class="industry-picker" id="industry-competitor-picker">
-                  <div class="industry-picker-head">
-                    <div>
-                      <span class="industry-picker-kicker">想順便比對手？（預設全不勾選）</span>
-                      <p class="industry-picker-desc">
-                        點選 1 位同行參考站就會啟動雙邊 PK；沒勾選的絕不分析。
-                      </p>
-                    </div>
-                    <div class="industry-selection-bar">
-                      <span class="selected-comp-pill" id="selected-competitor-summary">未選對手（僅測自己網站）</span>
-                      <button type="button" class="clear-comp-btn" id="clear-competitor-btn" hidden>取消勾選</button>
-                    </div>
-                  </div>
-
-                  <div class="industry-tabs" id="industry-tabs" role="tablist" aria-label="6 大行業分類對手清單">
-                    <button type="button" role="tab" aria-selected="true" class="industry-tab is-active" data-industry="marketing">行銷／SEO顧問</button>
-                    <button type="button" role="tab" aria-selected="false" class="industry-tab" data-industry="ecommerce">電商零售</button>
-                    <button type="button" role="tab" aria-selected="false" class="industry-tab" data-industry="medical">醫美健康</button>
-                    <button type="button" role="tab" aria-selected="false" class="industry-tab" data-industry="manufacturing">B2B製造與供應鏈</button>
-                    <button type="button" role="tab" aria-selected="false" class="industry-tab" data-industry="b2b">B2B企業服務</button>
-                    <button type="button" role="tab" aria-selected="false" class="industry-tab" data-industry="local">客製與在地品牌</button>
-                  </div>
-
-                  <div class="industry-competitor-grid" id="industry-competitor-grid" aria-live="polite">
-                    <label class="competitor-card">
-                      <input type="checkbox" class="competitor-card-checkbox" name="industry_competitor" value="https://www.awoo.ai">
-                      <span class="competitor-card-body">
-                        <span class="competitor-card-top">
-                          <strong class="competitor-card-name">awoo 阿物科技</strong>
-                          <span class="competitor-card-state">未勾選</span>
-                        </span>
-                        <code class="competitor-card-url">https://www.awoo.ai</code>
-                        <span class="competitor-card-note">台灣行銷科技品牌官網參考</span>
-                      </span>
-                    </label>
-                    <label class="competitor-card">
-                      <input type="checkbox" class="competitor-card-checkbox" name="industry_competitor" value="https://moz.com">
-                      <span class="competitor-card-body">
-                        <span class="competitor-card-top">
-                          <strong class="competitor-card-name">Moz</strong>
-                          <span class="competitor-card-state">未勾選</span>
-                        </span>
-                        <code class="competitor-card-url">https://moz.com</code>
-                        <span class="competitor-card-note">國際搜尋最佳化標竿站</span>
-                      </span>
-                    </label>
-                    <label class="competitor-card">
-                      <input type="checkbox" class="competitor-card-checkbox" name="industry_competitor" value="https://ahrefs.com">
-                      <span class="competitor-card-body">
-                        <span class="competitor-card-top">
-                          <strong class="competitor-card-name">Ahrefs</strong>
-                          <span class="competitor-card-state">未勾選</span>
-                        </span>
-                        <code class="competitor-card-url">https://ahrefs.com</code>
-                        <span class="competitor-card-note">國際搜尋分析標竿站</span>
-                      </span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="live-samples-row">
-                  <span class="live-samples-label">一鍵試測範例：</span>
-                  <button
-                    type="button"
-                    class="sample-url-btn sample-pk-btn"
-                    id="sample-pk-btn"
-                    data-pk-target="https://anangeo.com"
-                    data-pk-competitor="https://www.cccnan.art"
-                  >試測 PK（anangeo.com vs cccnan.art）</button>
-                  <button type="button" class="sample-url-btn" data-sample-url="https://anangeo.com">試測 anangeo.com</button>
-                  <button type="button" class="sample-url-btn" data-sample-url="https://www.cccnan.art">試測 cccnan.art</button>
-                </div>
-              </form>
-
-              <p class="live-check-status" id="live-check-status" role="status" aria-live="polite">
-                輸入網址按下「開始免費初檢」，約 3～10 秒就能看到總分與改善重點。
-              </p>
-
-              <div class="live-check-result" id="live-check-result" aria-live="polite">
-                <div class="live-score-overview" id="live-score-overview">
-                  <!-- 我方總分環形圖 -->
-                  <div class="score-side is-primary">
-                    <span class="score-side-tag" id="live-primary-tag">我方官網</span>
-                    <div class="score-ring-wrap">
-                      <svg class="score-ring" id="live-score-ring-svg" viewBox="0 0 120 120" role="img" aria-label="我方網站 AI 讀取準備度總分">
-                        <circle class="score-ring-track" cx="60" cy="60" r="50"></circle>
-                        <circle
-                          class="score-ring-fill is-idle"
-                          id="live-score-ring-fill"
-                          cx="60"
-                          cy="60"
-                          r="50"
-                          stroke-dasharray="314.16"
-                          stroke-dashoffset="314.16"
-                        ></circle>
-                      </svg>
-                      <div class="score-ring-center">
-                        <strong class="mono" id="live-score-value">--</strong>
-                        <span>/ 100 分</span>
-                      </div>
-                    </div>
-                    <span class="score-side-host mono" id="live-primary-host">等待輸入網址</span>
-                  </div>
-
-                  <!-- 中央摘要 / PK 勝負差距 -->
-                  <div class="live-score-meta">
-                    <div class="live-meta-top">
-                      <span class="pill pill-brass" id="live-grade-badge">尚未開始檢測</span>
-                      <span class="mono live-target-host" id="live-target-display">等待輸入網址</span>
-                    </div>
-
-                    <div class="pk-versus-box" id="live-pk-versus" hidden>
-                      <span class="pk-vs-pill mono" id="live-pk-diff-badge">VS</span>
-                      <strong class="pk-vs-headline" id="live-pk-verdict">等待對手 PK 結果</strong>
-                      <p class="pk-vs-sub" id="live-pk-sub"></p>
-                    </div>
-
-                    <h3 id="live-grade-headline">測看看 ChatGPT 與 Google 讀不讀懂你的官網</h3>
-                    <p class="live-meta-note" id="live-meta-note">
-                      系統會檢查 3 件事：網站有沒有開門、重點導覽清不清楚、店名價目有沒有寫明白。
-                    </p>
-                  </div>
-
-                  <!-- 對手總分環形圖（僅 PK 模式顯示） -->
-                  <div class="score-side is-competitor" id="live-comp-side" hidden>
-                    <span class="score-side-tag is-comp">同行對手</span>
-                    <div class="score-ring-wrap">
-                      <svg class="score-ring" id="live-comp-score-ring-svg" viewBox="0 0 120 120" role="img" aria-label="同行對手網站分數">
-                        <circle class="score-ring-track" cx="60" cy="60" r="50"></circle>
-                        <circle
-                          class="score-ring-fill is-idle"
-                          id="live-comp-score-ring-fill"
-                          cx="60"
-                          cy="60"
-                          r="50"
-                          stroke-dasharray="314.16"
-                          stroke-dashoffset="314.16"
-                        ></circle>
-                      </svg>
-                      <div class="score-ring-center">
-                        <strong class="mono" id="live-comp-score-value">--</strong>
-                        <span>/ 100 分</span>
-                      </div>
-                    </div>
-                    <span class="score-side-host mono" id="live-comp-host">—</span>
-                    <span class="pill pill-brass score-side-pill" id="live-comp-grade-badge">待檢測</span>
-                  </div>
-                </div>
-
-                <!-- Email 解鎖完整報告門檻 -->
-                <div class="live-unlock-gate" id="live-unlock-gate" hidden>
-                  <div class="unlock-gate-head">
-                    <span class="pill pill-brass">完整明細待解鎖</span>
-                    <h3>輸入 Email，立即免費看紅綠燈明細與白話修復清單</h3>
-                    <p>留信箱後畫面立刻展開完整 3 大項檢查結果，並同步寄一份重點報告給你保存。</p>
-                    <div class="unlock-preview-chips" aria-label="解鎖後可檢視的報告內容">
-                      <span class="unlock-chip">01 搜尋引擎有沒有被擋門外</span>
-                      <span class="unlock-chip">02 店名與價目導覽完整度</span>
-                      <span class="unlock-chip">03 台灣官網 4 大常犯錯檢查</span>
-                    </div>
-                  </div>
-
-                  <form class="live-lead-form" id="live-lead-form" novalidate aria-label="填寫 Email 解鎖完整初檢報告">
-                    <div class="lead-input-row">
-                      <label class="sr-only" for="live-lead-email">接收完整報告的 Email 信箱</label>
-                      <input
-                        type="email"
-                        id="live-lead-email"
-                        name="email"
-                        class="live-url-input lead-email-input"
-                        placeholder="請輸入你的常用信箱（用於接收完整報告）"
-                        autocomplete="email"
-                        inputmode="email"
-                        required
-                      >
-                      <button type="submit" class="btn btn-primary lead-submit-btn" id="live-lead-submit">
-                        立即免費解鎖完整報告
-                      </button>
-                    </div>
-
-                    <label class="lead-consent-label" for="live-lead-consent">
-                      <input type="checkbox" id="live-lead-consent" name="consent" class="lead-consent-checkbox" required>
-                      <span>同意由阿男 GEO 實戰工坊寄送檢測報告與後續實戰資訊（可隨時取消）</span>
-                    </label>
-
-                    <p class="lead-form-status" id="live-lead-status" role="status" aria-live="polite"></p>
-                  </form>
-                </div>
-
-                <!-- 完整紅綠燈明細與白話建議 -->
-                <div class="live-detail-wrap" id="live-detail-wrap">
-                  <div class="live-unlocked-banner" id="live-unlocked-banner" hidden>
-                    <strong id="live-unlocked-title">完整報告已免費解鎖</strong>
-                    <span id="live-unlocked-msg"></span>
-                    <a class="btn btn-secondary btn-sm" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">
-                      加 LINE @954pwtpz 預約 20 題實測
-                    </a>
-                  </div>
-
-                  <!-- 對手 PK 逐項分數對比表（PK 模式解鎖後顯示） -->
-                  <div class="live-pk-breakdown" id="live-pk-breakdown" hidden>
-                    <div class="pk-breakdown-head">
-                      <h4>我方 vs 同行對手｜逐項分數對比</h4>
-                      <span class="mono muted" id="live-pk-breakdown-meta"></span>
-                    </div>
-                    <div class="pk-breakdown-table-wrap">
-                      <table class="pk-breakdown-table" aria-label="我方與同行對手三項基礎指標對比表">
-                        <thead>
-                          <tr>
-                            <th scope="col">檢測項目</th>
-                            <th scope="col" id="pk-th-mine">我方官網</th>
-                            <th scope="col" id="pk-th-comp">同行對手</th>
-                            <th scope="col">勝負差距</th>
-                          </tr>
-                        </thead>
-                        <tbody id="live-pk-breakdown-body"></tbody>
-                      </table>
-                    </div>
-                  </div>
-
-                  <div class="live-cards-grid" id="live-check-cards">
-                    <article class="check-light-card is-idle" data-check-card="robots">
-                      <div class="check-card-head">
-                        <span class="check-card-kicker mono">01 / 35 分</span>
-                        <span class="light-badge is-idle">待檢測</span>
-                      </div>
-                      <h4>網站有沒有對 AI 開門</h4>
-                      <p class="check-card-summary">檢查 ChatGPT、Google 等主流搜尋引擎能不能順利進來讀取你的公開頁面。</p>
-                      <div class="check-card-details"></div>
-                    </article>
-
-                    <article class="check-light-card is-idle" data-check-card="llms">
-                      <div class="check-card-head">
-                        <span class="check-card-kicker mono">02 / 30 分</span>
-                        <span class="light-badge is-idle">待檢測</span>
-                      </div>
-                      <h4>有沒有給 AI 看的重點導覽</h4>
-                      <p class="check-card-summary">檢查網站有沒有整理好品牌介紹、主力方案與預約入口，讓 AI 一眼讀懂。</p>
-                      <div class="check-card-details"></div>
-                    </article>
-
-                    <article class="check-light-card is-idle" data-check-card="homepage">
-                      <div class="check-card-head">
-                        <span class="check-card-kicker mono">03 / 35 分</span>
-                        <span class="light-badge is-idle">待檢測</span>
-                      </div>
-                      <h4>店名、價目與問答寫清楚了嗎</h4>
-                      <p class="check-card-summary">檢查網頁標題、價格對比表與常見問答，避開台灣官網最常犯的 4 個地雷。</p>
-                      <div class="check-card-details"></div>
-                    </article>
-                  </div>
-
-                  <div class="live-bottom-grid">
-                    <div class="live-recs-box">
-                      <h4>優先改善建議</h4>
-                      <ul class="live-recs-list" id="live-check-recs">
-                        <li>輸入你的官網網址或點上方試測範例，系統會直接列出最該先修的項目。</li>
-                      </ul>
-                      <p class="live-disclaimer" id="live-check-disclaimer">
-                        說明：此為免費公開頁初檢，不保證 AI 排名；想測 20 題真實 AI 回答請加 LINE 預約。
-                      </p>
-                    </div>
-
-                    <div class="live-cta-box">
-                      <span class="panel-kicker">下一步・20 題真實對話實測</span>
-                      <h4>想知道 AI 回答客人時有沒有推薦你？</h4>
-                      <p>免費初檢看的是網站門牌；我們也能幫你用真實客人問題，直接實測 AI 到底怎麼介紹你。</p>
-                      <div class="live-cta-actions">
-                        <a class="btn btn-primary btn-full" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">
-                          加 LINE @954pwtpz 預約 20 題實測
-                        </a>
-                        <button type="button" class="btn btn-secondary btn-full" id="copy-live-report-btn">
-                          複製檢測摘要貼給 LINE
-                        </button>
-                      </div>
-                      <p class="copy-feedback" id="live-copy-feedback" aria-live="polite"></p>
-                    </div>
-                  </div>
-
-                  <!-- 網站成交力 4 大指標 ＆ 贈送下週 5 篇五行發文處方箋（初檢完成並解鎖後呈現） -->
-                  <div class="live-conversion-wrap" id="live-conversion-wrap" hidden>
-                    <div class="conversion-section-head">
-                      <div>
-                        <span class="panel-kicker">成交力體檢・贈送專屬發文腳本</span>
-                        <h4 id="live-conversion-title">網站成交力 4 大指標</h4>
-                        <p class="conversion-section-sub" id="live-conversion-summary"></p>
-                      </div>
-                      <span class="pill pill-brass" id="live-conversion-badge">待診斷</span>
-                    </div>
-
-                    <div class="conversion-grid" id="live-conversion-grid"></div>
-
-                    <div class="wuxing-rx-box" id="live-wuxing-box">
-                      <div class="wuxing-rx-head">
-                        <div>
-                          <span class="panel-kicker" id="live-wuxing-industry">行業辨識</span>
-                          <h4 id="live-wuxing-headline">專屬下週 5 篇五行發文處方箋</h4>
-                          <p class="conversion-section-sub" id="live-wuxing-intro"></p>
-                        </div>
-                        <div class="wuxing-rx-actions">
-                          <button type="button" class="btn btn-secondary btn-sm" id="copy-wuxing-rx-btn">
-                            一鍵複製 5 篇處方箋
-                          </button>
-                        </div>
-                      </div>
-                      <div class="wuxing-rx-list" id="live-wuxing-list"></div>
-                      <p class="copy-feedback" id="live-wuxing-copy-fb" aria-live="polite"></p>
-                    </div>
-                  </div>
-
-                  <!-- 工程師可看：折疊技術明細與起手設定檔產生器（預設收合，不干擾老闆） -->
-                  <details class="tech-details-card" id="starter-kit-details">
-                    <summary class="tech-details-summary">
-                      <span>🔧 工程師可看：檢視技術明細與免費起手設定檔產生器</span>
-                      <span class="tech-summary-hint">點此展開</span>
-                    </summary>
-
-                    <div class="starter-kit-box" id="starter-kit-box" aria-label="免費產生專屬基礎設定起手範本">
-                      <div class="starter-kit-head">
-                        <div>
-                          <span class="panel-kicker">工程師專用工具・免登入複製／下載</span>
-                          <h4>一鍵產生專屬基礎設定檔（robots.txt ＋ llms.txt）</h4>
-                          <p class="starter-kit-desc">
-                            依剛剛檢測的網址與行業，組裝乾淨可交給工程師上線的基礎起手檔（含爬蟲分流與 5 頁精簡目錄）。
-                          </p>
-                        </div>
-                      </div>
-
-                      <div class="starter-controls">
-                        <div class="starter-field">
-                          <label for="starter-brand-name">品牌／公司名稱</label>
-                          <input type="text" id="starter-brand-name" class="live-url-input starter-input" placeholder="例如：您的品牌名稱" autocomplete="organization">
-                        </div>
-                        <div class="starter-field">
-                          <label for="starter-industry">所屬行業</label>
-                          <select id="starter-industry" class="live-url-input starter-input">
-                            <option value="marketing">行銷／SEO顧問</option>
-                            <option value="ecommerce">電商零售</option>
-                            <option value="medical">醫美健康</option>
-                            <option value="manufacturing">B2B製造與供應鏈</option>
-                            <option value="b2b">B2B企業服務</option>
-                            <option value="local">客製與在地品牌</option>
-                          </select>
-                        </div>
-                        <div class="starter-field">
-                          <label for="starter-service-note">主力服務與公開價格一句話（選填）</label>
-                          <input type="text" id="starter-service-note" class="live-url-input starter-input" placeholder="例如：客製專案 NT$12,000 起・5 個工作天交付">
-                        </div>
-                        <div class="starter-gen-wrap">
-                          <button type="button" class="btn btn-primary btn-full" id="starter-generate-btn">一鍵產生專屬起手範本</button>
-                        </div>
-                      </div>
-
-                      <div class="starter-output-grid">
-                        <div class="starter-file-card">
-                          <div class="starter-file-head">
-                            <div>
-                              <strong class="mono">robots.txt</strong>
-                              <span>AI 搜尋放行＋訓練封鎖＋Content-Signal</span>
-                            </div>
-                            <div class="starter-file-actions">
-                              <button type="button" class="btn btn-secondary btn-xs" id="copy-starter-robots-btn">複製</button>
-                              <button type="button" class="btn btn-secondary btn-xs" id="download-starter-robots-btn">下載 .txt</button>
-                            </div>
-                          </div>
-                          <pre class="code-block starter-code" id="starter-robots-preview"><code># 輸入網址實測或點擊上方「一鍵產生專屬起手範本」即可取得您的 robots.txt 草稿</code></pre>
-                        </div>
-
-                        <div class="starter-file-card">
-                          <div class="starter-file-head">
-                            <div>
-                              <strong class="mono">llms.txt</strong>
-                              <span>品牌名片＋行業核心頁精簡目錄</span>
-                            </div>
-                            <div class="starter-file-actions">
-                              <button type="button" class="btn btn-secondary btn-xs" id="copy-starter-llms-btn">複製</button>
-                              <button type="button" class="btn btn-secondary btn-xs" id="download-starter-llms-btn">下載 .txt</button>
-                            </div>
-                          </div>
-                          <pre class="code-block starter-code" id="starter-llms-preview"><code># 輸入網址實測或點擊上方「一鍵產生專屬起手範本」即可取得您的 llms.txt 草稿</code></pre>
-                        </div>
-                      </div>
-                      <p class="copy-feedback" id="starter-kit-feedback" aria-live="polite"></p>
-
-                      <div class="starter-boundary-box">
-                        <div class="starter-boundary-copy">
-                          <strong>這只是半套基礎起手檔；深度 Schema 與 20 題跨平台真測需專人施工：</strong>
-                          <p>
-                            放上這兩份檔案約 5 分鐘能先打通基礎導覽；但全站深度 Schema、純文字價目對比表、防火牆排錯、舊快照清理與 20 題無痕實測，歡迎交給我們專人處理。
-                          </p>
-                        </div>
-                        <div class="starter-boundary-cta">
-                          <a class="btn btn-primary" href="#services">看四方案與 NT$14,200 折抵 →</a>
-                        </div>
-                      </div>
-                    </div>
-                  </details>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== 3.5 3 分鐘 12 題白話自檢＋4 張迷思卡 ==================== -->
-        <section class="section section-alt" id="self-check">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">3 分鐘自我盤點</p>
-                <h2>12 題免費自檢：找出你現在卡在哪一關</h2>
-                <p class="section-lede">
-                  不用給帳號密碼，照現況勾一勾，馬上知道網站哪裡最容易讓 AI 找不到你或報錯價。
-                </p>
-              </div>
-            </div>
-
-            <div class="quiz-shell">
-              <form class="quiz-form" id="geo-quiz-form" aria-label="GEO 準備度 12 題互動自檢表">
-                <!-- 第 1 關 -->
-                <fieldset class="quiz-group">
-                  <div class="quiz-group-head">
-                    <h3>第 1 關｜AI 進不進得來</h3>
-                    <span class="quiz-group-hint">最優先檢查</span>
-                  </div>
-                  <div class="quiz-items">
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="access" data-short="產品介紹與價格有文字版" value="Q1">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">1. 官網上的服務介紹與價格都是文字，不是只有海報圖片</span>
-                        <span class="quiz-item-sub">讓搜尋引擎與 AI 可以直接讀出內容。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="access" data-short="網站沒擋掉搜尋引擎" value="Q2">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">2. 網站與主機沒有把 ChatGPT、Google 搜尋擋在門外</span>
-                        <span class="quiz-item-sub">公開介紹頁都有開放正常讀取。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="access" data-short="舊測試網站已關閉或導回" value="Q3">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">3. 以前改版留下的舊測試網址都已關閉或導回正式站</span>
-                        <span class="quiz-item-sub">避免 AI 抓到過期價目表。</span>
-                      </span>
-                    </label>
-                  </div>
-                </fieldset>
-
-                <!-- 第 2 關 -->
-                <fieldset class="quiz-group">
-                  <div class="quiz-group-head">
-                    <h3>第 2 關｜AI 找不找得到重點</h3>
-                    <span class="quiz-group-hint">指引重點頁面</span>
-                  </div>
-                  <div class="quiz-items">
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="orientation" data-short="網站目錄清單乾淨" value="Q4">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">4. 網站公開目錄清單乾淨，沒有壞掉的舊頁面</span>
-                        <span class="quiz-item-sub">後台或過期活動頁沒有混在公開清單裡。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="orientation" data-short="每頁只有唯一正式網址" value="Q5">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">5. 每個主要服務頁都只有一個固定正式網址</span>
-                        <span class="quiz-item-sub">不會同頁出現多個重複網址分散分數。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="orientation" data-short="有整理 5～10 個核心頁重點導覽" value="Q6">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">6. 網站有整理好 5～10 個主力頁面的重點導覽名片</span>
-                        <span class="quiz-item-sub">讓 AI 一秒找到主打方案與預約入口。</span>
-                      </span>
-                    </label>
-                  </div>
-                </fieldset>
-
-                <!-- 第 3 關 -->
-                <fieldset class="quiz-group">
-                  <div class="quiz-group-head">
-                    <h3>第 3 關｜AI 認不認得清你是誰</h3>
-                    <span class="quiz-group-hint">避免認錯店家</span>
-                  </div>
-                  <div class="quiz-items">
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="understanding" data-short="跨平台店名與簡介一致" value="Q7">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">7. 官網、FB、IG、YouTube 與 LINE 寫的是同一件事</span>
-                        <span class="quiz-item-sub">店名、主打服務與聯絡帳號一致，不怕被認成別家店。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="understanding" data-short="有填好給機器讀的數位名片" value="Q8">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">8. 網站背後有填好給搜尋引擎讀的品牌與報價名片</span>
-                        <span class="quiz-item-sub">把店名、服務項目、價格與常見問答串在一起。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="understanding" data-short="幕後標記與前台價格 100% 一致" value="Q9">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">9. 幕後標記的價格與問答，跟客人看到的完全一致</span>
-                        <span class="quiz-item-sub">不寫隱藏字，也不殘留改版前的舊金額。</span>
-                      </span>
-                    </label>
-                  </div>
-                </fieldset>
-
-                <!-- 第 4 關 -->
-                <fieldset class="quiz-group">
-                  <div class="quiz-group-head">
-                    <h3>第 4 關｜AI 敢不敢直接推薦你</h3>
-                    <span class="quiz-group-hint">決定會不會被點名</span>
-                  </div>
-                  <div class="quiz-items">
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="quotability" data-short="方案價格做成純文字對比表" value="Q10">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">10. 方案價格、交期與差異有用文字對比表寫清楚</span>
-                        <span class="quiz-item-sub">讓 AI 一秒抄出比較，而不是只寫「私訊洽詢」。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="quotability" data-short="開頭直答幫誰做與多少錢" value="Q11">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">11. 服務頁開頭兩句就直答「幫誰做、多少錢」</span>
-                        <span class="quiz-item-sub">也坦白寫明不承接範圍，更能建立信任感。</span>
-                      </span>
-                    </label>
-                    <label class="quiz-item">
-                      <input type="checkbox" class="quiz-checkbox" data-layer="quotability" data-short="有獨立第三方評價或討論" value="Q12">
-                      <span class="quiz-item-body">
-                        <span class="quiz-item-title">12. 除了自家網站外，找得到客人真實回饋或外部討論</span>
-                        <span class="quiz-item-sub">例如真實評價、專訪或論壇上的自然提及。</span>
-                      </span>
-                    </label>
-                  </div>
-                </fieldset>
-              </form>
-
-              <!-- 即時算分儀表卡 -->
-              <aside class="quiz-hud" id="quiz-hud" aria-live="polite" aria-label="12 題自檢即時分數與弱點診斷">
-                <div class="quiz-hud-top">
-                  <span class="panel-kicker">即時準備度診斷</span>
-                  <span class="pill pill-coral" id="quiz-tier-badge">地基待補強｜AI 目前幾乎看不見你</span>
-                </div>
-
-                <div class="quiz-score-row">
-                  <strong class="mono" id="quiz-score-value">0 / 12 題</strong>
-                  <span class="mono" id="quiz-score-pct">0%</span>
-                </div>
-
-                <div class="progress-track">
-                  <div class="progress-fill is-after" id="quiz-score-bar" style="width: 0%"></div>
-                </div>
-
-                <div class="quiz-layer-pills">
-                  <div class="quiz-layer-pill" id="quiz-layer-access">第 1 關 0/3</div>
-                  <div class="quiz-layer-pill" id="quiz-layer-orientation">第 2 關 0/3</div>
-                  <div class="quiz-layer-pill" id="quiz-layer-understanding">第 3 關 0/3</div>
-                  <div class="quiz-layer-pill" id="quiz-layer-quotability">第 4 關 0/3</div>
-                </div>
-
-                <div class="quiz-advice-box">
-                  <h4>先修哪裡最有效</h4>
-                  <p id="quiz-advice-text">
-                    建議先打通第 1 關：確認價格與介紹都是文字版、網站沒有擋掉搜尋引擎，並關掉殘留的舊測試站。
-                  </p>
-                </div>
-
-                <div class="quiz-actions">
-                  <div class="quiz-actions-row">
-                    <button type="button" class="btn btn-secondary" id="quiz-reset-btn">重設</button>
-                    <button type="button" class="btn btn-secondary" id="copy-quiz-btn">複製結果</button>
-                  </div>
-                  <a class="btn btn-primary btn-full" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 預約 20 題健檢（NT$3,800）</a>
-                </div>
-                <p class="copy-feedback" id="quiz-copy-feedback" aria-live="polite"></p>
-              </aside>
-            </div>
-
-            <!-- 常見迷思闢謠卡（每張嚴格 2～3 行） -->
-            <div class="myth-section" aria-label="GEO 常見迷思闢謠卡">
-              <div class="myth-head">
-                <span class="panel-kicker">我們絕不做的 4 件事</span>
-                <h3>先避開這些常見話術，別花冤枉錢</h3>
-              </div>
-              <div class="myth-grid">
-                <article class="myth-card">
-                  <span class="myth-tag">迷思 01</span>
-                  <h4>72 小時就能穩排第一？</h4>
-                  <p>AI 回答本就會浮動，沒人能鎖定排名。正派做法是先修好地基，再用 8～12 週持續實測看趨勢。</p>
-                </article>
-                <article class="myth-card">
-                  <span class="myth-tag">迷思 02</span>
-                  <h4>加一個小外掛就能被推薦？</h4>
-                  <p>單一導覽檔只是加分項，真正關鍵仍是文字版價目表、清楚流程與網站正常開放讀取。</p>
-                </article>
-                <article class="myth-card">
-                  <span class="myth-tag">迷思 03</span>
-                  <h4>自家帳號連發六篇就算背書？</h4>
-                  <p>AI 看得出那都是自我宣傳。唯有開無痕新對話的實測原答，以及客人與外部論壇的真實提及才算數。</p>
-                </article>
-                <article class="myth-card">
-                  <span class="myth-tag">迷思 04</span>
-                  <h4>塞白底白字叫 AI 一定要誇我？</h4>
-                  <p>隱藏指令容易觸發安全過濾反而被降權。我們只做訪客與搜尋引擎看到完全一致的透明內容。</p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ==================== 分類 02：📊 實戰數據與動態 ==================== -->
-      <div
-        class="category-panel"
-        id="cat-panel-data"
-        data-category-panel="data"
-        role="tabpanel"
-        aria-labelledby="cat-tab-data"
-      >
-        <div class="cat-panel-banner">
-          <div class="container cat-panel-banner-inner">
-            <span class="cat-panel-badge mono">02｜📊 實戰數據與動態</span>
-            <div class="cat-quick-links" aria-label="實戰數據區內快速跳轉">
-              <a href="#dashboard">1,298 筆實測儀表板</a>
-              <a href="#five-steps-grid">5 步驟流程</a>
-              <a href="#audit-dim-list">工程師 6 維明細</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- RELAY_PROMOTIONS_SLOT -->
-
-        <!-- ==================== 2. 唯讀實戰案例儀表板 ==================== -->
-        <section class="section section-alt" id="dashboard">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">35 天實測・1,298 筆原答證據</p>
-                <h2>真實案例：阿男音樂改站前後對照</h2>
-                <p class="section-lede">
-                  每題開無痕新對話、不餵答案、不美化未達標項目。點選不同 AI 引擎，直接看改前改後回答差多少。
-                </p>
-              </div>
-            </div>
-
-            <!-- 五大 AI 引擎偏好總覽（每格 1～2 行白話） -->
-            <div class="engine-strip engine-strip-in-dash" aria-label="五大 AI 引擎偏好總覽">
-              <div class="engine-pill">
-                <strong>ChatGPT</strong>
-                <span>愛看文字清楚、價目明確的官網與跨站討論</span>
-              </div>
-              <div class="engine-pill">
-                <strong>Gemini</strong>
-                <span>愛看 Google 找得到的官網、YouTube 與第三方評價</span>
-              </div>
-              <div class="engine-pill">
-                <strong>Perplexity</strong>
-                <span>愛看載入快、有具體數字與比較表的專頁</span>
-              </div>
-              <div class="engine-pill">
-                <strong>豆包</strong>
-                <span>愛看短影音圖文摘要與清楚步驟教學</span>
-              </div>
-              <div class="engine-pill">
-                <strong>騰訊元寶</strong>
-                <span>愛看公眾號長文與一致的品牌介紹</span>
-              </div>
-            </div>
-
-            <!-- 3 張精簡真相卡（每張 2～3 行） -->
-            <div class="reality-strip" id="reality-strip" aria-label="1,298 筆實測關鍵結論">
-              <article class="reality-card">
-                <span class="reality-kicker mono">聯絡方式說對率</span>
-                <h4>官方 LINE：0/10 → 100% 命中</h4>
-                <p>改站前 AI 完全給錯或漏掉聯絡方式；改站後 ChatGPT（7/7）與 Perplexity（7/7）全數正確指出官方 LINE。</p>
-              </article>
-              <article class="reality-card">
-                <span class="reality-kicker mono">各平台差異很大</span>
-                <h4>ChatGPT 50%・Perplexity 50% vs Gemini 0%</h4>
-                <p>不同 AI 信任的資料來源不同，所以不能只看單一平台，必須分開實測、對症下藥。</p>
-              </article>
-              <article class="reality-card">
-                <span class="reality-kicker mono">實測誠信紀律</span>
-                <h4>每題新視窗・不美化未達標</h4>
-                <p>遇到被登入牆擋住的樣本直接標示未完成、不灌水；抓到報錯舊價就追查舊網頁源頭。</p>
-              </article>
-            </div>
-
-            <!-- 互動區塊 A：AI 引擎切換 -->
-            <div class="workbench-panel">
-              <div class="panel-header">
-                <div>
-                  <span class="panel-kicker">互動對照・點選引擎看差異</span>
-                  <h3 id="engine-panel-heading">選擇 AI 引擎看改前改後回答</h3>
-                </div>
-                <div class="tab-bar" id="engine-tablist" role="tablist" aria-label="AI 引擎切換">
-                  <button type="button" role="tab" aria-selected="true" data-engine="overview" class="tab-btn is-active">跨引擎總覽</button>
-                  <button type="button" role="tab" aria-selected="false" data-engine="chatgpt" class="tab-btn">ChatGPT</button>
-                  <button type="button" role="tab" aria-selected="false" data-engine="gemini" class="tab-btn">Gemini</button>
-                  <button type="button" role="tab" aria-selected="false" data-engine="perplexity" class="tab-btn">Perplexity</button>
-                  <button type="button" role="tab" aria-selected="false" data-engine="cn_engines" class="tab-btn">豆包・騰訊元寶</button>
-                </div>
-              </div>
-
-              <div class="engine-stage" id="engine-stage" aria-live="polite">
-                <div class="stage-top">
-                  <div>
-                    <span class="pill pill-brass" id="engine-badge">1,298 筆累積實測</span>
-                    <h4 id="engine-headline">從「完全找不到＋認錯店家」到「多平台主動點名並給對聯絡方式」</h4>
-                    <p class="muted" id="engine-caption">9 月改前基準 vs 最新 11/18–24 無痕複測對照</p>
-                  </div>
-                  <div class="metric-pair">
-                    <div class="mini-metric is-before">
-                      <span>改前基準</span>
-                      <strong class="mono" id="engine-before-metric">0 / 22（0.0%）</strong>
-                    </div>
-                    <div class="mini-metric is-after">
-                      <span>改後實測</span>
-                      <strong class="mono" id="engine-after-metric">ChatGPT 50%・Perplexity 50% 露出</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="summary-grid">
-                  <div class="summary-card is-before">
-                    <h5>改前痛點</h5>
-                    <p id="engine-before-summary">改站前在未提店名的問題裡完全沒出現（0/22），官方 LINE 命中 0/10，還曾被認成樂器行與背出過期舊價。</p>
-                  </div>
-                  <div class="summary-card is-after">
-                    <h5>改後成效</h5>
-                    <p id="engine-after-summary">改站後最新複測中，ChatGPT 與 Perplexity 未提店名露出雙雙達 50%，官方 LINE 命中維持 100%（7/7）。</p>
-                  </div>
-                </div>
-
-                <div class="domains-row">
-                  <span class="domains-label">AI 最常引用的來源：</span>
-                  <ul class="domain-chips" id="engine-domains">
-                    <li>官網主力方案頁</li>
-                    <li>YouTube 頻道</li>
-                    <li>公開論壇討論</li>
-                    <li>社群公開貼文</li>
-                  </ul>
-                </div>
-
-                <div class="samples-grid" id="engine-samples">
-                  <div class="sample-card">
-                    <div class="sample-head">
-                      <span class="mono sample-qid">沒提店名時</span>
-                      <span class="sample-verdict">進入推薦名單</span>
-                    </div>
-                    <p class="sample-q">「想送家人一首客製紀念歌曲，可以找哪類創作者？」</p>
-                    <div class="sample-diff">
-                      <div><strong>改前：</strong>只列通用原則，完全沒提到阿男音樂。</div>
-                      <div><strong>改後：</strong>直接在推薦清單點名阿男音樂，並說對各項方案差異。</div>
-                    </div>
-                  </div>
-                  <div class="sample-card">
-                    <div class="sample-head">
-                      <span class="mono sample-qid">直接問聯絡方式</span>
-                      <span class="sample-verdict">給對唯一入口</span>
-                    </div>
-                    <p class="sample-q">「想委託阿男音樂客製歌曲，要從哪裡聯絡？」</p>
-                    <div class="sample-diff">
-                      <div><strong>改前：</strong>0/10 給對官方 LINE，還混用過期流程。</div>
-                      <div><strong>改後：</strong>ChatGPT 與 Perplexity 皆 100% 準確指出官方 LINE @954pwtpz。</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 5 步驟改造時間軸（每張 2 行白話） -->
-            <div class="steps-strip" aria-label="5 步驟 GEO 改造工作流">
-              <div class="steps-head">
-                <span class="panel-kicker">標準做法</span>
-                <h3>從 0 到被 AI 推薦的 5 個步驟</h3>
-              </div>
-              <ol class="steps-grid" id="five-steps-grid">
-                <li class="step-card">
-                  <span class="step-num mono">01</span>
-                  <h4>先測現況留底</h4>
-                  <p>用真實客人問題開無痕視窗實測，先搞清楚 AI 現在怎麼看你。</p>
-                </li>
-                <li class="step-card">
-                  <span class="step-num mono">02</span>
-                  <h4>清掉過期舊站</h4>
-                  <p>關閉殘留測試頁、統一各平台店名與聯絡方式，杜絕報錯舊價。</p>
-                </li>
-                <li class="step-card">
-                  <span class="step-num mono">03</span>
-                  <h4>整理官網結構</h4>
-                  <p>補齊文字版價目對比表、重點導覽與給搜尋引擎讀的數位名片。</p>
-                </li>
-                <li class="step-card">
-                  <span class="step-num mono">04</span>
-                  <h4>跨平台同步口徑</h4>
-                  <p>以官網為標準，把同一套正確資訊同步到影音、社群與公開論壇。</p>
-                </li>
-                <li class="step-card">
-                  <span class="step-num mono">05</span>
-                  <h4>定期複測追蹤</h4>
-                  <p>每隔幾週用同樣題目檢查改後成效，確保價格與資訊持續準確。</p>
-                </li>
-              </ol>
-            </div>
-
-            <!-- 工程師可看：6 維站點體檢與四層架構明細（預設收合，不干擾老闆） -->
-            <details class="tech-details-card tech-details-spaced" id="dashboard-tech-details">
-              <summary class="tech-details-summary">
-                <span>🔧 工程師可看：檢視 6 維技術體檢明細與四層架構（41 → 89 / 100）</span>
-                <span class="tech-summary-hint">點此展開</span>
-              </summary>
-
-              <div class="workbench-panel workbench-panel-in-details">
-                <div class="panel-header">
-                  <div>
-                    <span class="panel-kicker">技術體檢明細｜GeoLook 四層依賴鏈 × 6 維體檢</span>
-                    <h3>點選 6 維項目查看改前改後技術細節</h3>
-                  </div>
-                  <div class="total-score-badge">
-                    <span>全站體檢總分</span>
-                    <strong class="mono">41 → 89 / 100</strong>
-                  </div>
-                </div>
-
-                <div class="layers-grid" id="dependency-layers" aria-label="四層依賴修復順序">
-                  <div class="layer-card is-passed">
-                    <div class="layer-meta"><span class="mono">第 1 層</span><span class="status-tag">已打通</span></div>
-                    <h4>訪問層（Access）</h4>
-                    <p>公開頁 HTTP 200、靜態正文、爬蟲分流放行與舊測試域 308 隔離。</p>
-                  </div>
-                  <div class="layer-card is-passed">
-                    <div class="layer-meta"><span class="mono">第 2 層</span><span class="status-tag">已打通</span></div>
-                    <h4>定向層（Orientation）</h4>
-                    <p>乾淨 sitemap 索引、唯一標準網址與精簡核心導覽分流。</p>
-                  </div>
-                  <div class="layer-card is-passed">
-                    <div class="layer-meta"><span class="mono">第 3 層</span><span class="status-tag">已打通</span></div>
-                    <h4>理解層（Understanding）</h4>
-                    <p>全站 44 個公開頁完整結構化資料皆可解析，品牌與報價一致。</p>
-                  </div>
-                  <div class="layer-card is-improving">
-                    <div class="layer-meta"><span class="mono">第 4 層</span><span class="status-tag">持續強化</span></div>
-                    <h4>可引用層（Quotability）</h4>
-                    <p>純文字價格對比表與問答已補齊；持續擴大獨立第三方真實回饋。</p>
-                  </div>
-                </div>
-
-                <div class="audit-layout">
-                  <div class="audit-dim-list" id="audit-dim-list" role="tablist" aria-label="6 維體檢項目">
-                    <button type="button" role="tab" aria-selected="true" class="dim-btn is-active" data-dim="crawlability">
-                      <span class="dim-name">1. 可抓取性</span>
-                      <span class="mono dim-score">9 → 15 / 15</span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="dim-btn" data-dim="content_length">
-                      <span class="dim-name">2. 內容長度與深度</span>
-                      <span class="mono dim-score">6 → 14 / 15</span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="dim-btn" data-dim="structure">
-                      <span class="dim-name">3. 結構規範</span>
-                      <span class="mono dim-score">9 → 18 / 20</span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="dim-btn" data-dim="extractable_blocks">
-                      <span class="dim-name">4. 可抽取塊（最大槓桿）</span>
-                      <span class="mono dim-score">7 → 22 / 25</span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="dim-btn" data-dim="authority">
-                      <span class="dim-name">5. 權威與實體信號</span>
-                      <span class="mono dim-score">5 → 11 / 15</span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" class="dim-btn" data-dim="relevance">
-                      <span class="dim-name">6. 對題性（用戶原話）</span>
-                      <span class="mono dim-score">5 → 9 / 10</span>
-                    </button>
-                  </div>
-
-                  <div class="audit-detail" id="audit-detail" aria-live="polite">
-                    <div class="audit-detail-head">
-                      <div>
-                        <span class="pill pill-teal" id="dim-layer">訪問層＋定向層</span>
-                        <h4 id="dim-title">可抓取性</h4>
-                      </div>
-                      <div class="score-pill mono" id="dim-score-pill">改前 9 → 改後 15 / 15 分</div>
-                    </div>
-                    <p class="dim-summary" id="dim-summary">搜尋與 AI 爬蟲能不能直接讀到完整公開頁正文與正確網域。</p>
-
-                    <div class="progress-pair">
-                      <div>
-                        <div class="progress-label"><span>改前基線</span><span class="mono" id="dim-before-pct">60%</span></div>
-                        <div class="progress-track"><div class="progress-fill is-before" id="dim-before-bar" style="width: 60%"></div></div>
-                      </div>
-                      <div>
-                        <div class="progress-label"><span>改後實測</span><span class="mono" id="dim-after-pct">100%</span></div>
-                        <div class="progress-track"><div class="progress-fill is-after" id="dim-after-bar" style="width: 100%"></div></div>
-                      </div>
-                    </div>
-
-                    <dl class="detail-rows">
-                      <div>
-                        <dt>實地診斷發現</dt>
-                        <dd id="dim-findings">改造前存在棄用測試網域殘留舊文案且允許索引，導致 AI 抓到衝突版本。</dd>
-                      </div>
-                      <div>
-                        <dt>執行改造動作</dt>
-                        <dd id="dim-actions">舊測試域全面改為 308 轉址並鎖死索引；放行搜尋與即時問答爬蟲並補齊核心導覽。</dd>
-                      </div>
-                      <div>
-                        <dt>可驗證驗收證據</dt>
-                        <dd id="dim-verification">公開頁全數 HTTP 200、索引清單乾淨、舊測試域實測全數轉至正式網域。</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </details>
-          </div>
-        </section>
-      </div>
-
-      <!-- ==================== 分類 03：💼 服務方案與合作 ==================== -->
-      <div
-        class="category-panel"
-        id="cat-panel-services"
-        data-category-panel="services"
-        role="tabpanel"
-        aria-labelledby="cat-tab-services"
-      >
-        <div class="cat-panel-banner">
-          <div class="container cat-panel-banner-inner">
-            <span class="cat-panel-badge mono">03｜💼 服務方案與合作</span>
-            <div class="cat-quick-links" aria-label="服務方案區內快速跳轉">
-              <a href="#plan-picker-widget">15 秒挑方案</a>
-              <a href="#plan-comparison-table">四方案對照表</a>
-              <a href="#agency-partner-box">合夥分潤</a>
-              <a href="#contact">預約健檢</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 4. 幫你做 GEO 服務方案與聯絡方式 ==================== -->
-        <section class="section" id="services">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">透明報價・先看結果再決定</p>
-                <h2>服務方案：依店家規模分兩層</h2>
-                <p class="section-lede">
-                  小商家可從 NT$3,800 健檢起步（30 天內升級改造全額折抵）；企業團隊提供書面保密承諾與月費陪跑。
-                </p>
-              </div>
-            </div>
-
-            <!-- 15 秒點 3 下挑方案互動試算器 -->
-            <div class="plan-picker-widget" id="plan-picker-widget" aria-label="15 秒點 3 下挑方案與折抵試算器">
-              <div class="plan-picker-head">
-                <div>
-                  <span class="panel-kicker">15 秒快速挑方案</span>
-                  <h3>點 3 下，幫你算出最適合的起步方式</h3>
-                </div>
-                <label class="picker-credit-toggle" for="picker-apply-credit">
-                  <input type="checkbox" id="picker-apply-credit" checked>
-                  <span>套用「先做 NT$3,800 健檢，30 天內升級全額折抵」</span>
-                </label>
-              </div>
-
-              <div class="picker-steps-grid">
-                <div class="picker-step-card" data-picker-step="scale">
-                  <span class="picker-step-num mono">STEP 01｜網站規模</span>
-                  <div class="picker-btn-group" role="group" aria-label="選擇網站規模">
-                    <button type="button" class="picker-opt-btn is-active" data-step="scale" data-value="small" aria-pressed="true">個人／工作室／小型官網</button>
-                    <button type="button" class="picker-opt-btn" data-step="scale" data-value="growth" aria-pressed="false">多服務頁成長品牌</button>
-                    <button type="button" class="picker-opt-btn" data-step="scale" data-value="enterprise" aria-pressed="false">B2B 企業／需簽保密</button>
-                  </div>
-                </div>
-
-                <div class="picker-step-card" data-picker-step="budget">
-                  <span class="picker-step-num mono">STEP 02｜目前預算</span>
-                  <div class="picker-btn-group" role="group" aria-label="選擇預算區間">
-                    <button type="button" class="picker-opt-btn is-active" data-step="budget" data-value="under5k" aria-pressed="true">NT$5,000 以內先健檢</button>
-                    <button type="button" class="picker-opt-btn" data-step="budget" data-value="15k_25k" aria-pressed="false">NT$15,000～25,000 一次改造</button>
-                    <button type="button" class="picker-opt-btn" data-step="budget" data-value="25k_plus" aria-pressed="false">NT$25,000 以上深度／陪跑</button>
-                  </div>
-                </div>
-
-                <div class="picker-step-card" data-picker-step="goal">
-                  <span class="picker-step-num mono">STEP 03｜最想先解決</span>
-                  <div class="picker-btn-group" role="group" aria-label="選擇最急迫目標">
-                    <button type="button" class="picker-opt-btn is-active" data-step="goal" data-value="audit" aria-pressed="true">先查 AI 有無推薦或報錯價</button>
-                    <button type="button" class="picker-opt-btn" data-step="goal" data-value="rebuild" aria-pressed="false">直接把官網改成 AI 讀得懂</button>
-                    <button type="button" class="picker-opt-btn" data-step="goal" data-value="monitor" aria-pressed="false">對手 PK 或每月定期追蹤</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="picker-result-card" id="plan-picker-result" aria-live="polite">
-                <div class="picker-result-main">
-                  <span class="pill pill-teal" id="picker-rec-badge">推薦起步｜入門 01</span>
-                  <h4 id="picker-rec-title">基礎 GEO 健檢與 20 題 AI 診斷報告（NT$3,800）</h4>
-                  <p id="picker-rec-reason">
-                    先用 20 題真實客問確認 AI 有沒有推薦你、有沒有報錯價；看過證據再決定自己改或交給我們。
-                  </p>
-                </div>
-                <div class="picker-calc-box">
-                  <span class="picker-calc-label mono" id="picker-calc-kicker">30 天內升級折抵試算</span>
-                  <strong class="mono picker-calc-figure" id="picker-calc-figure">升級補差額 NT$14,200</strong>
-                  <p class="picker-calc-formula" id="picker-calc-formula">
-                    原價 NT$18,000 − 健檢全額折抵 NT$3,800 ＝ 只需補 <strong>NT$14,200</strong>。
-                  </p>
-                  <a class="btn btn-primary btn-sm" id="picker-rec-cta" href="#contact">帶此方案前往 LINE 預約 →</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 層級一：入門方案（每張嚴格 3 條白話重點） -->
-            <div class="pricing-tier-group" aria-label="入門方案">
-              <div class="tier-group-head">
-                <span class="tier-badge tier-badge-entry mono">入門方案</span>
-                <h3>個人／工作室／小商家</h3>
-              </div>
-
-              <div class="pricing-grid pricing-grid-2">
-                <article class="plan-card" data-plan-id="entry-audit">
-                  <div class="plan-top">
-                    <span class="plan-tier mono">入門 01・20 題摸底體檢</span>
-                    <h3>基礎健檢與 20 題診斷報告</h3>
-                    <p class="plan-price"><strong class="mono">NT$3,800</strong><span>／單次</span></p>
-                    <p class="plan-highlight-pill is-credit">30 天內升級改造全額折抵</p>
-                    <ul class="plan-list">
-                      <li>用 20 個真實客人提問，跨平台實測並留存原始回答截圖</li>
-                      <li>檢查網站開放程度、舊頁殘留與價格表缺口</li>
-                      <li>交付白話《診斷報告與優先修復清單》（5 個工作天）</li>
-                    </ul>
-                  </div>
-                  <a class="btn btn-secondary btn-full" href="#contact">預約基礎健檢</a>
-                </article>
-
-                <article class="plan-card is-featured" data-plan-id="entry-rebuild">
-                  <div class="plan-top">
-                    <span class="plan-tier mono">入門 02・一次到位改造</span>
-                    <h3>小型官網 AI 地基一次改造</h3>
-                    <p class="plan-price"><strong class="mono">NT$18,000</strong><span>／單次專案</span></p>
-                    <p class="plan-highlight-pill is-scope">先做健檢折抵後只需補 NT$14,200</p>
-                    <ul class="plan-list">
-                      <li>幫你補齊給搜尋引擎與 AI 讀的完整品牌名片與導覽</li>
-                      <li>改寫 3～5 個主力服務頁，加入清楚價目對比表與問答</li>
-                      <li>含 20 題改前改後複測驗證（限小型官網、不含大量代寫）</li>
-                    </ul>
-                  </div>
-                  <a class="btn btn-primary btn-full" href="#contact">預約官網改造評估</a>
-                </article>
-              </div>
-            </div>
-
-            <!-- 層級二：企業級方案（每張嚴格 3 條白話重點） -->
-            <div class="pricing-tier-group is-enterprise" aria-label="企業級方案">
-              <div class="tier-group-head">
-                <span class="tier-badge tier-badge-ent mono">企業方案</span>
-                <h3>B2B／品牌企業</h3>
-              </div>
-
-              <div class="pricing-grid pricing-grid-2">
-                <article class="plan-card" data-plan-id="ent-audit">
-                  <div class="plan-top">
-                    <span class="plan-tier mono">企業 01・50 題深度健檢</span>
-                    <h3>企業深度健檢＋書面保密承諾</h3>
-                    <p class="plan-price"><strong class="mono">NT$28,000</strong><span>／單次專案</span></p>
-                    <p class="plan-highlight-pill is-nda">含書面 NDA＋團隊視訊講解</p>
-                    <ul class="plan-list">
-                      <li>50 題跨平台實測＋最多 3 家同行對手逐項 PK</li>
-                      <li>簽署書面保密承諾，只看公開資料、結案可銷毀</li>
-                      <li>線上視訊向團隊簡報，交付工程師可直接上線的修復範本</li>
-                    </ul>
-                  </div>
-                  <a class="btn btn-secondary btn-full" href="#contact">預約企業深度健檢</a>
-                </article>
-
-                <article class="plan-card is-featured-ent" data-plan-id="ent-retainer">
-                  <div class="plan-top">
-                    <span class="plan-tier mono">企業 02・月費陪跑監測</span>
-                    <h3>企業月費陪跑與成效追蹤</h3>
-                    <p class="plan-price"><strong class="mono">NT$25,000</strong><span>／月起</span></p>
-                    <p class="plan-highlight-pill is-scope">依題庫與平台數透明報價</p>
-                    <ul class="plan-list">
-                      <li>每月固定題庫跨引擎複測，追蹤曝光與引用變化</li>
-                      <li>持續把關新頁面結構與價目口徑，防堵舊價回流</li>
-                      <li>協助設定 AI 導流追蹤，每月交付證據包與下月清單</li>
-                    </ul>
-                  </div>
-                  <a class="btn btn-primary btn-full" href="#contact">洽詢企業月費陪跑</a>
-                </article>
-              </div>
-
-              <div class="ent-summary-box" aria-label="四大產業常見盲點與專頁導覽">
-                <div class="ent-summary-head">
-                  <div>
-                    <span class="panel-kicker">常見產業地雷</span>
-                    <h4>四種企業官網最常掉分的原因</h4>
-                  </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                    <a class="btn btn-secondary btn-sm" href="/enterprise/">B2B 企業專頁 →</a>
-                    <a class="btn btn-secondary btn-sm" href="/faq/">完整 12 題 FAQ →</a>
-                  </div>
-                </div>
-                <div class="ent-summary-grid">
-                  <div class="ent-mini-card">
-                    <span class="mono text-teal">B2B 製造業</span>
-                    <h4>規格全鎖在 PDF 型錄裡</h4>
-                    <p>補上文字版規格表與認證編號，讓採購問 AI 時讀得到型號與起訂量。</p>
-                  </div>
-                  <div class="ent-mini-card">
-                    <span class="mono text-teal">軟體／企業顧問</span>
-                    <h4>畫面炫但爬蟲讀到空白</h4>
-                    <p>改為可直接讀取的靜態頁面，並在開頭寫明計費與導入方式。</p>
-                  </div>
-                  <div class="ent-mini-card">
-                    <span class="mono text-teal">醫美／健康診所</span>
-                    <h4>過期活動舊價還在線上</h4>
-                    <p>整併過期活動頁、寫明合理區間與門診流程，防止 AI 亂報舊價。</p>
-                  </div>
-                  <div class="ent-mini-card">
-                    <span class="mono text-teal">電商零售品牌</span>
-                    <h4>網站防火牆誤擋 AI 搜尋</h4>
-                    <p>檢查並解除主流 AI 搜尋誤擋，補齊商品規格與退換貨說明。</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 四方案並排純文字 HTML 對照與折抵表（全白話無技術檔名） -->
-            <div class="plan-compare-box" id="plan-comparison-table" aria-label="四方案完整規格與 30 天折抵並排對照表">
-              <div class="plan-compare-head">
-                <div>
-                  <span class="panel-kicker">四方案一表看懂</span>
-                  <h3>定價、交付項目與 30 天折抵對照表</h3>
-                </div>
-                <span class="pill pill-brass">先健檢再升級，只需再補 NT$14,200</span>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">比較項目</th>
-                      <th scope="col">入門 01｜基礎健檢</th>
-                      <th scope="col">入門 02｜官網改造</th>
-                      <th scope="col">企業 01｜深度健檢</th>
-                      <th scope="col">企業 02｜月費陪跑</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>公開定價</strong></td>
-                      <td class="mono"><strong>NT$3,800</strong>／次</td>
-                      <td class="mono"><strong>NT$18,000</strong>／專案</td>
-                      <td class="mono"><strong>NT$28,000</strong>／專案</td>
-                      <td class="mono"><strong>NT$25,000</strong>／月起</td>
-                    </tr>
-                    <tr>
-                      <td><strong>30 天折抵規則</strong></td>
-                      <td>升級改造可<strong>全額折抵 NT$3,800</strong></td>
-                      <td>折抵後<strong>只需再補 NT$14,200</strong></td>
-                      <td>獨立企業專案</td>
-                      <td>依題庫與平台數報價</td>
-                    </tr>
-                    <tr>
-                      <td><strong>真實 AI 實測題數</strong></td>
-                      <td>20 題跨平台實測</td>
-                      <td>含 20 題改前改後複測</td>
-                      <td>50 題＋最多 3 家對手 PK</td>
-                      <td>每月固定題庫追蹤</td>
-                    </tr>
-                    <tr>
-                      <td><strong>官網結構改造</strong></td>
-                      <td>交付優先修復清單</td>
-                      <td>全站名片導覽＋3～5 主力頁改寫</td>
-                      <td>交付工程師可直接上線修復範本</td>
-                      <td>每月把關新頁並防堵舊價</td>
-                    </tr>
-                    <tr>
-                      <td><strong>保密與流量追蹤</strong></td>
-                      <td>僅檢視公開頁</td>
-                      <td>僅依公開與授權內容改造</td>
-                      <td>含<strong>書面 NDA</strong>＋視訊講解</td>
-                      <td>含<strong>書面 NDA</strong>＋AI 導流追蹤</td>
-                    </tr>
-                    <tr>
-                      <td><strong>交付時間</strong></td>
-                      <td>約 5 個工作天</td>
-                      <td>約 10～14 個工作天</td>
-                      <td>約 7～10 個工作天</td>
-                      <td>按月交付（建議 8～12 週起）</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- ==================== 合夥人／同業協力精簡 3 行架構 ==================== -->
-            <div class="agency-partner-box partner-compact-card" id="agency-partner-box" aria-label="合夥人與同業協力分潤入口">
-              <div class="partner-compact-main">
-                <span class="panel-kicker">合夥人・同業協力</span>
-                <h3>網頁設計・行銷同業・業務夥伴：介紹店家成交享分潤，我們全包實作。</h3>
-                <ol class="partner-steps-row" aria-label="合夥人三步驟合作流程">
-                  <li>
-                    <span class="partner-step-num mono">①</span>
-                    <span class="partner-step-text">免費帶客戶健檢</span>
-                  </li>
-                  <li>
-                    <span class="partner-step-num mono">②</span>
-                    <span class="partner-step-text">我們負責改站實作</span>
-                  </li>
-                  <li>
-                    <span class="partner-step-num mono">③</span>
-                    <span class="partner-step-text">成交按月結算分潤</span>
-                  </li>
-                </ol>
-              </div>
-
-              <div class="partner-compact-action">
-                <a
-                  class="btn btn-primary btn-full"
-                  id="agency-partner-line-link"
-                  href="https://line.me/R/oaMessage/@954pwtpz/?%E3%80%90%E5%90%88%E5%A4%A5%E4%BA%BA%EF%BC%8F%E5%90%8C%E6%A5%AD%E5%8D%94%E5%8A%9B%E6%B4%BD%E8%A9%A2%E3%80%91%0A%E5%A7%93%E5%90%8D%E6%88%96%E5%85%AC%E5%8F%B8%EF%BC%9A%0A%E5%AE%A2%E6%88%B6%E8%A1%8C%E6%A5%AD%EF%BC%9A%0A%E6%83%B3%E4%BA%86%E8%A7%A3%EF%BC%88%E4%BB%8B%E7%B4%B9%E5%88%86%E6%BD%A4%EF%BC%8F%E5%90%8C%E6%A5%AD%E5%A4%96%E5%8C%85%E5%8D%94%E5%8A%9B%EF%BC%89%EF%BC%9A"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >洽談合作與分潤（開啟 LINE）</a>
-              </div>
-
-              <details class="partner-details-box" id="partner-details-box">
-                <summary class="partner-details-summary">查看合作方式與分潤細節（網頁設計工作室・外包代做）</summary>
-                <div class="partner-details-body">
-                  <ul>
-                    <li><strong>單層透明分潤</strong>：介紹店家成交按月結算，不設多層抽成；嚴守保密界線，不繞過夥伴接觸客戶。</li>
-                    <li><strong>網頁設計工作室外包代做</strong>：您負責視覺與行銷提案，GEO 地基改站與實測報告可單案外包代做或由我們列席說明。</li>
-                  </ul>
-                  <a class="partner-enterprise-link" href="/enterprise/">查看企業交付項目與保密說明 →</a>
-                </div>
-              </details>
-            </div>
-
-            <!-- 誠實邊界聲明 + 聯絡卡片 -->
-            <div class="contact-panel" id="contact">
-              <div class="boundary-box">
-                <span class="pill pill-coral">先講清楚邊界</span>
-                <h3>不保證 AI 排名第一、不保證必成交</h3>
-                <p>
-                  AI 回答本身有隨機性，任何宣稱「保證排第一」的話術都無法驗證。我們交付的是可逐項核對的實測原答、診斷報告與乾淨好讀的官網結構。
-                </p>
-              </div>
-
-              <div class="cta-box">
-                <span class="eyebrow">預約健檢</span>
-                <h3>加官方 LINE，傳網址就能開始</h3>
-
-                <!-- 30 秒幫老闆想好 3 題並一鍵帶進 LINE 小幫手（位於預約 LINE CTA 上方） -->
-                <div class="line-q-helper" id="line-q-helper" aria-label="點選行業幫老闆配好 3 道測試題並帶進 LINE">
-                  <div class="line-q-helper-head">
-                    <span class="panel-kicker">30 秒幫你想好要問 AI 什麼</span>
-                    <h4>點你的行業，自動配好 3 道客人最常問的問題</h4>
-                  </div>
-
-                  <div class="line-q-tabs" id="line-q-tabs" role="tablist" aria-label="選擇 6 大行業產生 3 道買家測試題">
-                    <button type="button" role="tab" aria-selected="true" class="line-q-tab is-active" data-q-industry="marketing">行銷／SEO顧問</button>
-                    <button type="button" role="tab" aria-selected="false" class="line-q-tab" data-q-industry="ecommerce">電商零售</button>
-                    <button type="button" role="tab" aria-selected="false" class="line-q-tab" data-q-industry="medical">醫美健康</button>
-                    <button type="button" role="tab" aria-selected="false" class="line-q-tab" data-q-industry="manufacturing">B2B製造與供應鏈</button>
-                    <button type="button" role="tab" aria-selected="false" class="line-q-tab" data-q-industry="b2b">B2B企業服務</button>
-                    <button type="button" role="tab" aria-selected="false" class="line-q-tab" data-q-industry="local">客製與在地品牌</button>
-                  </div>
-
-                  <div class="line-q-inputs">
-                    <input type="text" id="line-q-brand" class="live-url-input line-q-input" placeholder="你的店名／品牌（選填）" aria-label="你的品牌名稱">
-                    <input type="url" id="line-q-url" class="live-url-input line-q-input" placeholder="你的官網網址（選填）" aria-label="你的官網網址">
-                    <input type="text" id="line-q-price" class="live-url-input line-q-input" placeholder="主力價格區間（選填）" aria-label="主力價格區間">
-                  </div>
-
-                  <ol class="line-q-list" id="line-q-list" aria-live="polite">
-                    <li><span class="q-type-tag">① 未提店名推薦題</span><span>台灣有哪些公開報價、願意交出原始實測證據的行銷顧問團隊？該怎麼挑？</span></li>
-                    <li><span class="q-type-tag">② 預算規格比較題</span><span>中小企業預算 NT$20,000 以內想做官網 AI 搜尋地基改造，應該包含哪些項目？</span></li>
-                    <li><span class="q-type-tag">③ 品牌直問防誤報</span><span>想找「我的品牌」諮詢，公開收費方式、交付項目與官方聯絡入口是什麼？</span></li>
-                  </ol>
-
-                  <div class="line-q-actions">
-                    <button type="button" class="btn btn-secondary" id="copy-line-q-btn">複製這 3 題</button>
-                    <a
-                      class="btn btn-primary"
-                      id="open-line-q-link"
-                      href="https://line.me/R/oaMessage/@954pwtpz/?%E3%80%90%E9%A0%90%E7%B4%84%E9%98%BF%E7%94%B7%20GEO%20%E5%AF%A6%E6%88%B0%E5%B7%A5%E5%9D%8A%E5%81%A5%E6%AA%A2%E3%80%91%0A%E8%A1%8C%E6%A5%AD%EF%BC%9A%E8%A1%8C%E9%8A%B7%EF%BC%8FSEO%E9%A1%A7%E5%95%8F%0A%E6%83%B3%E6%B8%AC%E8%A9%A6%E7%9A%84%203%20%E9%81%93%E8%B2%B7%E5%AE%B6%E5%BF%85%E5%95%8F%20AI%20%E9%A1%8C%E7%9B%AE%EF%BC%9A"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >一鍵帶這 3 題開啟 LINE</a>
-                  </div>
-                  <p class="copy-feedback" id="line-q-feedback" aria-live="polite"></p>
-                </div>
-
-                <div class="line-card">
-                  <div>
-                    <span class="line-label">官方 LINE ID</span>
-                    <strong class="mono line-id" id="line-id-text">@954pwtpz</strong>
-                  </div>
-                  <div class="line-actions">
-                    <button type="button" class="btn btn-secondary" id="copy-line-btn">複製 ID</button>
-                    <a class="btn btn-primary" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">開啟 LINE 預約</a>
-                  </div>
-                </div>
-                <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
-                <div class="prep-box">
-                  <strong>第一次詢問，傳文字給我們這 3 件事就好：</strong>
-                  <ol>
-                    <li>你的官網網址（或主要粉專連結）</li>
-                    <li>主力服務的大概價格區間</li>
-                    <li>你最希望 AI 推薦你的 3 個客人問題</li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ==================== 分類 04：📖 做法指南與 FAQ ==================== -->
-      <div
-        class="category-panel"
-        id="cat-panel-guides"
-        data-category-panel="guides"
-        role="tabpanel"
-        aria-labelledby="cat-tab-guides"
-      >
-        <div class="cat-panel-banner">
-          <div class="container cat-panel-banner-inner">
-            <span class="cat-panel-badge mono">04｜📖 做法指南與 FAQ</span>
-            <div class="cat-quick-links" aria-label="做法指南與 FAQ 區內快速跳轉">
-              <a href="#guides">4 篇白話指南</a>
-              <a href="#faq-preview">常見問答精選</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 3. 公開做法與破案實錄（6 張 3 行精簡摘要卡） ==================== -->
-        <section class="section" id="guides">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">公開實戰指南・完整細節請點進專頁</p>
-                <h2>6 篇白話指南與微課：看懂怎麼讓 AI 推薦你</h2>
-                <p class="section-lede">
-                  每篇精煉成 2 句重點，想看完整步驟、實戰微課或 LINE 幫手教學，直接點開獨立專頁閱讀。
-                </p>
-              </div>
-              <div class="guide-filter" id="guide-filter" role="tablist" aria-label="指南篩選">
-                <button type="button" role="tab" aria-selected="true" class="filter-btn is-active" data-guide="all">全部 6 篇</button>
-                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-guide="g1">① 找不到你</button>
-                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-guide="g2">② 跨平台佈局</button>
-                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-guide="g3">③ 讓 AI 讀懂價目</button>
-                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-guide="g4">④ 報錯舊價破案</button>
-                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-guide="g5">⑤ 實體店第 1 堂</button>
-                <button type="button" role="tab" aria-selected="false" class="filter-btn" data-guide="g6">⑥ LINE 發文教學</button>
-              </div>
-            </div>
-
-            <div class="guides-grid-compact" id="guides-stack">
-              <!-- 指南 1 -->
-              <article class="guide-article guide-card-compact" data-guide-article="g1" id="article-1">
-                <span class="article-index mono">指南 01・觀念診斷</span>
-                <h3>為什麼有官網，AI 還是找不到你？</h3>
-                <p class="guide-compact-desc">
-                  價格只放海報圖檔、網站擋住搜尋、或舊測試頁沒關，都會讓 AI 跳過你。先打通 4 個關卡才有效。
-                </p>
-                <a class="btn btn-secondary btn-sm" href="/guides/why-ai-misses-your-site/">閱讀完整專頁 →</a>
-              </article>
-
-              <!-- 指南 2 -->
-              <article class="guide-article guide-card-compact" data-guide-article="g2" id="article-2">
-                <span class="article-index mono">指南 02・跨平台策略</span>
-                <h3>一魚多吃：怎麼讓五大 AI 都認識你？</h3>
-                <p class="guide-compact-desc">
-                  只靠官網不夠，要把官網當唯一標準，再同步把真實案例與問答拆到影音、社群與公開論壇。
-                </p>
-                <a class="btn btn-secondary btn-sm" href="/guides/multi-platform-citation-matrix/">閱讀完整專頁 →</a>
-              </article>
-
-              <!-- 指南 3 -->
-              <article class="guide-article guide-card-compact" data-guide-article="g3" id="article-3">
-                <span class="article-index mono">指南 03・工程師範本</span>
-                <h3>怎麼讓 ChatGPT 與 Google 讀懂店名和價目？</h3>
-                <p class="guide-compact-desc">
-                  把品牌身分、價目表與常見問答整理成機器好讀的標準格式（附可直接交給工程師照抄的完整範本）。
-                </p>
-                <a class="btn btn-secondary btn-sm" href="/guides/llms-txt-and-schema-guide/">閱讀完整專頁 →</a>
-              </article>
-
-              <!-- 指南 4 -->
-              <article class="guide-article guide-card-compact" data-guide-article="g4" id="article-4">
-                <span class="article-index mono">指南 04・破案實錄</span>
-                <h3>官網改價了，為什麼 AI 還在背舊價格？</h3>
-                <p class="guide-compact-desc">
-                  多半是搜尋舊快照、忘記關的舊測試站或站外舊簡介在作怪。看我們如何 4 步抓出元兇並清乾淨。
-                </p>
-                <a class="btn btn-secondary btn-sm" href="/guides/ai-wrong-price-detective/">閱讀完整專頁 →</a>
-              </article>
-
-              <!-- 指南 5：實體店實戰微課第 1 堂 -->
-              <article class="guide-article guide-card-compact" data-guide-article="g5" id="article-5">
-                <span class="article-index mono">微課 01・免費公開</span>
-                <h3>實體店網路吸客第 1 堂：把冰冷價目表換成痛點問答</h3>
-                <p class="guide-compact-desc">
-                  專為台灣實體店老闆寫的 5 分鐘白話課：用「連問三個為什麼」補齊新客最在意的問答，並預覽全套 5 堂贈品課綱。
-                </p>
-                <a class="btn btn-secondary btn-sm" href="/guides/store-owner-lesson-1/">免費閱讀第 1 堂 →</a>
-              </article>
-
-              <!-- 指南 6：LINE 發文幫手 3 分鐘使用教學 -->
-              <article class="guide-article guide-card-compact" data-guide-article="g6" id="article-6">
-                <span class="article-index mono">教學 06・3 分鐘上手</span>
-                <h3>LINE 發文幫手 3 分鐘使用教學：講 20 秒語音同步官網＋Threads</h3>
-                <p class="guide-compact-desc">
-                  加 @954pwtpz 輸入「我要開通」4 步綁定，拍照講 20 秒語音，四段式與原稿純排版一鍵切換，沒靈感直接從 30 題挑一題講。
-                </p>
-                <a class="btn btn-secondary btn-sm" href="/guides/line-assistant-guide/">查看 3 分鐘教學 →</a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== FAQ 精選與專頁直達 ==================== -->
-        <section class="section section-alt faq-preview-section" id="faq-preview" aria-label="常見問答精選與站內專頁導覽">
-          <div class="container">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow">常見問答精選</p>
-                <h2>老闆最常問的 4 個問題</h2>
-              </div>
-              <a class="btn btn-primary btn-sm" href="/faq/">查看完整 12 題 FAQ →</a>
-            </div>
-
-            <div class="faq-preview-grid">
-              <article class="faq-preview-card">
-                <span class="faq-q-num mono">Q1</span>
-                <h3>什麼是 GEO？</h3>
-                <p>GEO 是生成式引擎最佳化，就是幫你的官網整理好資訊，讓 ChatGPT、Gemini 等 AI 回答客人時主動點名你，而且把店名、價目說對。</p>
-              </article>
-              <article class="faq-preview-card">
-                <span class="faq-q-num mono">Q2</span>
-                <h3>為什麼官網改價了，AI 還報舊價？</h3>
-                <p>通常是網路上還留著舊版網頁快照、沒關掉的舊測試站或舊粉專簡介。必須追出舊來源並統一清理，再逐週實測確認換版。</p>
-              </article>
-              <article class="faq-preview-card">
-                <span class="faq-q-num mono">Q3</span>
-                <h3>做完可以保證 AI 排第一名嗎？</h3>
-                <p>不行。AI 回答會隨演算法浮動，我們不保證 AI 排名或成交，只交付可驗證的實測原答證據、診斷報告與整理好的官網結構。</p>
-              </article>
-              <article class="faq-preview-card">
-                <span class="faq-q-num mono">Q4</span>
-                <h3>想預約健檢怎麼聯絡？</h3>
-                <p>加入官方 LINE @954pwtpz，傳你的網址、主力價格區間，以及 3 個你最希望客人問 AI 時提到你的問題就能開始。</p>
-              </article>
-            </div>
-
-            <div class="hub-links-grid" aria-label="站內獨立專頁快速入口">
-              <a class="hub-link-card" href="/faq/">
-                <span class="mono hub-link-kicker">常見問答</span>
-                <strong>完整 12 題常見問答</strong>
-                <span>費用折抵、工期與合作流程一次看完。</span>
-              </a>
-              <a class="hub-link-card" href="/guides/why-ai-misses-your-site/">
-                <span class="mono hub-link-kicker">實戰教學</span>
-                <strong>4 篇完整教學專頁</strong>
-                <span>方便轉傳給工程師或行銷團隊參考。</span>
-              </a>
-              <a class="hub-link-card" href="/enterprise/">
-                <span class="mono hub-link-kicker">企業專區</span>
-                <strong>B2B 企業健檢與保密專頁</strong>
-                <span>看 5 件套交付樣本與書面保密說明。</span>
-              </a>
-              <a class="hub-link-card" href="/ai-instructions/">
-                <span class="mono hub-link-kicker">官方核實頁</span>
-                <strong>品牌核實事實指南</strong>
-                <span>單頁核對公開定價、折抵規則與唯一聯絡入口。</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -2012,34 +873,26 @@
       <div>
         <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
         <p class="footer-note">
-          方法架構基於開源專案 <a href="https://github.com/aigclink/geolook" target="_blank" rel="noopener noreferrer">GeoLook</a>（MIT 授權）延伸整理，非原作者官方服務。本工坊與創辦人原創客製歌曲品牌
-          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂</a> 分開營運。
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
         </p>
-        <p class="footer-updated">最後更新：2026-11-26｜官方 LINE：@954pwtpz</p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
       </div>
-      <div class="footer-right-col">
-        <div class="footer-links">
-          <a href="/enterprise/">企業專頁</a>
-          <a href="/faq/">常見問答</a>
-          <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
-          <a href="/ai-instructions/">官方核實頁</a>
-          <a href="/privacy/">隱私權政策</a>
-          <a href="/data-deletion/">資料刪除說明</a>
-        </div>
-        <details class="footer-tech-details" id="footer-tech-details">
-          <summary>工程師可看：檢索與開源檔案</summary>
-          <div class="footer-tech-links">
-            <a href="./.well-known/ard.json" rel="nofollow">ard.json</a>
-            <a href="./llms.txt" rel="nofollow">llms.txt</a>
-            <a href="./robots.txt" rel="nofollow">robots.txt</a>
-            <a href="./data/case-cccnan.json" rel="nofollow">case-cccnan.json</a>
-            <a href="./LICENSE" rel="nofollow">MIT LICENSE</a>
-          </div>
-        </details>
-      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2026-12-03 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
+  <script src="/home-landing.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
 </body>
 </html>

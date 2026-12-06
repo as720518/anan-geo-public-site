@@ -1,5 +1,6 @@
 /**
- * 阿男 GEO 雲端後台 — 方案折抵與合夥人分潤試算引擎 ＋ App 內報告安全預覽控制器
+ * 阿男 GEO 雲端後台 — 方案折抵與單層合夥人試算引擎 ＋ App 內報告安全預覽控制器
+ * 與事實母稿（anan-fact-source/entities/anan-geo.json）及線上付款伺服器（geo-pay.js）100% 對齊。
  * 零外部依賴、純前端與 Node 測試共用模組（絕不外洩內部成本與分潤至客戶報價文字）
  */
 
@@ -7,110 +8,146 @@ const LINE_ID = "@954pwtpz";
 
 export const PLANS = Object.freeze([
   Object.freeze({
-    id: "audit_3800",
-    name: "深度健檢包",
-    shortLabel: "NT$3,800 深度健檢",
+    id: "self_1p_month",
+    payPlanId: "self-1p-month",
+    name: "發文幫手自助版（官網＋Threads）",
+    shortLabel: "NT$590／月 發文幫手自助版",
+    price: 590,
+    unitLabel: "／月",
+    defaultDirectCost: 0,
+    directCostHint: "自助月繳方案無額外實支（預設 NT$0）",
+    summary: "在 LINE 講一句話自動寫好貼文，確認才發；發到官網與 Threads，每天最多 1 篇、不自動扣款，免費贈送老闆小秘書基本版。",
+    isRecurring: true,
+    supportsCredit3800: false,
+  }),
+  Object.freeze({
+    id: "entry_audit",
+    payPlanId: "entry-audit",
+    name: "GEO 單次健檢（20 題診斷報告）",
+    shortLabel: "NT$3,800 GEO 單次健檢",
     price: 3800,
     unitLabel: "／單次",
     defaultDirectCost: 0,
     directCostHint: "純健檢交付無額外網域實支（預設 NT$0）",
-    summary: "20 題跨平台無痕實測＋競品雷達圖簡報＋老闆優先補強清單（30 天內升級可全額折抵 NT$3,800）",
+    summary: "20 題跨平台無痕實測＋優先修復清單，約 5 個工作天交付；30 天內升級小型官網改造可全額折抵 NT$3,800。",
     isRecurring: false,
     supportsCredit3800: false,
-    supportsReferral2000: true,
   }),
   Object.freeze({
-    id: "geo_18000",
-    name: "官網 GEO 改造",
-    shortLabel: "NT$18,000 官網 GEO 改造",
+    id: "semi_8x2",
+    payPlanId: "semi-8x2",
+    name: "半代操 4,800 方案（首次 3 個月）",
+    shortLabel: "NT$4,800／月 半代操 4,800 方案（首付 NT$14,400）",
+    price: 14400,
+    monthlyPrice: 4800,
+    months: 3,
+    unitLabel: "／首次 3 個月",
+    defaultDirectCost: 0,
+    directCostHint: "半代操方案無額外網域實支（預設 NT$0；月費 NT$4,800 × 3 個月）",
+    summary: "每月交服務頁、常見問答、Google 商家整理、站外真實提及、影片腳本、社群發文（只做 Threads 一個平台）與同題重測報告；首次一次付 3 個月 NT$14,400，第 4 個月起每月續費不自動扣款；免費贈送老闆小秘書基本版。",
+    isRecurring: false,
+    supportsCredit3800: false,
+  }),
+  Object.freeze({
+    id: "semi_12x3",
+    payPlanId: "semi-12x3",
+    name: "半代操 6,800 方案（首次 3 個月）",
+    shortLabel: "NT$6,800／月 半代操 6,800 方案（首付 NT$20,400）",
+    price: 20400,
+    monthlyPrice: 6800,
+    months: 3,
+    unitLabel: "／首次 3 個月",
+    defaultDirectCost: 0,
+    directCostHint: "半代操方案無額外網域實支（預設 NT$0；月費 NT$6,800 × 3 個月）",
+    summary: "每月交服務頁、常見問答、Google 商家整理、站外真實提及、影片腳本、社群發文（只做 Threads 一個平台）與同題重測報告；首次一次付 3 個月 NT$20,400，第 4 個月起每月續費不自動扣款；免費贈送老闆小秘書基本版。",
+    isRecurring: false,
+    supportsCredit3800: false,
+  }),
+  Object.freeze({
+    id: "full_geo",
+    payPlanId: "full-geo",
+    name: "全代操＋GEO（首次 3 個月）",
+    shortLabel: "NT$16,800／月 全代操＋GEO（首付 NT$50,400）",
+    price: 50400,
+    monthlyPrice: 16800,
+    months: 3,
+    unitLabel: "／首次 3 個月",
+    defaultDirectCost: 0,
+    directCostHint: "全代操方案無額外網域實支（預設 NT$0；月費 NT$16,800 × 3 個月，開始前須先做 NT$3,800 健檢）",
+    summary: "含 12 篇 × 3 平台、Google 商家貼文人工代發、每月 2 篇官網問答文與每月提及報告；首次一次付 3 個月 NT$50,400，免費贈送老闆小秘書基本版。",
+    isRecurring: false,
+    supportsCredit3800: false,
+  }),
+  Object.freeze({
+    id: "entry_rebuild",
+    payPlanId: null,
+    name: "小型官網 GEO 地基一次改造",
+    shortLabel: "NT$18,000 小型官網 GEO 改造",
     price: 18000,
     unitLabel: "／單次專案",
     defaultDirectCost: 0,
     directCostHint: "沿用現有官網網域與空間（預設實支 NT$0）",
-    summary: "現有官網全套 GEO 地基改造：AI 開門規則、AI 導覽手冊、數位名片、純文字價目表與常見問答",
+    summary: "小型官網全套 GEO 地基改造：爬蟲分流規則、llms.txt 導覽索引、單一 @graph 結構化資料、純文字價目表與常見問答（不含代寫大量文章）。",
     isRecurring: false,
     supportsCredit3800: true,
-    supportsReferral2000: true,
   }),
   Object.freeze({
-    id: "turnkey_25000",
-    name: "實體店一條龍官網（含活動表格）",
-    shortLabel: "NT$25,000 實體店一條龍官網",
-    price: 25000,
+    id: "enterprise_audit",
+    payPlanId: null,
+    name: "企業深度健檢與資安保密專案",
+    shortLabel: "NT$28,000 企業深度健檢",
+    price: 28000,
     unitLabel: "／單次專案",
-    defaultDirectCost: 400,
-    directCostHint: "Cloudflare 主機 0 元月租；獨立網域年費實支約 NT$350～450（預設 NT$400，自備網域可改 0）",
-    summary: "專屬高質感獨立官網＋0 元主機月租託管＋海報轉 AI 可抄純文字活動價目表與在地 FAQ",
+    defaultDirectCost: 0,
+    directCostHint: "企業專案交付無額外網域實支（預設 NT$0）",
+    summary: "50 題 × 多平台無痕實測、3 家對手 9 維度對照、企業 NDA 保密承諾書與視訊報告講解。",
     isRecurring: false,
-    supportsCredit3800: true,
-    supportsReferral2000: true,
+    supportsCredit3800: false,
   }),
   Object.freeze({
-    id: "monthly_2000",
-    name: "活動更新維護",
-    shortLabel: "NT$2,000／月 活動更新維護",
-    price: 2000,
-    unitLabel: "／月",
+    id: "enterprise_monthly",
+    payPlanId: null,
+    name: "企業月費陪跑監測",
+    shortLabel: "NT$25,000／月起 企業陪跑監測",
+    price: 25000,
+    unitLabel: "／月起",
     defaultDirectCost: 0,
-    directCostHint: "每月海報文字化更新與 AI 曝光追蹤（預設實支 NT$0）",
-    summary: "每月海報／新價目轉純文字表格更新、FAQ 同步維護與 AI 曝光追蹤月報",
+    directCostHint: "依題庫規模與平台數報價（預設實支 NT$0）",
+    summary: "每月跨引擎無痕複測、結構與內容持續優化及 GA4 參照流量追蹤，依題庫與平台數報價。",
     isRecurring: true,
     supportsCredit3800: false,
-    supportsReferral2000: false,
   }),
 ]);
 
 export const ADJUSTMENTS = Object.freeze([
   Object.freeze({
     id: "none",
-    label: "無折抵（原價）",
-    shortDesc: "依標準公開定價收費",
+    label: "無折抵（標準公開定價）",
+    shortDesc: "依官網公開透明定價收費，不打折、不加收刷卡手續費",
   }),
   Object.freeze({
     id: "credit_3800",
     label: "30 天內健檢 NT$3,800 全額折抵",
-    shortDesc: "先做健檢、30 天內升級改造／一條龍全額折抵",
-  }),
-  Object.freeze({
-    id: "opening_90",
-    label: "合夥人開幕專案 9 折",
-    shortDesc: "特約合夥人開幕專案價（原價 9 成）",
-  }),
-  Object.freeze({
-    id: "referral_2000",
-    label: "老客戶介紹減 NT$2,000",
-    shortDesc: "老客戶引薦單次專案立減 NT$2,000",
+    shortDesc: "先做 NT$3,800 單次健檢、30 天內升級 NT$18,000 小型官網改造可全額折抵（只需補 NT$14,200）",
   }),
 ]);
 
 export const PARTNER_TIERS = Object.freeze([
   Object.freeze({
-    id: "intro_25",
-    label: "純介紹帶看簡報（25%）",
-    shortDesc: "提供簡報並引薦洽談，其餘由阿男團隊執行",
-    rate: 0.25,
-    ratePct: 25,
+    id: "single_cash_10",
+    label: "單層合夥人現金回饋（10%）",
+    shortDesc: "只做單層，累積 3 位付費推薦並經阿男核准後適用，成交回饋 10% 現金",
+    rate: 0.1,
+    ratePct: 10,
+    payoutType: "cash",
   }),
   Object.freeze({
-    id: "close_30",
-    label: "帶單促成成交（30%）",
-    shortDesc: "協助客戶拍板成交，工程與交付由阿男團隊處理",
-    rate: 0.3,
-    ratePct: 30,
-  }),
-  Object.freeze({
-    id: "fulfill_35",
-    label: "負責對客收海報素材（35%）",
-    shortDesc: "負責對客戶溝通並收齊海報、價目與店面素材",
-    rate: 0.35,
-    ratePct: 35,
-  }),
-  Object.freeze({
-    id: "fulfill_40",
-    label: "對客收素材＋全程跟催（40%）",
-    shortDesc: "全程對口收齊素材、核對上線與後續月維護跟催",
-    rate: 0.4,
-    ratePct: 40,
+    id: "single_points_15",
+    label: "單層合夥人靈感點回饋（15%）",
+    shortDesc: "只做單層，累積 3 位付費推薦並經阿男核准後適用，成交回饋 15% 靈感點",
+    rate: 0.15,
+    ratePct: 15,
+    payoutType: "points",
   }),
 ]);
 
@@ -130,7 +167,7 @@ export function formatNtd(amount) {
 }
 
 export function findPlan(planId) {
-  return PLANS.find((p) => p.id === planId) || PLANS[2];
+  return PLANS.find((p) => p.id === planId) || PLANS.find((p) => p.id === "entry_rebuild") || PLANS[0];
 }
 
 export function findAdjustment(adjustmentId) {
@@ -142,13 +179,13 @@ export function findPartnerTier(tierId) {
 }
 
 /**
- * 精準計算：客戶實付金額、必要實支、合夥人分潤金額、阿男實拿淨利
+ * 精準計算：客戶實付金額、必要實支、單層合夥人回饋金額、阿男實拿淨利
  * 恆等式保證：directCost + partnerCommission + ananNetProfit === clientPayable
  */
 export function calculateDealBreakdown({
-  planId = "turnkey_25000",
+  planId = "entry_rebuild",
   adjustmentId = "none",
-  tierId = "intro_25",
+  tierId = "single_cash_10",
   customDirectCost = undefined,
 } = {}) {
   const plan = findPlan(planId);
@@ -164,25 +201,11 @@ export function calculateDealBreakdown({
     if (plan.supportsCredit3800) {
       adjustmentAmount = Math.min(basePrice, 3800);
       adjustmentApplied = true;
-      adjustmentNote = "已套用 30 天內健檢 NT$3,800 全額折抵。";
+      adjustmentNote = "已套用 30 天內健檢 NT$3,800 全額折抵（折抵後補差額 NT$14,200）。";
     } else {
       adjustmentAmount = 0;
       adjustmentApplied = false;
-      adjustmentNote = "「30 天內健檢全額折抵」僅適用於 NT$18,000 改造或 NT$25,000 一條龍升級專案，目前依原價試算。";
-    }
-  } else if (adjustment.id === "opening_90") {
-    adjustmentAmount = Math.round(basePrice * 0.1);
-    adjustmentApplied = true;
-    adjustmentNote = `已套用合夥人開幕專案 9 折（減免 ${formatNtd(adjustmentAmount)}）。`;
-  } else if (adjustment.id === "referral_2000") {
-    if (plan.supportsReferral2000 && basePrice > 2000) {
-      adjustmentAmount = 2000;
-      adjustmentApplied = true;
-      adjustmentNote = "已套用老客戶介紹減 NT$2,000。";
-    } else {
-      adjustmentAmount = 0;
-      adjustmentApplied = false;
-      adjustmentNote = "「老客戶介紹減 NT$2,000」限單次專案適用，每月維護方案維持原價試算。";
+      adjustmentNote = "「30 天內健檢全額折抵」僅適用於 NT$18,000 小型官網 GEO 地基一次改造，目前依標準定價試算。";
     }
   }
 
@@ -222,7 +245,7 @@ export function calculateDealBreakdown({
  * 產出給客戶的白話 LINE 報價文字（嚴格不含內部實支、合夥人分潤、阿男淨利與任何禁字）
  */
 export function buildClientQuoteText({
-  planId = "turnkey_25000",
+  planId = "entry_rebuild",
   adjustmentId = "none",
   clientName = "",
   partnerName = "",
@@ -240,19 +263,23 @@ export function buildClientQuoteText({
     `・標準定價：${formatNtd(result.basePrice)}${result.unitLabel}`,
   ];
 
+  if (result.plan.monthlyPrice && result.plan.months) {
+    lines.push(
+      `・月費換算：${formatNtd(result.plan.monthlyPrice)}／月，首次一次付清 ${result.plan.months} 個月，第 ${result.plan.months + 1} 個月起每月續費不自動扣款。`
+    );
+  }
+
   if (result.adjustmentApplied && result.adjustmentAmount > 0) {
-    lines.push(`・專案減免：${result.adjustment.label}（折抵 ${formatNtd(result.adjustmentAmount)}）`);
+    lines.push(`・健檢折抵：${result.adjustment.label}（折抵 ${formatNtd(result.adjustmentAmount)}）`);
     lines.push(`・實際應付金額：${formatNtd(result.clientPayable)}${result.unitLabel}`);
   } else {
     lines.push(`・實際應付金額：${formatNtd(result.clientPayable)}${result.unitLabel}`);
   }
 
-  if (result.plan.id === "turnkey_25000") {
-    lines.push("・主機託管說明：採 Cloudflare 免費空間 0 元主機月租，不綁每年高額主機續約費。");
+  if (result.plan.id === "entry_audit") {
+    lines.push("・升級折抵說明：看過健檢實測報告後，30 天內決定升級 NT$18,000 小型官網改造可 100% 全額折抵 NT$3,800（只需補 NT$14,200）。");
   }
-  if (result.plan.id === "audit_3800") {
-    lines.push("・升級折抵說明：看過健檢實測報告後，30 天內決定升級改造可 100% 全額折抵 NT$3,800。");
-  }
+  lines.push("・透明承諾：不加收刷卡手續費、不自動扣款、不含付費廣告投放。");
 
   lines.push("");
   if (safePartner) {

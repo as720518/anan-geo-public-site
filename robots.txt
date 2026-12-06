@@ -1,7 +1,6 @@
 # 鎖死基礎模型訓練爬蟲（未授權訓練資料集與模型學習爬蟲）
 User-agent: GPTBot
 User-agent: ClaudeBot
-User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: Bytespider
@@ -11,6 +10,7 @@ Disallow: /
 
 # 開放搜尋引擎與 AI 即時搜尋／問答爬蟲抓取公開實戰內容
 User-agent: Googlebot
+User-agent: Google-Extended
 User-agent: Bingbot
 User-agent: Applebot
 User-agent: OAI-SearchBot

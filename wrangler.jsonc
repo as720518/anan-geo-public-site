@@ -2,11 +2,34 @@
   "name": "anan-geo-public-site",
   "compatibility_date": "2026-11-25",
   "main": "worker.js",
+  "vars": {
+    // ref-bind-1：推薦改帳號綁定（付款成功一律送帳本、產品來源分細、後台可標記退款、每日排程叫帳本放行獎勵與寄提醒）。
+    // 要切回舊規則把這行拿掉再部署。
+    "REF_BIND_MODE": "account_v2",
+    // ps-05：錢包點數商店頁。出事把這行拿掉（上一行尾巴的逗號也拿掉）再部署，就回舊畫面。
+    "SHOP_MODE": "on"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html", "/rss.xml", "/llms-full.txt", "/admin/*", "/api/*"]
+    // geo15-an-02：www → apex 的 301 要連靜態資產路徑（/faq/、/guides/…、/styles.css）也生效。
+    // Workers 靜態資產預設「資產優先」，沒進 Worker 就不會轉址；"/*" 讓 Worker 先處理所有請求。
+    // 舊路徑清單保留，避免既有測試與部署習慣被改掉。
+    "run_worker_first": ["/*"]
   },
+  "ai": {
+    "binding": "AI"
+  },
+  // geo-radar-1：每天台北 09:00 跑一次問題雷達（Threads 關鍵字搜尋；沒權限時只記狀態）
+  "triggers": {
+    "crons": ["0 1 * * *"]
+  },
+  "services": [
+    {
+      "binding": "POINTS_HUB",
+      "service": "anan-points-hub"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
@@ -14,7 +37,15 @@
       "database_id": "67a2c274-6a07-41eb-827c-99722bf5ed92"
     }
   ]
+  // === 選配 Service Binding（部署 anan-points-hub 後可於此啟用零公網延遲連線）===
+  // "services": [
+  //   { "binding": "POINTS_HUB", "service": "anan-points-hub" }
+  // ],
   // === 必要密鑰（請於 Cloudflare Dashboard → Settings → Variables and Secrets 設定為 Secret，絕勿寫入檔案）===
   // - GEO_ADMIN_PASSWORD：/admin/ 雲端後台登入密碼（未設定時會安全拒絕登入並顯示設定提示）
   // - GEO_ADMIN_SESSION_SECRET（選填）：HMAC-SHA256 Cookie 簽章額外密鑰（未設時以 GEO_ADMIN_PASSWORD 衍生）
+  // - POINTS_HUB_SHARED_SECRET：與 anan-points-hub 雙向驗章之 HMAC-SHA256 共用密鑰
+  // - POINTS_HUB_BASE_URL（未設 POINTS_HUB Service Binding 時之 HTTPS 回退位址）
+  // - FUNNEL_SECRET_GEO（fs-08）：四層漏斗唯讀統計專用驗章密鑰（16 字以上，獨立一把、不可與其他環境變數同值）
+  // - FUNNEL_HASH_SALT（fs-08）：四層漏斗去識別化雜湊專用鹽值（16 字以上，各站同名同值、不可與驗章密鑰同值）
 }

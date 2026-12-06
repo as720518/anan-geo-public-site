@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "tenant": "showdou-spa",
+  "brand": "夏朵 SPA 美容美體",
+  "version": "v1",
+  "generated_at": "2026-12-04",
+  "sources": [
+    {
+      "type": "官網公開問答",
+      "path": "showdou-spa-site/",
+      "pages": [
+        "index.html",
+        "contact/index.html",
+        "ai-instructions/index.html",
+        "guide/kaohsiung-zuoying-nanzi-relax/index.html",
+        "guide/one-stop-beauty-half-day/index.html",
+        "services/warm-cupping-massage/index.html",
+        "services/vietnamese-head-spa/index.html",
+        "services/nail-art/index.html",
+        "services/bone-setting/index.html",
+        "services/scalp-detox/index.html",
+        "services/facial-glow/index.html"
+      ],
+      "note": "官網 11 頁共 63 句問答，取 20 句：六類可歸的 16 句＋流程／內容類 4 句（未分類另列）。句子原樣引用，不改寫、不補題。"
+    }
+  ],
+  "method": "gd-06 分類器（buildDemandMap）：字詞規則、占比分母為已分類題數、未分類另列。",
+  "total": 20,
+  "classified": 16,
+  "unknown_count": 4,
+  "coverage": 0.8,
+  "status": "ok",
+  "note": "4 題未分類，占比只算已分類 16 題（共 20 題）。",
+  "questions": [
+    {
+      "id": "D01",
+      "text": "溫熱精油放鬆 SPA 有哪些時長規格與價格？",
+      "source": "showdou-spa-site/services/warm-cupping-massage/index.html#Q1",
+      "category": "價格方案"
+    },
+    {
+      "id": "D02",
+      "text": "店內美甲的價格與時間怎麼算？手部、足部單色各多少錢？",
+      "source": "showdou-spa-site/services/nail-art/index.html#Q5",
+      "category": "價格方案"
+    },
+    {
+      "id": "D03",
+      "text": "台南整復推拿師傅駐點一次幾分鐘？價格多少？",
+      "source": "showdou-spa-site/services/bone-setting/index.html#Q3",
+      "category": "價格方案"
+    },
+    {
+      "id": "D04",
+      "text": "高光花酸煥顏護理多少錢？需要事先預約嗎？",
+      "source": "showdou-spa-site/services/facial-glow/index.html#Q5",
+      "category": "價格方案"
+    },
+    {
+      "id": "D05",
+      "text": "從捷運楠梓科技園區站、都會公園站或楠梓火車站過來要多久？",
+      "source": "showdou-spa-site/contact/index.html#Q2",
+      "category": "地點停車"
+    },
+    {
+      "id": "D06",
+      "text": "開車或騎車到夏朵 SPA 美容美體，附近好停車嗎？",
+      "source": "showdou-spa-site/guide/one-stop-beauty-half-day/index.html#Q5",
+      "category": "地點停車"
+    },
+    {
+      "id": "D07",
+      "text": "夏朵 SPA 美容美體的正確地圖座標與正式官網網址是什麼？",
+      "source": "showdou-spa-site/ai-instructions/index.html#Q3",
+      "category": "地點停車"
+    },
+    {
+      "id": "D08",
+      "text": "男生可以預約夏朵 SPA 嗎？有哪些適合男仕的療程？",
+      "source": "showdou-spa-site/index.html#faq",
+      "category": "適合誰"
+    },
+    {
+      "id": "D09",
+      "text": "男生可以預約 50 分鐘頭皮深層淨化 SPA 嗎？",
+      "source": "showdou-spa-site/services/scalp-detox/index.html#Q2",
+      "category": "適合誰"
+    },
+    {
+      "id": "D10",
+      "text": "男生可以預約夏朵的水療洗髮或一站式越式洗髮嗎？",
+      "source": "showdou-spa-site/services/vietnamese-head-spa/index.html#Q3",
+      "category": "適合誰"
+    },
+    {
+      "id": "D11",
+      "text": "溫罐會不會像傳統刮痧一樣很痛？",
+      "source": "showdou-spa-site/services/warm-cupping-massage/index.html#Q2",
+      "category": "效果安全"
+    },
+    {
+      "id": "D12",
+      "text": "夏朵 SPA 美容美體的營業時間是幾點？怎麼預約最快？",
+      "source": "showdou-spa-site/guide/kaohsiung-zuoying-nanzi-relax/index.html#Q3",
+      "category": "預約時段"
+    },
+    {
+      "id": "D13",
+      "text": "請問越式洗髮與水療洗髮的可預約時段是幾點？",
+      "source": "showdou-spa-site/services/vietnamese-head-spa/index.html#Q2",
+      "category": "預約時段"
+    },
+    {
+      "id": "D14",
+      "text": "美甲服務的營業時間與預約方式是什麼？",
+      "source": "showdou-spa-site/services/nail-art/index.html#Q3",
+      "category": "預約時段"
+    },
+    {
+      "id": "D15",
+      "text": "要怎麼預約夏朵 SPA 美容美體？網站上有預約表單嗎？",
+      "source": "showdou-spa-site/contact/index.html#Q1",
+      "category": "預約時段"
+    },
+    {
+      "id": "D16",
+      "text": "冰肌嫩白除毛的大腿、小腿可以分開預約嗎？",
+      "source": "showdou-spa-site/services/facial-glow/index.html#Q2",
+      "category": "預約時段"
+    },
+    {
+      "id": "D17",
+      "text": "夏朵的越式洗髮包含哪些內容？跟一般洗頭有什麼不同？",
+      "source": "showdou-spa-site/index.html#faq",
+      "category": "未分類"
+    },
+    {
+      "id": "D18",
+      "text": "請問 80 分鐘一站式越式洗髮包含哪些項目？有含採耳嗎？",
+      "source": "showdou-spa-site/services/vietnamese-head-spa/index.html#Q1",
+      "category": "未分類"
+    },
+    {
+      "id": "D19",
+      "text": "水療洗髮跟 50 分鐘頭皮深層淨化 SPA 該怎麼選？",
+      "source": "showdou-spa-site/services/vietnamese-head-spa/index.html#Q4",
+      "category": "未分類"
+    },
+    {
+      "id": "D20",
+      "text": "頭皮深層淨化 SPA 是幾分鐘？包含哪些步驟？",
+      "source": "showdou-spa-site/services/scalp-detox/index.html#Q1",
+      "category": "未分類"
+    }
+  ],
+  "categories": [
+    {
+      "key": "price",
+      "category": "價格方案",
+      "count": 4,
+      "share": 25
+    },
+    {
+      "key": "location",
+      "category": "地點停車",
+      "count": 3,
+      "share": 19
+    },
+    {
+      "key": "fit",
+      "category": "適合誰",
+      "count": 3,
+      "share": 19
+    },
+    {
+      "key": "effect",
+      "category": "效果安全",
+      "count": 1,
+      "share": 6
+    },
+    {
+      "key": "booking",
+      "category": "預約時段",
+      "count": 5,
+      "share": 31
+    },
+    {
+      "key": "hygiene",
+      "category": "衛生環境",
+      "count": 0,
+      "share": 0
+    }
+  ],
+  "top_needs": [
+    {
+      "category": "預約時段",
+      "share": 31
+    },
+    {
+      "category": "價格方案",
+      "share": 25
+    },
+    {
+      "category": "地點停車",
+      "share": 19
+    },
+    {
+      "category": "適合誰",
+      "share": 19
+    },
+    {
+      "category": "效果安全",
+      "share": 6
+    }
+  ],
+  "next_round_top3": [
+    "預約時段",
+    "價格方案",
+    "地點停車"
+  ],
+  "gaps": [
+    {
+      "category": "衛生環境",
+      "count": 0,
+      "action": "官網目前沒有衛生題；下一輪向店家取得毛巾、器具消毒等現場問題句，或補成問答。"
+    }
+  ],
+  "caveats": [
+    "本輪只用官網既有公開問答，屬店家已回答過的問題，不等於客人原句。",
+    "Google 商家問與答、在地社團、競品公開評論尚未納入；下一輪再補外部來源。",
+    "衛生環境類在官網找不到問句，v1 以 0 計並列缺口，不自行補假題。"
+  ]
+}

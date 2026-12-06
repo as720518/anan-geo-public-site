@@ -15,7 +15,14 @@
  */
 
 import { runGeoBasicCheck, validatePublicUrl } from "./check.js";
+import { GEO_HUB_SOURCE_LABELS, handleAdminPay } from "../lib/geo-pay.js";
 import { buildBossReportHtml, buildBossReportFilename } from "../../admin/boss-report.js";
+import {
+  DEFAULT_PARTNER_RATE_BPS,
+  VIP_VOUCHER_TYPES,
+  buildVipGreetingMessage,
+  createPointsHubClientFromEnv,
+} from "../lib/points-hub-client.js";
 
 const COOKIE_NAME = "anangeo_admin_session";
 const SESSION_TTL_SECONDS = 14 * 24 * 60 * 60; // 14 天，方便手機 PWA 隨開即用
@@ -1197,12 +1204,38 @@ export async function onRequest(context) {
     }
     if (auth.role === "partner") {
       const rateLimit = await peekPartnerSearchQuota(env, nowMs);
+      // geo-share-1：合夥人分享連結要自動帶他的推薦碼。用登入署名對照簽約夥伴名單（名稱或 Email），
+      // 查得到且有推薦碼才回傳；查不到（或帳本未設定）就回 null，前端維持原網址分享。
+      let refCode = "";
+      try {
+        const hub =
+          context?.pointsHub !== undefined
+            ? context.pointsHub
+            : createPointsHubClientFromEnv(env, { fetcher: fetchFn });
+        if (hub) {
+          const partnersRes = await hub.listPartners({ limit: 100 });
+          if (partnersRes.ok && Array.isArray(partnersRes.partners)) {
+            const needle = String(auth.partner_name || "").trim().toLowerCase();
+            const match = partnersRes.partners.find((p) => {
+              const display = String(p.partner_display_name || "").trim().toLowerCase();
+              const email = String(p.email_norm || "").trim().toLowerCase();
+              return Boolean(needle) && (display === needle || email === needle);
+            });
+            if (match && typeof match.ref_code === "string" && match.ref_code.trim()) {
+              refCode = match.ref_code.trim();
+            }
+          }
+        }
+      } catch {
+        // 查不到推薦碼就不帶，維持原網址
+      }
       return jsonResponse({
         ok: true,
         authenticated: true,
         role: "partner",
         partner_name: auth.partner_name,
         partner_display_name: auth.partner_name || "特約合夥人",
+        ref_code: refCode || null,
         permissions: {
           search_competitors: true,
           public_check: true,
@@ -1804,6 +1837,473 @@ export async function onRequest(context) {
       results: ddgRes.results,
       ...(partnerRateLimit ? { rate_limit: partnerRateLimit } : {}),
     });
+  }
+
+  // 6.9 geo-pay-1：站長專屬線上付款（建立付款單、作廢、重新產生連結、訂單清單）(/api/admin/pay/*)
+  if (pathname === "/api/admin/pay" || pathname.startsWith("/api/admin/pay/")) {
+    // 雙重縱深防禦：只有站長能碰付款單與訂單
+    if (auth.role !== "admin") {
+      return jsonResponse({ ok: false, code: "FORBIDDEN", error: "合夥人權限無法存取線上付款與訂單。" }, 403);
+    }
+    const paySubPath = pathname.slice("/api/admin/pay".length) || "/orders";
+    try {
+      return await handleAdminPay({ ...context, env }, paySubPath);
+    } catch {
+      return jsonResponse({ ok: false, code: "SERVER_ERROR", error: "線上付款功能暫時無法使用，請稍後再試。" }, 500);
+    }
+  }
+
+  // 7. 站長專屬共通點數、VIP 單次測試鑰匙、直播密語、簽約夥伴分潤與真實心得審核 (/api/admin/points/*)
+  if (pathname === "/api/admin/points" || pathname.startsWith("/api/admin/points/")) {
+    // 雙重縱深防禦：合夥人權限 (role === "partner") 一律 403 Forbidden
+    if (auth.role !== "admin") {
+      return jsonResponse(
+        {
+          ok: false,
+          code: "FORBIDDEN",
+          error: "合夥人權限無法存取靈感點、VIP 測試碼、直播密語與分潤帳本。",
+        },
+        403
+      );
+    }
+
+    const pointsHub =
+      context?.pointsHub !== undefined
+        ? context.pointsHub
+        : createPointsHubClientFromEnv(env, { fetcher: fetchFn });
+    if (!pointsHub) {
+      return jsonResponse(
+        {
+          ok: false,
+          code: "POINTS_HUB_NOT_CONFIGURED",
+          error:
+            "尚未設定共通點數帳本連線（POINTS_HUB Service Binding 或 POINTS_HUB_BASE_URL ＋ POINTS_HUB_SHARED_SECRET），請於 Cloudflare Workers 設定後即可啟用。",
+        },
+        503
+      );
+    }
+
+    const subPath = pathname.slice("/api/admin/points".length).replace(/\/+$/, "") || "/overview";
+    const monthParam = (reqUrl.searchParams.get("month") || "").trim();
+
+    if (subPath === "/overview") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET。" }, 405);
+      }
+      const [overviewRes, vouchersRes, passphrasesRes, partnersRes, commissionsRes, reviewsRes] =
+        await Promise.all([
+          pointsHub.getAdminOverview({ month: monthParam }),
+          pointsHub.listVouchers({ limit: 50 }),
+          pointsHub.listPassphrases({ limit: 30 }),
+          pointsHub.listPartners({ limit: 100 }),
+          pointsHub.listCommissions({ month: monthParam }),
+          pointsHub.listReviews({ status: reqUrl.searchParams.get("review_status") || "", limit: 50 }),
+        ]);
+      if (!overviewRes.ok) {
+        return jsonResponse(
+          { ok: false, code: overviewRes.error, error: overviewRes.message },
+          overviewRes.status || 502
+        );
+      }
+      return jsonResponse({
+        ok: true,
+        month: overviewRes.month,
+        default_partner_rate_bps: DEFAULT_PARTNER_RATE_BPS,
+        voucher_types: VIP_VOUCHER_TYPES,
+        stats: overviewRes.stats || {},
+        points_totals: overviewRes.points_totals || null,
+        vouchers: vouchersRes.ok ? vouchersRes.vouchers || [] : [],
+        passphrases: passphrasesRes.ok ? passphrasesRes.passphrases || [] : [],
+        partners: partnersRes.ok ? partnersRes.partners || [] : [],
+        commissions: commissionsRes.ok ? commissionsRes.commissions || [] : [],
+        partner_summaries: commissionsRes.ok
+          ? commissionsRes.partner_summaries || []
+          : overviewRes.partner_summaries || [],
+        reviews: reviewsRes.ok ? reviewsRes.reviews || [] : [],
+      });
+    }
+
+    if (subPath === "/vouchers") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET。" }, 405);
+      }
+      const res = await pointsHub.listVouchers({
+        status: reqUrl.searchParams.get("status") || "",
+        limit: Number(reqUrl.searchParams.get("limit")) || 50,
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+      }
+      return jsonResponse({ ok: true, vouchers: res.vouchers || [] });
+    }
+
+    if (subPath === "/vouchers/issue") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const b = parsed.data;
+      const voucherType = typeof b.voucher_type === "string" ? b.voucher_type.trim() : "";
+      const pointsAmount = Number.parseInt(String(b.points_amount ?? 0), 10) || 0;
+      const recipientNote = clampText(b.recipient_note, 200);
+      const expiresDays =
+        b.expires_days === null
+          ? null
+          : Number.isFinite(Number(b.expires_days)) && Number(b.expires_days) > 0
+            ? Math.floor(Number(b.expires_days))
+            : 30;
+
+      const res = await pointsHub.issueVoucher({
+        voucherType,
+        pointsAmount,
+        recipientNote,
+        issuedFromAdmin: "anangeo_admin",
+        expiresDays,
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      const greetingMessage = buildVipGreetingMessage({
+        voucherType: res.voucher?.voucher_type || voucherType,
+        rawCode: res.raw_code,
+        pointsAmount: res.voucher?.points_amount ?? pointsAmount,
+        recipientNote,
+      });
+      return jsonResponse({
+        ok: true,
+        raw_code: res.raw_code,
+        voucher: res.voucher,
+        greeting_message: greetingMessage,
+      });
+    }
+
+    if (subPath === "/vouchers/revoke") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const voucherId = String(parsed.data.voucher_id ?? parsed.data.id ?? "").trim();
+      const res = await pointsHub.revokeVoucher({ voucherId });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({ ok: true, voucher: res.voucher });
+    }
+
+    if (subPath === "/passphrases") {
+      if (request.method === "GET") {
+        const res = await pointsHub.listPassphrases({
+          limit: Number(reqUrl.searchParams.get("limit")) || 30,
+        });
+        if (!res.ok) {
+          return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+        }
+        return jsonResponse({ ok: true, passphrases: res.passphrases || [] });
+      }
+      if (request.method === "POST") {
+        const parsed = await readJsonBody(request);
+        if (!parsed.ok) {
+          return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+        }
+        const b = parsed.data;
+        const res = await pointsHub.createPassphrase({
+          keyword: typeof b.keyword === "string" ? b.keyword.trim() : "",
+          pointsReward: Number.parseInt(String(b.points_reward ?? 15), 10) || 15,
+          maxClaims: Number.parseInt(String(b.max_claims ?? 200), 10) || 200,
+          validHours: Number(b.valid_hours ?? 4) || 4,
+          createdBy: "anangeo_admin",
+        });
+        if (!res.ok) {
+          return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+        }
+        return jsonResponse({ ok: true, passphrase: res.passphrase });
+      }
+      return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET 或 POST。" }, 405);
+    }
+
+    if (subPath === "/passphrases/close") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const passphraseId = String(parsed.data.passphrase_id ?? parsed.data.id ?? "").trim();
+      const res = await pointsHub.closePassphrase({ passphraseId });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({ ok: true, passphrase: res.passphrase });
+    }
+
+    if (subPath === "/partners") {
+      if (request.method === "GET") {
+        const res = await pointsHub.listPartners({ limit: 100 });
+        if (!res.ok) {
+          return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+        }
+        return jsonResponse({
+          ok: true,
+          default_partner_rate_bps: DEFAULT_PARTNER_RATE_BPS,
+          partners: res.partners || [],
+        });
+      }
+      if (request.method === "POST") {
+        const parsed = await readJsonBody(request);
+        if (!parsed.ok) {
+          return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+        }
+        const b = parsed.data;
+        let rateBps = DEFAULT_PARTNER_RATE_BPS;
+        if (b.partner_rate_bps !== undefined && b.partner_rate_bps !== null && b.partner_rate_bps !== "") {
+          rateBps = Number.parseInt(String(b.partner_rate_bps), 10);
+        } else if (b.partner_rate_pct !== undefined && b.partner_rate_pct !== null && b.partner_rate_pct !== "") {
+          rateBps = Math.round(Number(b.partner_rate_pct) * 100);
+        }
+        const res = await pointsHub.upsertPartner({
+          accountId: typeof b.account_id === "string" ? b.account_id.trim() : "",
+          email: typeof b.email === "string" ? b.email.trim() : "",
+          partnerStatus: typeof b.partner_status === "string" && b.partner_status.trim() ? b.partner_status.trim() : "active",
+          partnerDisplayName: clampText(b.partner_display_name, 100),
+          partnerRateBps: rateBps,
+          partnerContactNote: clampText(b.partner_contact_note, 300),
+          partnerLegacyShopCode: typeof b.partner_legacy_shop_code === "string" && b.partner_legacy_shop_code.trim()
+            ? b.partner_legacy_shop_code.trim()
+            : null,
+        });
+        if (!res.ok) {
+          return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+        }
+        return jsonResponse({ ok: true, partner: res.partner });
+      }
+      return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET 或 POST。" }, 405);
+    }
+
+    if (subPath === "/offline-deal") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const b = parsed.data;
+      const buyerEmail = typeof b.buyer_email === "string" ? b.buyer_email.trim() : "";
+      const orderSource = typeof b.order_source === "string" && b.order_source.trim() ? b.order_source.trim() : "geo_project";
+      const orderRef =
+        typeof b.order_ref === "string" && b.order_ref.trim()
+          ? b.order_ref.trim().slice(0, 64)
+          : `OFFLINE-${Date.now()}`;
+      const grossCashTwd = Number.parseInt(String(b.gross_cash_twd ?? 0), 10);
+      const directCostTwd = Math.max(0, Number.parseInt(String(b.direct_cost_twd ?? 0), 10) || 0);
+      const refCodeOrShop = typeof b.ref_code_or_shop === "string" ? b.ref_code_or_shop.trim() : "";
+
+      if (!buyerEmail) {
+        return jsonResponse({ ok: false, code: "MISSING_BUYER_EMAIL", error: "請填寫客戶 Email。" }, 400);
+      }
+      if (!Number.isInteger(grossCashTwd) || grossCashTwd <= 0) {
+        return jsonResponse({ ok: false, code: "INVALID_GROSS_CASH", error: "請填寫大於 0 的實收金額（NT$）。" }, 400);
+      }
+
+      const res = await pointsHub.settleOfflineDeal({
+        buyerEmail,
+        orderSource,
+        orderRef,
+        grossCashTwd,
+        directCostTwd,
+        refCodeOrShop,
+        idempotencyKey: `offline:${orderSource}:${orderRef}`,
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({
+        ok: true,
+        settlement: {
+          ...res,
+          commission_twd: res.commission?.commission_twd ?? res.commission_twd ?? 0,
+        },
+      });
+    }
+
+    if (subPath === "/commissions") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET。" }, 405);
+      }
+      const res = await pointsHub.listCommissions({
+        month: monthParam,
+        partnerAccountId: reqUrl.searchParams.get("partner_account_id") || "",
+        status: reqUrl.searchParams.get("status") || "",
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+      }
+      return jsonResponse({
+        ok: true,
+        month: res.month,
+        commissions: res.commissions || [],
+        partner_summaries: res.partner_summaries || [],
+      });
+    }
+
+    // ref-bind-1：每位夥伴綁了誰、各產品成交與應付分潤、待審的可疑綁定
+    if (subPath === "/bindings") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET。" }, 405);
+      }
+      const res = await pointsHub.listReferralBindings({
+        partnerAccountId: reqUrl.searchParams.get("partner_account_id") || "",
+        flagged: true,
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+      }
+      const partners = (res.partners || []).map((p) => ({
+        ...p,
+        products: (p.products || []).map((row) => ({
+          ...row,
+          product_label: GEO_HUB_SOURCE_LABELS[row.order_source] || row.order_source,
+        })),
+      }));
+      return jsonResponse({
+        ok: true,
+        mode: res.mode,
+        term_days: res.term_days,
+        hold_days: res.hold_days,
+        partners,
+        flagged: res.flagged || [],
+      });
+    }
+
+    if (subPath === "/bindings/review") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const res = await pointsHub.reviewReferralBinding({
+        refereeAccountId: String(parsed.data.referee_account_id || "").trim(),
+        decision: String(parsed.data.decision || "").trim(),
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({ ok: true, self_promo_flag: res.self_promo_flag, reactivated_orders: res.reactivated_orders || 0 });
+    }
+
+    // ref-bind-1：夥伴領現金前的驗證（手機＋本人銀行帳戶）。完整帳號只送去帳本做雜湊，不落在這裡。
+    if (subPath === "/payout-profile") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const d = parsed.data;
+      const res = await pointsHub.upsertPayoutProfile({
+        partnerAccountId: String(d.partner_account_id || "").trim(),
+        legalName: clampText(d.legal_name, 60),
+        bankHolderName: clampText(d.bank_holder_name, 60),
+        bankCode: clampText(d.bank_code, 8),
+        bankAccount: clampText(d.bank_account, 24),
+        phone: clampText(d.phone, 20),
+        phoneVerified: d.phone_verified === true,
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({ ok: true, profile: res.profile });
+    }
+
+    if (subPath === "/commissions/mark-paid") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const commissionId = String(parsed.data.commission_id ?? parsed.data.id ?? "").trim();
+      const payoutNote = clampText(parsed.data.payout_note, 200);
+      const res = await pointsHub.markCommissionPaid({ commissionId, payoutNote });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({ ok: true, idempotent: Boolean(res.idempotent), commission: res.commission });
+    }
+
+    if (subPath === "/commissions-csv") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET。" }, 405);
+      }
+      const res = await pointsHub.exportCommissionsCsv({
+        month: monthParam,
+        partnerAccountId: reqUrl.searchParams.get("partner_account_id") || "",
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+      }
+      const filenameMonth = /^\d{4}-\d{2}$/.test(monthParam) ? monthParam : new Date(nowMs + 8 * 3600 * 1000).toISOString().slice(0, 7);
+      return new Response(res.csv, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition":
+            res.contentDisposition || `attachment; filename="partner-commissions-${filenameMonth}.csv"`,
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+          "X-Robots-Tag": "noindex, nofollow",
+        },
+      });
+    }
+
+    if (subPath === "/reviews") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 GET。" }, 405);
+      }
+      const res = await pointsHub.listReviews({
+        status: reqUrl.searchParams.get("status") || "",
+        limit: Number(reqUrl.searchParams.get("limit")) || 50,
+      });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 502);
+      }
+      return jsonResponse({ ok: true, reviews: res.reviews || [] });
+    }
+
+    if (subPath === "/reviews/approve") {
+      if (request.method !== "POST") {
+        return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED", error: "此端點僅支援 POST。" }, 405);
+      }
+      const parsed = await readJsonBody(request);
+      if (!parsed.ok) {
+        return jsonResponse({ ok: false, code: parsed.code, error: parsed.error }, parsed.status);
+      }
+      const reviewId = String(parsed.data.review_id ?? parsed.data.id ?? "").trim();
+      const reviewerNote = clampText(parsed.data.reviewer_note, 200);
+      const res = await pointsHub.approveReview({ reviewId, reviewerNote });
+      if (!res.ok) {
+        return jsonResponse({ ok: false, code: res.error, error: res.message }, res.status || 400);
+      }
+      return jsonResponse({
+        ok: true,
+        points_awarded: res.points_awarded ?? 0,
+        capped_monthly: Boolean(res.capped_monthly),
+        review: res.review,
+      });
+    }
+
+    return jsonResponse({ ok: false, code: "NOT_FOUND", error: "找不到對應的點數管理 API 路徑。" }, 404);
   }
 
   return jsonResponse({ ok: false, code: "NOT_FOUND", error: "找不到對應的雲端後台 API 路徑。" }, 404);

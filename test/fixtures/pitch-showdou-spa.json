@@ -1,0 +1,77 @@
+{
+  "tenant": {
+    "name": "夏朵 SPA 美容美體",
+    "district": "高雄市楠梓區",
+    "address": "811 高雄市楠梓區大學五十八街 332 號（高雄大學特區）",
+    "site": "https://sdbeauty.win",
+    "line": "@ylm6399e",
+    "lineUrl": "https://line.me/R/ti/p/@ylm6399e",
+    "phone": "0982-771-031"
+  },
+  "hours": "週一至週日 10:00–20:00，全店預約制",
+  "priceOverview": {
+    "value": "2026-12-02 官方定版 44 項價目，價格區間 NT$50–NT$3,980",
+    "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+  },
+  "services": [
+    {
+      "entityKey": "vietnamese_basic",
+      "name": "越式基礎",
+      "price": "NT$1,350",
+      "duration": "80 分鐘",
+      "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+    },
+    {
+      "entityKey": "scalp_detox",
+      "name": "頭皮淨化課程",
+      "price": "NT$1,000",
+      "duration": "50 分鐘",
+      "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+    },
+    {
+      "entityKey": "warm_oil_60",
+      "name": "溫熱精油放鬆 60 分",
+      "price": "NT$1,200",
+      "duration": "60 分鐘",
+      "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+    },
+    {
+      "entityKey": "nail_hand_solid",
+      "name": "手部單色",
+      "price": "NT$600",
+      "duration": "1 小時 10 分鐘",
+      "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+    },
+    {
+      "entityKey": "body_aroma_back_60",
+      "name": "芳療 SPA 背部",
+      "price": "NT$1,500",
+      "duration": "60 分鐘",
+      "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+    },
+    {
+      "entityKey": "resident_bone_setting",
+      "name": "台南專業男師傅整復推拿（全程穿衣調理）",
+      "price": "NT$1,000",
+      "duration": "60 分鐘",
+      "source": "事實母稿 showdou-spa／2026-12-02 價目表"
+    }
+  ],
+  "transit": [
+    { "label": "捷運", "value": "R19 或 R21 轉乘計程車約 10–12 分鐘" },
+    { "label": "高鐵", "value": "左營站車程約 25–30 分鐘" },
+    { "label": "世運", "value": "主場館車程約 20 分鐘起" }
+  ],
+  "policies": [
+    {
+      "label": "男賓與部位",
+      "value": "男女皆可預約頭皮淨化、洗髮與每月一日駐點整復推拿；身體芳療開放男賓，正面部位課程男生僅按背面。",
+      "source": "事實母稿 showdou-spa"
+    },
+    {
+      "label": "預約方式",
+      "value": "不設第三方網頁預約系統，所有價格以官方定版價目為準。",
+      "source": "事實母稿 showdou-spa"
+    }
+  ]
+}

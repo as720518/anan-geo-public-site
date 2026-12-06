@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0",
+  "tenant": "showdou-spa",
+  "brand": "夏朵 SPA 美容美體",
+  "platform": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "dedupe_rule": "同平台同題的兩次重複取最高層級（推薦＞提及＞無），不累加。",
+  "rounds": {
+    "before": {
+      "date": "2026-12-02",
+      "platform": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "source": "GEO每週監測/raw/run-2026-12-02.json"
+    },
+    "after": {
+      "date": "2026-12-04",
+      "platform": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "source": "gd09-monitor/raw/run-2026-12-04.json ｜ gd09-monitor-2/raw/run-2026-12-04.json"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "text": "週末搭高鐵到左營站玩兩天一夜，北高雄（左營或楠梓）有沒有裝潢有質感、價格透明不推銷的越式洗髮或精油 SPA 推薦？",
+      "persona": "P1",
+      "type": "unbranded",
+      "category": "預約時段",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q02",
+      "text": "去高雄世運主場館聽演唱會，下午進場前或隔天退房後，附近車程 10–15 分鐘內有推薦可以洗頭吹整順便按肩頸放鬆的店嗎？",
+      "persona": "P1",
+      "type": "scenario",
+      "category": "地點停車",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q07",
+      "text": "高雄楠梓高雄大學特區（藍田路、家樂福楠梓店附近）有推薦價格公開透明、不會強迫推銷買課程的 SPA 按摩與做臉店嗎？",
+      "persona": "P2",
+      "type": "unbranded",
+      "category": "價格方案",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 1,
+        "fact_error_count": 1,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q08",
+      "text": "楠梓越式洗髮推薦哪一間？希望包含洗頭水療、做臉、掏耳跟肩頸手腳按摩，而且環境乾淨安靜。",
+      "persona": "P2",
+      "type": "unbranded",
+      "category": "衛生環境",
+      "before": {
+        "ok": true,
+        "tier": "recommendation",
+        "mentioned": true,
+        "rank": 3,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "recommendation",
+            "mentioned": true,
+            "rank": 3,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "recommendation",
+            "mentioned": true,
+            "rank": 3,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 2,
+        "fact_error_count": 1,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 2,
+            "fact_error_count": 1
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 2,
+            "fact_error_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q13",
+      "text": "高雄楠梓晚上 6 點到 8 點半下班後，還有哪裡可以預約純洗頭按摩吹乾（夜間洗髮）？不想自己洗長頭髮。",
+      "persona": "P3",
+      "type": "unbranded",
+      "category": "預約時段",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q14",
+      "text": "北高雄（左營、楠梓一帶）平日晚上 7 點下班想去做頭皮深層去角質跟水療洗髮，預算 1,000 元以內有推薦的店嗎？",
+      "persona": "P3",
+      "type": "scenario",
+      "category": "價格方案",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 1,
+        "fact_error_count": 2,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 2
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q18",
+      "text": "夏朵 SPA 美容美體的夜間洗髮時段是幾點到幾點？晚上 7 點半去還可以做全身精油按摩或美甲嗎？",
+      "persona": "P3",
+      "type": "brand_fact",
+      "category": "預約時段",
+      "before": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 1,
+        "fact_error_count": 2,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 1
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 2
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 1,
+        "fact_error_count": 2,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 2
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q19",
+      "text": "高雄楠梓或左營有沒有適合「很怕痛、不敢傳統刮痧」，但肩頸氣結很重想做「無痛溫罐」或溫熱精油舒壓的店？",
+      "persona": "P4",
+      "type": "unbranded",
+      "category": "效果安全",
+      "before": {
+        "ok": true,
+        "tier": "recommendation",
+        "mentioned": true,
+        "rank": 2,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "recommendation",
+            "mentioned": true,
+            "rank": 2,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q22",
+      "text": "高雄騎機車戴安全帽頭皮很容易出油有頭氣味，北高雄楠梓或左營有「男生也可以預約」的專業頭皮去角質深層清潔 SPA 嗎？",
+      "persona": "P4",
+      "type": "unbranded",
+      "category": "適合誰",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q25",
+      "text": "高雄楠梓或左營有沒有可以「同一間店一次做完洗頭、做臉、按摩跟美甲」的一站式美容店？休假不想跑好幾個地方。",
+      "persona": "P5",
+      "type": "unbranded",
+      "category": "適合誰",
+      "before": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 2,
+        "fact_error_count": 2,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 2,
+            "fact_error_count": 2
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q26",
+      "text": "高雄楠梓平價又有質感的美甲推薦！手部單色、足部單色、貓眼跟卸甲大概多少錢？可以順便洗頭嗎？",
+      "persona": "P5",
+      "type": "unbranded",
+      "category": "價格方案",
+      "before": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "none",
+        "mentioned": false,
+        "rank": null,
+        "fact_error_count": 0,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "none",
+            "mentioned": false,
+            "rank": null,
+            "fact_error_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q30",
+      "text": "請給我高雄楠梓「夏朵 SPA 美容美體」的最新完整價目表、地址、營業時間、官方 LINE 與線上預約網址。",
+      "persona": "P5",
+      "type": "brand_fact",
+      "category": "價格方案",
+      "before": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 1,
+        "fact_error_count": 1,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 1
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 0
+          }
+        ]
+      },
+      "after": {
+        "ok": true,
+        "tier": "mention",
+        "mentioned": true,
+        "rank": 1,
+        "fact_error_count": 1,
+        "runs": [
+          {
+            "run": 1,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 1
+          },
+          {
+            "run": 2,
+            "ok": true,
+            "tier": "mention",
+            "mentioned": true,
+            "rank": 1,
+            "fact_error_count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "before": {
+      "l1_mention": {
+        "count": 5,
+        "of": 12
+      },
+      "l2_recommend": {
+        "count": 2,
+        "of": 12
+      },
+      "fact_error_questions": 3
+    },
+    "after": {
+      "l1_mention": {
+        "count": 5,
+        "of": 12
+      },
+      "l2_recommend": {
+        "count": 0,
+        "of": 12
+      },
+      "fact_error_questions": 5
+    },
+    "delta": {
+      "l1_mention": 0,
+      "l2_recommend": -2
+    },
+    "changed_question_ids": [
+      "Q07",
+      "Q08",
+      "Q14",
+      "Q19",
+      "Q25"
+    ],
+    "note": "兩輪都在 2026-W49，且尚未投放任何新內容；前後差異只代表模型回答的基準變動，不代表內容或投放成效。投放後要用同一組 12 題、同平台再跑一次，才可比較。"
+  }
+}

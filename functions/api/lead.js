@@ -6,7 +6,7 @@
  * - 支援 POST /api/lead 與 OPTIONS CORS preflight（其他方法回 405）
  * - 嚴格驗證：Email 格式、consent === true、target_url（與選填 competitor_url）公開網址規則、分數摘要與負載大小上限（<= 32 KB）
  * - 若設定 env.RESEND_API_KEY：
- *   1. 第 1 封（當下立即寄出）：繁中「GEO 基礎初檢與對手差距報告」（含紅綠燈明細、修復建議、退訂說明與 LINE @954pwtpz）
+ *   1. 第 1 封（當下立即寄出）：「你申請的〈店名〉GEO 初檢報告」（交易信，文字為主；含三項明細、修復建議、退訂說明與 LINE @954pwtpz）
  *   2. 第 2 封（scheduled_at = +72 小時／第 3 天）：《真實破案實錄：為什麼網站有做傳統 SEO，ChatGPT 與 Gemini 還是推薦對手或報錯價格？》
  *   3. 第 3 封（scheduled_at = +168 小時／第 7 天）：《專屬健檢折抵提醒：NT$3,800 深度 20 題健檢 30 天內可 100% 折抵改造費》
  *   4. 若設定 env.RESEND_AUDIENCE_ID：新增聯絡人至 Resend Audience
@@ -18,8 +18,10 @@ import { validatePublicUrl } from "./check.js";
 import {
   sanitizeConversionDiagnosis,
   sanitizeWeeklyPrescription,
-  formatPrescriptionPlainText,
 } from "../lib/conversion-wuxing.js";
+import { normalizeSelfReportedSource } from "../lib/funnel-stats.js";
+
+const REF_CODE_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -30,7 +32,8 @@ const CORS_HEADERS = {
 
 const MAX_BODY_BYTES = 32 * 1024;
 const RESEND_TIMEOUT_MS = 8000;
-const DEFAULT_FROM = "阿男 GEO 實戰工坊 <noreply@cccnan.art>";
+const DEFAULT_FROM_ADDRESS = "report@cccnan.art";
+const DEFAULT_FROM = `阿男｜GEO 初檢 <${DEFAULT_FROM_ADDRESS}>`;
 const SITE_URL = "https://anangeo.com";
 const LINE_ID = "@954pwtpz";
 const LINE_URL = "https://line.me/R/ti/p/@954pwtpz";
@@ -321,220 +324,253 @@ function formatDiffVerdict(myScore, compScore) {
   return { diff: 0, text: "與對手平手（0 分差）", tone: "#d9a74a" };
 }
 
-function buildVisitorEmail({ targetSummary, competitorSummary, submittedAt }) {
+// geo-mail-1：店名只用在信件主旨與內文。收件人未經驗證，所以店名不可夾帶網址、電話或行銷字；不合格就改用網址代替。
+function sanitizeShopName(raw) {
+  if (typeof raw !== "string") return "";
+  const cleaned = raw
+    .replace(/[\p{Cc}\p{Zl}\p{Zp}\s]+/gu, " ")
+    .replace(/\p{C}+/gu, "")
+    .replace(/[<>〈〉《》【】[\]]/g, "")
+    .replace(/ +/g, " ")
+    .trim();
+  const probe = cleaned.normalize("NFKC").toLowerCase();
+  if (!/[\p{L}\p{N}]/u.test(probe)) return "";
+  if (/:\/\/|www\.|@|[a-z0-9-]\s*[.。]\s*[a-z]{2,}|\d[\d\s-]{6,}/.test(probe)) return "";
+  if (/優惠|折扣|折抵|限時|免費|中獎|領獎/.test(probe)) return "";
+  return [...cleaned].slice(0, 30).join("").trim();
+}
+
+function getSenderAddress(fromValue) {
+  const raw = String(fromValue || "");
+  const m = /<([^<>\s]+@[^<>\s]+)>\s*$/.exec(raw) || /^\s*([^<>\s]+@[^<>\s]+)\s*$/.exec(raw);
+  return m ? m[1] : DEFAULT_FROM_ADDRESS;
+}
+
+function buildMailHint(fromAddress) {
+  return `沒收到的話，請看一下『促銷內容』或『垃圾郵件』，並把 ${getSenderAddress(fromAddress)} 加入聯絡人。`;
+}
+
+function formatTaipeiTime(iso) {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return String(iso || "");
+  return `${new Date(ms + 8 * 3600 * 1000).toISOString().slice(0, 16).replace("T", " ")}（台灣時間）`;
+}
+
+function buildReportUrl(targetSummary, competitorSummary) {
+  const params = [`report=${encodeURIComponent(targetSummary.target_url)}`];
+  if (competitorSummary) params.push(`vs=${encodeURIComponent(competitorSummary.target_url)}`);
+  return `${SITE_URL}/?${params.join("&")}#live-check`;
+}
+
+// geo-mail-1-fx1：檢查程式帶進來的說明文字，放進報告信前換成白話用語（網址原樣保留；只影響信件，不改網頁報告）
+function plainMailText(value) {
+  return value
+    .split(/(https?:\/\/[\x21-\x7e]+)/i)
+    .map((part, idx) =>
+      idx % 2 === 1
+        ? part
+        : part
+            .replace(/人工智慧/g, "AI")
+            .replace(/(?<![A-Za-z0-9])AI(?![A-Za-z0-9])\s*(?=搜尋|問答|爬蟲|訓練|導覽|實測|排名|引擎)/g, "")
+            .replace(/(?<![A-Za-z0-9])AI(?![A-Za-z0-9])/g, "問答引擎")
+            .replace(/(?<=[\p{Script=Han}，。、；：）」])[ \t]+(?=問答|搜尋|爬蟲|訓練|導覽|實測|排名|引擎)/gu, "")
+            .replace(/(?<=問答引擎)[ \t]+(?=\p{Script=Han})/gu, "")
+            .replace(/免費領取/g, "索取")
+            .replace(/限時/g, "")
+            .replace(/優惠|折扣/g, "方案")
+    )
+    .join("");
+}
+
+const MAIL_WORDING_RE = /(?<![A-Za-z0-9])AI(?![A-Za-z0-9])|人工智慧|優惠|折扣|限時|免費領取/;
+
+function plainMailSummary(summary, shopName = "") {
+  // 發文題目會帶客人網站上的品牌名／服務名；名字裡有要換掉的字時整個改用店名或泛稱，不把客人的名字拆字改掉
+  const rx = summary?.weekly_wuxing_prescription;
+  const ownNames = [
+    [rx?.brand_label, MAIL_WORDING_RE.test(shopName) ? "本店" : shopName || "本店"],
+    [rx?.core_service, "我們的服務"],
+  ].filter(([name]) => name && MAIL_WORDING_RE.test(name));
+  const swapNames = (text) => ownNames.reduce((t, [name, alt]) => t.split(name).join(alt), text);
+  const walk = (v, fix) => {
+    if (typeof v === "string") return plainMailText(fix(v));
+    if (Array.isArray(v)) return v.map((x) => walk(x, fix));
+    if (!v || typeof v !== "object") return v;
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [
+        k,
+        k === "target_url" ? x : walk(x, k === "weekly_wuxing_prescription" ? swapNames : fix),
+      ])
+    );
+  };
+  return summary ? walk(summary, (t) => t) : summary;
+}
+
+// 客人自己申請的報告信（交易信）：以文字為主、1 個主要連結，不放色塊、按鈕、圖片與行銷字
+function buildVisitorEmail({ targetSummary: rawTarget, competitorSummary: rawCompetitor, submittedAt, shopName, fromAddress }) {
+  const targetSummary = plainMailSummary(rawTarget, shopName);
+  const competitorSummary = plainMailSummary(rawCompetitor);
   const myHost = getDisplayHost(targetSummary.target_url);
+  const shop = shopName || myHost;
   const myScoreText = targetSummary.score !== null ? `${targetSummary.score}` : "—";
   const isPk = Boolean(competitorSummary);
   const compHost = isPk ? getDisplayHost(competitorSummary.target_url) : "";
   const compScoreText = isPk && competitorSummary.score !== null ? `${competitorSummary.score}` : "—";
   const verdict = isPk ? formatDiffVerdict(targetSummary.score, competitorSummary.score) : null;
+  const lightText = LIGHT_LABELS[targetSummary.grade_light] || "";
+  const reportUrl = buildReportUrl(targetSummary, competitorSummary);
+  const mailHint = buildMailHint(fromAddress);
+  const checkedAt = formatTaipeiTime(submittedAt);
 
-  const subject = stripHeaderBreaks(
-    isPk
-      ? `【阿男 GEO 實戰工坊】GEO 基礎初檢與對手差距報告（${myHost} ${myScoreText} 分 vs ${compHost} ${compScoreText} 分）`
-      : `【阿男 GEO 實戰工坊】GEO 基礎初檢與對手差距報告（${myHost}：${myScoreText} / 100 分）`
-  );
+  const subject = stripHeaderBreaks(`你申請的〈${shop}〉GEO 初檢報告`);
+
+  const opening = "你好，這是你剛剛在 anangeo.com 申請的初檢報告。";
+  const scoreLine = `總分：${myScoreText} / 100 分（${lightText}）`;
+  const compScoreLine = isPk ? `對手 ${compHost}：${compScoreText} / 100 分${verdict ? `，${verdict.text}` : ""}` : "";
+  const linkNote = "打開後網址已經填好，按一下檢查按鈕就會重新跑一次並顯示完整內容。";
+  const contactLine = `有看不懂的地方，加官方 LINE ${LINE_ID} 問我就可以`;
+  const disclaimer =
+    "這份初檢只看公開頁面（robots.txt、llms.txt 與首頁內容），不含 20 題實測，也不保證排名或一定被推薦。GEO 服務與 cccnan.art 的客製紀念歌曲業務分開營運。";
+  const unsubscribe = `你在 anangeo.com 勾選同意接收報告與後續實戰資訊，所以收到這封信。不想再收到後續信件，請在官方 LINE ${LINE_ID} 說「取消訂閱」，我們會停止寄送。`;
 
   const checkDefs = [
-    { key: "robots", label: "01｜AI 爬蟲放行（robots.txt）", max: 35 },
-    { key: "llms", label: "02｜AI 導覽索引（llms.txt）", max: 30 },
-    { key: "homepage", label: "03｜官網結構與標籤（首頁 HTML / JSON-LD）", max: 35 },
+    { key: "robots", label: "1. 爬蟲放行（robots.txt）" },
+    { key: "llms", label: "2. 導覽索引（llms.txt）" },
+    { key: "homepage", label: "3. 官網結構與標籤（首頁）" },
   ];
+  const checkScore = (c) => (c ? `${c.score} / ${c.max_score}（${LIGHT_LABELS[c.light] || c.light}）` : "—");
+  const checkNote = (c) => (c ? c.summary || "已完成基礎檢查" : "");
 
-  const detailRowsHtml = checkDefs
-    .map((def) => {
-      const mine = targetSummary.checks[def.key];
-      const comp = isPk ? competitorSummary.checks[def.key] : null;
-      const myCell = mine
-        ? `<strong>${mine.score} / ${mine.max_score}</strong>（${escapeHtml(LIGHT_LABELS[mine.light] || mine.light)}）<br><span style="color:#475569;font-size:13px;">${escapeHtml(mine.summary || "已完成基礎實測")}</span>`
-        : "—";
-      const compCell = isPk
-        ? comp
-          ? `<strong>${comp.score} / ${comp.max_score}</strong>（${escapeHtml(LIGHT_LABELS[comp.light] || comp.light)}）<br><span style="color:#475569;font-size:13px;">${escapeHtml(comp.summary || "已完成基礎實測")}</span>`
-          : "—"
-        : "";
-      return `
-        <tr>
-          <td style="padding:12px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;vertical-align:top;">${escapeHtml(def.label)}</td>
-          <td style="padding:12px;border-bottom:1px solid #e2e8f0;color:#0f172a;vertical-align:top;">${myCell}</td>
-          ${isPk ? `<td style="padding:12px;border-bottom:1px solid #e2e8f0;color:#0f172a;vertical-align:top;">${compCell}</td>` : ""}
-        </tr>`;
-    })
-    .join("");
-
-  const recsHtml =
+  const recs =
     targetSummary.recommendations.length > 0
       ? targetSummary.recommendations
-          .map((rec) => `<li style="margin:0 0 8px;line-height:1.65;">${escapeHtml(rec)}</li>`)
-          .join("")
-      : `<li style="margin:0;line-height:1.65;">基礎公開設定皆已到位，建議進一步透過 20 題跨平台無痕實測確認 AI 實際點名與報價準確度。</li>`;
-
-  const lightPillStyle = (light) => {
-    if (light === "green") return "background:#d1fae5;color:#065f46;";
-    if (light === "yellow") return "background:#fef3c7;color:#92400e;";
-    return "background:#fee2e2;color:#991b1b;";
-  };
+      : ["公開首頁基礎設定都已到位，下一步可以實測 20 題，看 ChatGPT、Gemini 實際怎麼回答。"];
 
   const convDiag = targetSummary.conversion_diagnosis;
-  const convHtml =
-    convDiag && Array.isArray(convDiag.indicators) && convDiag.indicators.length > 0
-      ? `
-      <h2 style="margin:24px 0 10px;font-size:16px;color:#0f172a;">網站成交力 4 大指標診斷</h2>
-      <p style="margin:0 0 10px;font-size:13.5px;color:#475569;line-height:1.6;">${escapeHtml(convDiag.summary || "針對手機好讀度、痛點問答、真實見證與破冰體驗入口的即時掃描結果：")}</p>
-      <table style="width:100%;border-collapse:collapse;font-size:13.5px;border:1px solid #e2e8f0;margin-bottom:18px;">
-        <tbody>
-          ${convDiag.indicators
-            .map(
-              (ind) => `
-          <tr>
-            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;width:36%;vertical-align:top;">
-              ${escapeHtml(ind.name)}<br>
-              <span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;${lightPillStyle(ind.light)}">${escapeHtml(ind.light_label || LIGHT_LABELS[ind.light] || ind.light)}</span>
-            </td>
-            <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#334155;vertical-align:top;line-height:1.6;">
-              ${escapeHtml(ind.summary)}<br>
-              <span style="color:#0f766e;font-size:12.5px;">建議：${escapeHtml(ind.recommendation)}</span>
-            </td>
-          </tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>`
-      : "";
-
+  const indicators = convDiag && Array.isArray(convDiag.indicators) ? convDiag.indicators : [];
+  const convTitle = "網站成交力 4 大指標";
   const rx = targetSummary.weekly_wuxing_prescription;
-  const rxHtml =
-    rx && Array.isArray(rx.posts) && rx.posts.length > 0
-      ? `
-      <h2 style="margin:24px 0 8px;font-size:16px;color:#0f172a;">贈送：下週 5 篇五行發文處方箋（連標題都幫你擬好了）</h2>
-      <p style="margin:0 0 12px;font-size:13.5px;color:#475569;line-height:1.6;">${escapeHtml(rx.intro || "週一至週五涵蓋金木水火土完整一輪，直接照著發就能幫官網與社群累積信任。")}</p>
-      ${rx.posts
-        .map(
-          (post) => `
-      <div style="margin:0 0 10px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;">
-        <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:4px;">${escapeHtml(post.day)}｜${escapeHtml(post.element_label)}${post.priority_note ? `・${escapeHtml(post.priority_note)}` : ""}</div>
-        <div style="font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:6px;line-height:1.5;">${escapeHtml(post.title)}</div>
-        <ul style="margin:0;padding-left:18px;font-size:13px;color:#334155;line-height:1.6;">
-          ${(Array.isArray(post.writing_tips) ? post.writing_tips : [])
-            .map((tip) => `<li style="margin:0 0 3px;">${escapeHtml(tip)}</li>`)
-            .join("")}
-        </ul>
-      </div>`
-        )
-        .join("")}`
-      : "";
+  const posts = rx && Array.isArray(rx.posts) ? rx.posts : [];
+  const rxTitle = "下週 5 篇五行發文題目";
+  const postHead = (p) => `${p.day}｜${p.element_label}${p.priority_note ? `・${p.priority_note}` : ""}`;
+  const postTips = (p) => (Array.isArray(p.writing_tips) ? p.writing_tips : []);
 
-  const pkBannerHtml = isPk
-    ? `
-      <div style="margin:16px 0;padding:16px;border-radius:10px;background:#0f172a;color:#f8fafc;">
-        <div style="font-size:12px;letter-spacing:0.06em;color:#d9a74a;margin-bottom:6px;">同行對手 PK 勝負總覽</div>
-        <div style="font-size:18px;font-weight:700;margin-bottom:6px;">
-          我方 ${escapeHtml(myHost)}：${escapeHtml(myScoreText)} 分　vs　對手 ${escapeHtml(compHost)}：${escapeHtml(compScoreText)} 分
-        </div>
-        ${verdict ? `<div style="display:inline-block;padding:4px 10px;border-radius:999px;background:${verdict.tone};color:#0b1117;font-weight:700;font-size:13px;">${escapeHtml(verdict.text)}</div>` : ""}
-      </div>`
-    : `
-      <div style="margin:16px 0;padding:16px;border-radius:10px;background:#0f172a;color:#f8fafc;">
-        <div style="font-size:12px;letter-spacing:0.06em;color:#d9a74a;margin-bottom:6px;">GEO 基礎準備度總分</div>
-        <div style="font-size:22px;font-weight:700;">${escapeHtml(myScoreText)} / 100 分（${escapeHtml(LIGHT_LABELS[targetSummary.grade_light] || "")}）</div>
-        <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">檢測網址：${escapeHtml(targetSummary.target_url)}</div>
-      </div>`;
+  const p = (inner) => `<p style="margin:0 0 14px;">${inner}</p>`;
+  const small = (inner) => `<p style="margin:0 0 10px;font-size:13px;color:#555555;">${inner}</p>`;
+  const heading = (t) => `<p style="margin:22px 0 8px;"><strong>${escapeHtml(t)}</strong></p>`;
+  const cell = (inner) => `<td style="padding:6px 8px;border:1px solid #cccccc;vertical-align:top;text-align:left;">${inner}</td>`;
+  const checkCell = (c) => cell(c ? `${escapeHtml(checkScore(c))}<br>${escapeHtml(checkNote(c))}` : "—");
 
   const html = `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head><meta charset="utf-8"></head>
-<body style="margin:0;padding:24px;background:#f1f5f9;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;color:#0f172a;">
-  <div style="max-width:660px;margin:0 auto;background:#ffffff;border-radius:14px;border:1px solid #cbd5e1;overflow:hidden;">
-    <div style="padding:22px 26px;background:#0b1117;color:#ecf1f6;border-bottom:3px solid #d9a74a;">
-      <div style="font-size:12px;letter-spacing:0.08em;color:#d9a74a;">阿男 GEO 實戰工坊・基礎公開頁初檢報告</div>
-      <h1 style="margin:6px 0 0;font-size:20px;line-height:1.4;">${isPk ? "您的網站 vs 同行對手 GEO 基礎 PK 報告" : "您的網站 GEO 基礎初檢報告"}</h1>
-    </div>
-
-    <div style="padding:24px 26px;">
-      <p style="margin:0 0 12px;font-size:15px;line-height:1.7;">您好！以下是您在 <strong>anangeo.com</strong> 剛完成的公開頁即時基礎初檢摘要（檢測時間：${escapeHtml(submittedAt)}）：</p>
-
-      ${pkBannerHtml}
-
-      <h2 style="margin:22px 0 10px;font-size:16px;color:#0f172a;">三項基礎紅綠燈明細</h2>
-      <table style="width:100%;border-collapse:collapse;font-size:14px;border:1px solid #e2e8f0;">
-        <thead>
-          <tr style="background:#f8fafc;">
-            <th style="padding:10px 12px;text-align:left;border-bottom:1px solid #cbd5e1;">檢查項目</th>
-            <th style="padding:10px 12px;text-align:left;border-bottom:1px solid #cbd5e1;">我方網站（${escapeHtml(myHost)}）</th>
-            ${isPk ? `<th style="padding:10px 12px;text-align:left;border-bottom:1px solid #cbd5e1;">對手網站（${escapeHtml(compHost)}）</th>` : ""}
-          </tr>
-        </thead>
-        <tbody>
-          ${detailRowsHtml}
-        </tbody>
-      </table>
-
-      <h2 style="margin:22px 0 10px;font-size:16px;color:#0f172a;">白話優先修復建議</h2>
-      <ul style="margin:0 0 18px;padding-left:20px;font-size:14px;color:#334155;">
-        ${recsHtml}
-      </ul>
-
-      ${convHtml}
-      ${rxHtml}
-
-      <div style="padding:16px 18px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;">
-        <div style="font-weight:700;font-size:15px;color:#92400e;margin-bottom:6px;">下一步：想知道 ChatGPT、Gemini、Perplexity 真實回答有沒有點名你？</div>
-        <p style="margin:0 0 12px;font-size:14px;line-height:1.65;color:#78350f;">
-          基礎初檢看的是「網站設定檔有沒有寫好」；若想實測 20 題跨平台無痕原答、追查 AI 有沒有報錯舊價格並取得 9 維度健檢報告，歡迎直接加官方 LINE <strong>${LINE_ID}</strong> 傳送您的網址預約。
-        </p>
-        <a href="${LINE_URL}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#0b1117;color:#f8fafc;text-decoration:none;font-weight:700;font-size:14px;">加入官方 LINE ${LINE_ID} 預約深度健檢</a>
-      </div>
-
-      <p style="margin:20px 0 8px;font-size:12px;color:#64748b;line-height:1.6;">
-        免責聲明：本工具僅為基礎公開頁初檢（即時檢查 robots.txt、llms.txt 與首頁 HTML／JSON-LD），不含 20 題跨平台 AI 實測與 WAF 深度掃描；本工坊不保證 AI 排名或必被推薦。本工坊專注品牌 GEO 服務，與 cccnan.art 客製紀念歌曲業務分開營運。
-      </p>
-      <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">
-        取消訂閱／退訂說明：您因在 anangeo.com 勾選同意接收報告與 GEO 實戰資訊而收到此信。如不願再收到後續通知，請直接回覆此信註明「取消訂閱」，或於官方 LINE ${LINE_ID} 告知，我們將立即停止寄送並自推廣名單移除。
-      </p>
-    </div>
-  </div>
+<body style="margin:0;padding:16px;font-size:16px;line-height:1.7;color:#222222;">
+${p(escapeHtml(opening))}
+${p(
+  `店名：${escapeHtml(shop)}<br>檢查網址：${escapeHtml(targetSummary.target_url)}<br>檢查時間：${escapeHtml(checkedAt)}<br><strong>${escapeHtml(scoreLine)}</strong>${isPk ? `<br>${escapeHtml(compScoreLine)}` : ""}`
+)}
+${p(`<a href="${escapeHtml(reportUrl)}">看完整報告</a><br>${escapeHtml(linkNote)}`)}
+${heading("三項基礎檢查")}
+<table style="border-collapse:collapse;font-size:15px;">
+<tr>${cell("檢查項目")}${cell(`你的網站（${escapeHtml(myHost)}）`)}${isPk ? cell(`對手（${escapeHtml(compHost)}）`) : ""}</tr>
+${checkDefs
+  .map(
+    (d) =>
+      `<tr>${cell(escapeHtml(d.label))}${checkCell(targetSummary.checks[d.key])}${isPk ? checkCell(competitorSummary.checks[d.key]) : ""}</tr>`
+  )
+  .join("\n")}
+</table>
+${heading("建議先做的事")}
+<ol style="margin:0 0 14px;padding-left:22px;">
+${recs.map((r) => `<li>${escapeHtml(r)}</li>`).join("\n")}
+</ol>
+${
+  indicators.length > 0
+    ? `${heading(convTitle)}
+${convDiag.summary ? p(escapeHtml(convDiag.summary)) : ""}
+<ul style="margin:0 0 14px;padding-left:22px;">
+${indicators
+  .map(
+    (ind) =>
+      `<li>${escapeHtml(ind.name)}（${escapeHtml(ind.light_label || LIGHT_LABELS[ind.light] || ind.light)}）：${escapeHtml(ind.summary)}${ind.recommendation ? `<br>建議：${escapeHtml(ind.recommendation)}` : ""}</li>`
+  )
+  .join("\n")}
+</ul>`
+    : ""
+}
+${
+  posts.length > 0
+    ? `${heading(rxTitle)}
+${rx.intro ? p(escapeHtml(rx.intro)) : ""}
+<ul style="margin:0 0 14px;padding-left:22px;">
+${posts
+  .map(
+    (post) =>
+      `<li>${escapeHtml(postHead(post))}<br>${escapeHtml(post.title)}${postTips(post)
+        .map((tip) => `<br>・${escapeHtml(tip)}`)
+        .join("")}</li>`
+  )
+  .join("\n")}
+</ul>`
+    : ""
+}
+${p(`${escapeHtml(contactLine)}：<a href="${LINE_URL}">${LINE_URL}</a>`)}
+${p("阿男")}
+${small(escapeHtml(disclaimer))}
+${small(escapeHtml(unsubscribe))}
+${small(escapeHtml(mailHint))}
 </body>
 </html>`;
 
   const textLines = [
-    "【阿男 GEO 實戰工坊｜基礎公開頁初檢報告】",
-    `檢測時間：${submittedAt}`,
-    `我方網址：${targetSummary.target_url}（${myScoreText} / 100 分）`,
-  ];
-  if (isPk) {
-    textLines.push(`對手網址：${competitorSummary.target_url}（${compScoreText} / 100 分）`);
-    if (verdict) textLines.push(`PK 勝負差距：${verdict.text}`);
-  }
-  textLines.push("", "【白話優先修復建議】");
-  if (targetSummary.recommendations.length > 0) {
-    targetSummary.recommendations.forEach((r, idx) => textLines.push(`${idx + 1}. ${r}`));
-  } else {
-    textLines.push("1. 公開首頁基礎設定已到位，建議進一步做 20 題跨平台無痕實測。");
-  }
-  const convRxPlain = formatPrescriptionPlainText(
-    targetSummary.conversion_diagnosis,
-    targetSummary.weekly_wuxing_prescription
-  );
-  if (convRxPlain) {
-    textLines.push("", convRxPlain);
-  }
-  textLines.push(
+    opening,
     "",
-    `下一步預約完整 20 題與 9 維度健檢：加入官方 LINE ${LINE_ID}（${LINE_URL}）`,
-    `退訂說明：若不願再收到後續實戰資訊，請直接回覆此信或於 LINE ${LINE_ID} 告知「取消訂閱」，我們將立即移除。`
-  );
+    `店名：${shop}`,
+    `檢查網址：${targetSummary.target_url}`,
+    `檢查時間：${checkedAt}`,
+    scoreLine,
+  ];
+  if (isPk) textLines.push(compScoreLine);
+  textLines.push("", `看完整報告：${reportUrl}`, linkNote, "", "三項基礎檢查");
+  for (const d of checkDefs) {
+    const mine = targetSummary.checks[d.key];
+    textLines.push(d.label, `  你的網站（${myHost}）：${checkScore(mine)}${mine ? ` ${checkNote(mine)}` : ""}`);
+    if (isPk) {
+      const comp = competitorSummary.checks[d.key];
+      textLines.push(`  對手（${compHost}）：${checkScore(comp)}${comp ? ` ${checkNote(comp)}` : ""}`);
+    }
+  }
+  textLines.push("", "建議先做的事");
+  recs.forEach((r, idx) => textLines.push(`${idx + 1}. ${r}`));
+  if (indicators.length > 0) {
+    textLines.push("", convTitle);
+    if (convDiag.summary) textLines.push(convDiag.summary);
+    for (const ind of indicators) {
+      textLines.push(`- ${ind.name}（${ind.light_label || LIGHT_LABELS[ind.light] || ind.light}）：${ind.summary}`);
+      if (ind.recommendation) textLines.push(`  建議：${ind.recommendation}`);
+    }
+  }
+  if (posts.length > 0) {
+    textLines.push("", rxTitle);
+    if (rx.intro) textLines.push(rx.intro);
+    for (const post of posts) {
+      textLines.push(`- ${postHead(post)}`, `  ${post.title}`);
+      postTips(post).forEach((tip) => textLines.push(`  ・${tip}`));
+    }
+  }
+  textLines.push("", `${contactLine}：${LINE_URL}`, "", "阿男", "", disclaimer, unsubscribe, "", mailHint);
 
   return { subject, html, text: textLines.join("\n") };
 }
 
-function buildDay3CaseStudyEmail({ targetSummary, competitorSummary }) {
+function buildDay3CaseStudyEmail({ targetSummary, competitorSummary, shopName }) {
   const myHost = getDisplayHost(targetSummary.target_url);
   const myScoreText = targetSummary.score !== null ? `${targetSummary.score}` : "—";
   const isPk = Boolean(competitorSummary);
   const compHost = isPk ? getDisplayHost(competitorSummary.target_url) : "";
 
   const subject = stripHeaderBreaks(
-    "【阿男 GEO 實戰工坊】真實破案實錄：為什麼網站有做傳統 SEO，ChatGPT 與 Gemini 還是推薦對手或報錯價格？"
+    `〈${shopName || myHost}〉GEO 初檢後續：為什麼 ChatGPT 與 Gemini 還是推薦對手或報錯價格`
   );
 
   const contextNote = isPk
@@ -579,7 +615,7 @@ function buildDay3CaseStudyEmail({ targetSummary, competitorSummary }) {
         免責聲明：AI 引擎回答具隨機性，本工坊不保證 AI 排名或必被推薦，僅提供可核對之無痕實測證據與網站結構化改造。本工坊與 cccnan.art 客製紀念歌曲業務分開營運。
       </p>
       <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">
-        聯絡與退訂說明：官方網站 <a href="${SITE_URL}" style="color:#475569;">anangeo.com</a>｜官方 LINE <strong>${LINE_ID}</strong>（${LINE_URL}）。您因於 anangeo.com 勾選同意接收報告與 GEO 實戰資訊而收到此信；如不願再收到後續信件，請直接回覆此信註明「取消訂閱」，或於官方 LINE ${LINE_ID} 告知，我們將立即自名單移除。
+        聯絡與退訂說明：官方網站 <a href="${SITE_URL}" style="color:#475569;">anangeo.com</a>｜官方 LINE <strong>${LINE_ID}</strong>（${LINE_URL}）。您因於 anangeo.com 勾選同意接收報告與 GEO 實戰資訊而收到此信；如不願再收到後續信件，請於官方 LINE ${LINE_ID} 告知「取消訂閱」，我們將立即自名單移除。
       </p>
     </div>
   </div>
@@ -599,20 +635,20 @@ function buildDay3CaseStudyEmail({ targetSummary, competitorSummary }) {
     `看完整 4 篇白話破案實錄：${SITE_URL}/#guides`,
     `直接詢問您的網站結構盲點：加入官方 LINE ${LINE_ID}（${LINE_URL}）`,
     "",
-    `聯絡與退訂說明：官方網站 ${SITE_URL}｜官方 LINE ${LINE_ID}。如不願再收到後續實戰信件，請直接回覆此信或於 LINE ${LINE_ID} 告知「取消訂閱」，我們將立即移除。`,
+    `聯絡與退訂說明：官方網站 ${SITE_URL}｜官方 LINE ${LINE_ID}。如不願再收到後續實戰信件，請於 LINE ${LINE_ID} 告知「取消訂閱」，我們將立即移除。`,
   ].join("\n");
 
   return { subject, html, text };
 }
 
-function buildDay7CreditReminderEmail({ targetSummary, competitorSummary }) {
+function buildDay7CreditReminderEmail({ targetSummary, competitorSummary, shopName }) {
   const myHost = getDisplayHost(targetSummary.target_url);
   const myScoreText = targetSummary.score !== null ? `${targetSummary.score}` : "—";
   const isPk = Boolean(competitorSummary);
   const compHost = isPk ? getDisplayHost(competitorSummary.target_url) : "";
 
   const subject = stripHeaderBreaks(
-    "【阿男 GEO 實戰工坊】專屬健檢折抵提醒：NT$3,800 深度 20 題健檢 30 天內可 100% 折抵改造費"
+    `你上週申請的〈${shopName || myHost}〉GEO 初檢：20 題健檢說明`
   );
 
   const pkReminder = isPk
@@ -654,7 +690,7 @@ function buildDay7CreditReminderEmail({ targetSummary, competitorSummary }) {
         免責聲明：本工坊不保證 AI 排名、必被推薦或保證成交；所有方案透明公開於 <a href="${SITE_URL}/#pricing" style="color:#475569;">anangeo.com/#pricing</a>。本工坊專注品牌 GEO 服務，與 cccnan.art 客製紀念歌曲業務分開營運。
       </p>
       <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">
-        聯絡與退訂說明：官方網站 <a href="${SITE_URL}" style="color:#475569;">anangeo.com</a>｜官方 LINE <strong>${LINE_ID}</strong>（${LINE_URL}）。此信為您於 anangeo.com 勾選同意後自動排程之第 3 封（也是最後一封）追蹤提醒；如需自名單移除，請直接回覆此信或於 LINE ${LINE_ID} 告知「取消訂閱」。
+        聯絡與退訂說明：官方網站 <a href="${SITE_URL}" style="color:#475569;">anangeo.com</a>｜官方 LINE <strong>${LINE_ID}</strong>（${LINE_URL}）。此信為您於 anangeo.com 勾選同意後自動排程之第 3 封（也是最後一封）追蹤提醒；如需自名單移除，請於 LINE ${LINE_ID} 告知「取消訂閱」。
       </p>
     </div>
   </div>
@@ -675,7 +711,7 @@ function buildDay7CreditReminderEmail({ targetSummary, competitorSummary }) {
     `歡迎直接加入官方 LINE ${LINE_ID}（${LINE_URL}），傳送您的網址即可免費先挑 5 題產業測試題一起討論。`,
     "",
     `方案詳情：${SITE_URL}/#pricing`,
-    `聯絡與退訂說明：官方網站 ${SITE_URL}｜官方 LINE ${LINE_ID}。此為自動排程之最後一封提醒；如需停止聯繫並自名單移除，請直接回覆此信或於 LINE ${LINE_ID} 告知「取消訂閱」。`,
+    `聯絡與退訂說明：官方網站 ${SITE_URL}｜官方 LINE ${LINE_ID}。此為自動排程之最後一封提醒；如需停止聯繫並自名單移除，請於 LINE ${LINE_ID} 告知「取消訂閱」。`,
   ].join("\n");
 
   return { subject, html, text };
@@ -688,7 +724,7 @@ function buildAdminNotifyEmail({ email, targetSummary, competitorSummary, submit
   const compScoreText = isPk && competitorSummary.score !== null ? `${competitorSummary.score} / 100` : "未填寫";
 
   const subject = stripHeaderBreaks(
-    `【anangeo.com 新名單通知】${email}（${getDisplayHost(targetSummary.target_url)}：${myScoreText}）`
+    `anangeo.com 新名單通知：${email}（${getDisplayHost(targetSummary.target_url)}：${myScoreText}）`
   );
 
   const html = `<!DOCTYPE html>
@@ -903,6 +939,18 @@ export async function onRequest(context) {
     typeof context?.now === "number" && Number.isFinite(context.now) ? context.now : Date.now();
   const submittedAt = new Date(nowMs).toISOString();
 
+  // 5.2 驗證選填單層推薦碼（?ref=）
+  const rawRefCode = typeof body.ref_code === "string" ? body.ref_code.trim().toUpperCase() : "";
+  const refCode = rawRefCode && REF_CODE_RE.test(rawRefCode) ? rawRefCode : null;
+
+  // 5.3 選填店名（只用在信件，不寫進名單資料庫）
+  const shopName = sanitizeShopName(body.shop_name);
+
+  // 5.4 fs-08：選填「從哪裡知道我們」（僅存正規化白名單代號，不存自由輸入個資）
+  const selfReportedSource = normalizeSelfReportedSource(
+    body.self_reported_source ?? body.heard_from ?? body.how_found ?? null
+  );
+
   // 5.5 若已綁定 Cloudflare D1（env.DB），同步寫入雲端 leads 表（容錯不影響前端解鎖）
   const d1Result = await persistLeadToD1(env, {
     email: emailCheck.email,
@@ -914,9 +962,16 @@ export async function onRequest(context) {
     summary_json: JSON.stringify({
       target: targetReportCheck.summary,
       competitor: competitorSummary,
+      ...(refCode ? { ref_code: refCode } : {}),
+      ...(selfReportedSource ? { self_reported_source: selfReportedSource } : {}),
     }),
     created_at: submittedAt,
   });
+
+  // 5.6 安全防搶綁：/api/lead 收到的 Email 尚未經 OTP 驗證，嚴禁呼叫 bindTrustedEmail；
+  // 僅將 ref_code 暫存於 leads.summary_json，待完成信箱 OTP 驗證或真實成交時才正式綁定推薦關係。
+  const referralRecorded = false;
+  const referralPending = Boolean(refCode);
 
   // 6. 尚未設定 RESEND_API_KEY -> 優雅降級回傳 200 preview_unlock（絕不回 500）
   const apiKey = typeof env?.RESEND_API_KEY === "string" ? env.RESEND_API_KEY.trim() : "";
@@ -927,6 +982,7 @@ export async function onRequest(context) {
         unlocked: true,
         mail_sent: false,
         lead_stored: d1Result.saved,
+        ...(refCode ? { ref_code: refCode, referral_recorded: referralRecorded, referral_pending: referralPending } : {}),
         followup_scheduled: {
           day3: false,
           day7: false,
@@ -957,16 +1013,20 @@ export async function onRequest(context) {
     targetSummary: targetReportCheck.summary,
     competitorSummary,
     submittedAt,
+    shopName,
+    fromAddress,
   });
 
   const day3EmailContent = buildDay3CaseStudyEmail({
     targetSummary: targetReportCheck.summary,
     competitorSummary,
+    shopName,
   });
 
   const day7EmailContent = buildDay7CreditReminderEmail({
     targetSummary: targetReportCheck.summary,
     competitorSummary,
+    shopName,
   });
 
   // 第 1 封（當下立即寄出）
@@ -1048,6 +1108,7 @@ export async function onRequest(context) {
       unlocked: true,
       mail_sent: mailSent,
       lead_stored: d1Result.saved,
+      ...(refCode ? { ref_code: refCode, referral_recorded: referralRecorded, referral_pending: referralPending } : {}),
       followup_scheduled: {
         day3: day3Scheduled,
         day7: day7Scheduled,
@@ -1056,6 +1117,7 @@ export async function onRequest(context) {
       },
       contact_saved: Boolean(audienceRes?.ok),
       admin_notified: Boolean(adminRes?.ok),
+      ...(mailSent ? { mail_hint: buildMailHint(fromAddress) } : {}),
       mode: mailSent ? "resend_live" : "resend_fallback",
       message: mailSent
         ? "完整報告已解鎖並同步寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約深度健檢。"
