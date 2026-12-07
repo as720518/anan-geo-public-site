@@ -66,8 +66,9 @@
       '.help-geo-fab{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#d9a74a;color:#0b1117;border:1px solid #d9a74a;box-shadow:0 8px 24px rgba(0,0,0,.35);}',
       '.help-geo-fab:hover,.help-geo-fab:focus-visible{background:#e7bd70;}',
       '.help-geo-human:focus-visible,.help-geo-fab:focus-visible,.help-geo-close:focus-visible,.help-geo-chip:focus-visible,.help-geo-send:focus-visible,.help-geo-input:focus-visible,.help-geo-feedback button:focus-visible{outline:3px solid #34b399;outline-offset:2px;}',
-      '.help-geo-panel{position:fixed;right:16px;bottom:calc(72px + var(--help-geo-lift,0px) + env(safe-area-inset-bottom,0px));z-index:9;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 24px));max-height:min(72vh,620px);overflow-y:auto;padding:16px;border:1px solid rgba(217,167,74,.45);border-radius:16px;background:#101820;color:#ecf1f6;box-shadow:0 18px 48px rgba(0,0,0,.5);font-family:var(--font-sans,"PingFang TC","Noto Sans TC",sans-serif);font-size:15px;line-height:1.55;}',
+      '.help-geo-panel{position:fixed;right:16px;bottom:calc(72px + var(--help-geo-lift,0px) + env(safe-area-inset-bottom,0px));z-index:9;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 24px));max-height:min(72vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:16px;border:1px solid rgba(217,167,74,.45);border-radius:16px;background:#101820;color:#ecf1f6;box-shadow:0 18px 48px rgba(0,0,0,.5);font-family:var(--font-sans,"PingFang TC","Noto Sans TC",sans-serif);font-size:15px;line-height:1.55;}',
       '.help-geo-panel[hidden]{display:none!important;}',
+      '.help-geo-panel>*{flex:none;}',
       '.help-geo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}',
       '.help-geo-eyebrow{margin:0 0 2px;color:#d9a74a;font-size:12px;font-weight:700;letter-spacing:.06em;}',
       '.help-geo-title{margin:0;font-size:19px;line-height:1.35;color:#ecf1f6;}',
@@ -237,7 +238,12 @@
       updateLift();
       built.panel.hidden = false;
       built.fab.setAttribute('aria-expanded', 'true');
-      built.input.focus();
+      try {
+        built.input.focus({ preventScroll: true });
+      } catch (err) {
+        built.input.focus();
+      }
+      built.panel.scrollTop = 0;
     }
     function close() {
       built.panel.hidden = true;
