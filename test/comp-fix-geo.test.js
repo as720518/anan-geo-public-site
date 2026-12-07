@@ -45,23 +45,15 @@ test("第 3 列：新標籤是陪伴語氣，不含禁用字與斷語", () => {
   }
 });
 
-test("第 4 列：服務條款第 4 段（付款與退款）寫明「退款規則整理中，有疑問請先問阿男本人」", () => {
+test("第 4 列（總經理 12-08 裁定：refund-rules-1 正式規則取代「整理中」暫時句）：付款與退款段寫正式退款規則", () => {
   const terms = read("terms/index.html");
   const start = terms.indexOf('id="payment"');
   const end = terms.indexOf('id="termination"');
   assert.ok(start > 0 && end > start, "terms/index.html 找不到付款與退款段落範圍");
   const section = terms.slice(start, end);
-
-  assert.ok(section.includes(REFUND_NOTE), `退款段沒有寫「${REFUND_NOTE}」`);
-  assert.deepEqual(bannedHits(REFUND_NOTE), [], "退款新句子含禁用字");
-
-  // 保留現狀：原本「依您買的方案與已完成的部分逐筆說明處理方式」不准被拿掉
-  assert.ok(
-    section.includes("依您買的方案與已完成的部分逐筆說明處理方式"),
-    "原本的退款處理說明被刪掉了（裁定要求保留現狀，不自己編規則）",
-  );
-  // 也不准自己編「全額退／按比例退」這類還沒定的規則
-  assert.equal(/全額退|按比例退|照比例退|不予退|不可退/.test(section), false, "退款段自己編了未經阿男決定的規則");
+  assert.ok(section.includes("15 天") && section.includes("原路退回"), "退款段沒有正式規則（15 天、原路退回）");
+  assert.equal(section.includes(REFUND_NOTE), false, "暫時句「退款規則整理中」應已移除");
+  assert.deepEqual(bannedHits(section), [], "退款段含禁用字");
 });
 
 test("第 4 列：退款段仍找得到人（官方 LINE 連結還在）", () => {

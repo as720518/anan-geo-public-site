@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "updatedAt": "2026-12-06T10:30:00+08:00",
-  "sourceHash": "14ce373b9064ec54",
+  "sourceHash": "61f1507505d24cfe",
   "agentPolicy": {
     "contentSignal": "search=yes, ai-input=yes, ai-train=no",
     "search": true,
