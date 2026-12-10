@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "updatedAt": "2026-12-06T10:30:00+08:00",
-  "sourceHash": "61f1507505d24cfe",
+  "sourceHash": "75330f2b7130a71c",
   "agentPolicy": {
     "contentSignal": "search=yes, ai-input=yes, ai-train=no",
     "search": true,
@@ -15,7 +15,6 @@
     "alternateNames": [
       "Anan GEO Workshop",
       "阿男 GEO",
-      "張簡俊男 GEO 實戰工坊",
       "GEO 發文幫手"
     ],
     "url": "https://anangeo.com/",
@@ -24,7 +23,7 @@
       "TW",
       "Worldwide"
     ],
-    "founder": "張簡俊男（阿男）",
+    "founder": "阿男",
     "brandSeparation": "專營品牌生成式搜尋健檢、官網地基改造與店家發文幫手，與客製歌品牌阿男音樂（www.cccnan.art）分開營運"
   },
   "resources": {

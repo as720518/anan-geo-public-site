@@ -10,11 +10,10 @@ import * as pricingCalc from "../admin/pricing-calc.js";
 const GEO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => readFileSync(resolve(GEO_ROOT, p), "utf8");
 
-// 以碼位組禁字避免測試檔出現字面禁詞
+// 以碼位組禁字避免測試檔出現字面禁詞（總經理 2026-12-08 裁定：GEO 站移除 AI 一項，其餘禁字照舊）
 const W = (...cps) => String.fromCodePoint(...cps);
 const FORBIDDEN_RE = new RegExp(
-  `(?<![A-Za-z0-9])${W(0x41, 0x49)}(?![A-Za-z0-9])|` +
-    `${W(0x4eba, 0x5de5, 0x667a, 0x6167)}|${W(0x4eba, 0x5de5, 0x667a, 0x80fd)}|` +
+  `${W(0x4eba, 0x5de5, 0x667a, 0x6167)}|${W(0x4eba, 0x5de5, 0x667a, 0x80fd)}|` +
     `${W(0x512a, 0x60e0)}|${W(0x6298, 0x6263)}|${W(0x9650, 0x6642)}|` +
     `${W(0x4f0a, 0x795e)}|${W(0x5fae, 0x9818)}|${W(0x8303, 0x5152)}`,
   "i"

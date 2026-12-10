@@ -1107,7 +1107,8 @@ test("㉖ 首頁價目表與付款頁文案：價格、必寫句、每個方案�
   assert.ok(m, "首頁要有新價目表區塊");
   const block = m[1];
   for (const price of ["590", "990", "9,900", "4,800", "6,800", "16,800", "3,800"]) assert.ok(block.includes(`NT$${price}`), `價目表要有 NT$${price}`);
-  for (const must of ["代操 3 個月起", "每月限名額", "不加收手續費", "不含付費廣告投放", "8 篇", "12 篇", "只做 Threads 一個平台", "3 個平台", "Google 商家貼文", "官網問答文", "AI 提及報告"]) {
+  // geo-halfop-v2-2（總經理 2026-12-08 裁定）：半代操 v2 砍手動代發 Threads，改 80 格探針＋零手工代發＋一鍵確認
+  for (const must of ["代操 3 個月起", "每月限名額", "不加收手續費", "不含付費廣告投放", "80 格探針", "零手工代發", "一鍵確認", "12 篇", "3 個平台", "Google 商家貼文", "官網問答文", "AI 提及報告"]) {
     assert.ok(block.includes(must), `價目表要寫「${must}」`);
   }
   assert.equal(/優惠|折扣|限時/.test(block), false, "禁字");

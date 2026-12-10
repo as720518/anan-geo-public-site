@@ -97,10 +97,9 @@ test("驗收 4：價格與聯絡事實只用事實母稿現行版本，沒有舊
   assert.ok(all.includes("不保證排名第一"), "要保留不保證排名的免責句");
 });
 
-test("驗收 5：對外文字主詞用阿男，不用我們／AI／人工智慧／優惠／折扣／限時", () => {
+test("驗收 5（總經理 2026-12-08 裁定：GEO 站放寬 AI 字）：對外文字主詞用阿男，不用我們／人工智慧／優惠／折扣／限時", () => {
   for (const word of BANNED_WORDS) {
     assert.equal(doc.includes(word), false, `題庫不應出現「${word}」`);
   }
-  assert.doesNotMatch(doc, /(?<![A-Za-z0-9])AI(?![A-Za-z0-9])/i, "題庫不應出現獨立 AI 字樣");
   assert.match(doc, /阿男/, "題庫主詞要出現阿男");
 });

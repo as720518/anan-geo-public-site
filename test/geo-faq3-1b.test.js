@@ -125,7 +125,9 @@ test("B4 判定書低項：開通要綁 Threads、不寫「當天」；半代操
   for (const s of [...htmlSentences(plansBlock), ...faqAnswers().flatMap((x) => textSentences(x.a)), ...textSentences(GEO_PAY_PLANS["full-geo"].summary)]) {
     if (/Google 商家貼文/.test(s)) assert.match(s, /阿男人工發/, `Google 商家貼文要寫阿男人工發：「${s}」`);
   }
-  // 半代操平台：寫清楚是阿男手動發、平台你指定
-  assert.match(card("semi-8x2"), /阿男手動發/);
-  assert.match(card("semi-12x3"), /阿男手動發/);
+  // geo-halfop-v2-2（總經理 2026-12-08 裁定）：半代操 v2 砍手動代發 Threads，改內含 590 自助發文幫手＋拆草稿一鍵確認、零手工代發
+  assert.match(card("semi-8x2"), /零手工代發/);
+  assert.match(card("semi-12x3"), /零手工代發/);
+  assert.equal(/阿男手動發/.test(card("semi-8x2")), false, "semi-8x2 不得再出現阿男手動發");
+  assert.equal(/阿男手動發/.test(card("semi-12x3")), false, "semi-12x3 不得再出現阿男手動發");
 });
