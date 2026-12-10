@@ -311,6 +311,57 @@
       font-weight: 700;
       color: var(--accent-brass);
     }
+    /* geo-quote-1：先想清楚要哪一種＋每張卡「自己做就夠」 */
+    body.geo-landing .price-choose {
+      margin: 0 0 16px;
+      padding: 14px 16px 12px;
+      border-left: 2px solid var(--accent-brass);
+      background: rgba(217, 167, 74, 0.05);
+      border-radius: 0 11px 11px 0;
+    }
+    body.geo-landing .price-choose-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .price-choose-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    body.geo-landing .price-choose-list li { display: grid; gap: 2px; }
+    body.geo-landing .price-choose-list strong {
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+    body.geo-landing .price-choose-list span,
+    body.geo-landing .price-choose-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    body.geo-landing .price-choose-note {
+      margin: 10px 0 0;
+      color: var(--ink-muted);
+    }
+    body.geo-landing .card-note {
+      margin: 0 0 9px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+    body.geo-landing .card-diy {
+      margin: 0 0 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
 
     /* Collapsible "看全部方案" */
     body.geo-landing .more-plans {
@@ -655,7 +706,7 @@
             "name": "想開始的話，要先準備什麼？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，再給 3 個最想被點名的真實問句；阿男會在 LINE 回覆下一步。"
+              "text": "加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問的真實問句；阿男會在 LINE 回覆下一步。"
             }
           }
         ]
@@ -742,6 +793,15 @@
         <h2 class="act-title">透明價目表</h2>
         <p class="act-desc">先單次摸底、自己輕量發，或交給阿男做 AI 搜尋整理與月度校準。</p>
 
+        <div class="price-choose" aria-labelledby="price-choose-title">
+          <h3 class="price-choose-title" id="price-choose-title">先想清楚你要的是哪一種</h3>
+          <ul class="price-choose-list">
+            <li><strong>只想要固定數量的文章、貼文</strong><span>選自助發文幫手就好：你講一句，看過再發。</span></li>
+            <li><strong>想讓以後客人問 ChatGPT、Google 時找得到你、說得對</strong><span>選健檢或半代操：先看問題在哪，再決定要不要每月有人整理。</span></li>
+          </ul>
+          <p class="price-choose-note">同樣叫 GEO，有人要文章數量，有人要被找到、被說對。先對齊你要的結果，再比價錢。</p>
+        </div>
+
         <div class="price-stack">
           <article class="price-card is-anchor">
             <span class="fit-tag">適合：想先看真實證據再決定</span>
@@ -750,6 +810,7 @@
               <span class="card-price mono">NT$3,800<small>／單次</small></span>
             </div>
             <p class="card-summary">20 題真實客問跨平台實測＋白話修復清單（5 個工作天交付；30 天內升級官網改造全額折抵）。</p>
+            <p class="card-diy">這種情況你自己做就夠：只想知道問題在哪、自己會改，做完健檢照清單改就好，不必再買代操。</p>
             <a class="card-link" href="/pay/?plan=entry-audit">預約單次健檢 →</a>
           </article>
 
@@ -760,6 +821,7 @@
               <span class="card-price mono">NT$590<small>／月</small></span>
             </div>
             <p class="card-summary">在 LINE 講一句話就寫好貼文，你看過按確認才同步發到官網＋Threads（每天最多 1 篇，不自動扣款）。</p>
+            <p class="card-diy">這種情況你自己做就夠：店裡已有人每週寫文、資料也齊全，用自助版就好，不必找人代操。</p>
             <a class="card-link" href="/pay/?plan=self-1p-month">開通自助版 →</a>
           </article>
 
@@ -770,6 +832,8 @@
               <span class="card-price mono">NT$4,800<small>／月起</small></span>
             </div>
             <p class="card-summary">在地小店 AI 搜尋整理與月度校準（4,800 方案起）：標準資訊表＋三端一致＋技術巡檢、服務頁／CIT 微調與 FAQ、Google 商家與公開名錄／合作提案（不保證刊登、不買假評）、實拍影音腳本、內含 590 自助發文幫手（官網＋Threads）與草稿一鍵確認（零手工代發）、80 格探針＋4 層月報（代操 3 個月起、每月限名額、隨時可停照退款規則退，不保證排名）。</p>
+            <p class="card-note">每月抽查 5 條三個月前發布的連結是否還在，失效的列出下一步；原稿與圖檔每月一併交給你，所有權歸店家。</p>
+            <p class="card-diy">這種情況你自己做就夠：價目、服務說明都寫清楚了，店裡也有人能每週更新，選自助版或只做健檢就好，不必買半代操。</p>
             <a class="card-link" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 確認名額 →</a>
           </article>
         </div>
@@ -826,7 +890,7 @@
           </details>
           <details class="faq-item">
             <summary><span><span class="faq-q-num">Q5.</span> 想開始的話，要先準備什麼？</span></summary>
-            <div class="faq-answer"><p>加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，再給 3 個最想被點名的真實問句；阿男會在 LINE 回覆下一步。</p></div>
+            <div class="faq-answer"><p>加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問的真實問句；阿男會在 LINE 回覆下一步。</p></div>
           </details>
         </div>
       </div>

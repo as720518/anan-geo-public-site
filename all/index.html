@@ -212,7 +212,7 @@
             "name": "想預約健檢怎麼聯絡？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "加入官方 LINE @954pwtpz，傳你的網址、主要服務與價錢，以及 3 個最希望客人問 ChatGPT 時提到你的問題，就能開始。"
+              "text": "加入官方 LINE @954pwtpz，傳你的網址、主要服務與價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問 ChatGPT 的問題，就能開始。"
             }
           },
           {
@@ -1572,6 +1572,16 @@
               </div>
             </div>
 
+            <!-- geo-quote-1（2026-12-10）：比價前先對齊要的結果 -->
+            <div class="gp-choose" aria-labelledby="gp-choose-title">
+              <h3 class="gp-choose-title" id="gp-choose-title">先想清楚你要的是哪一種</h3>
+              <div class="gp-choose-grid">
+                <p><strong>只想要固定數量的文章、貼文</strong>選自助發文幫手就好：你講一句，看過再發。</p>
+                <p><strong>想讓以後客人問 ChatGPT、Google 時找得到你、說得對</strong>選健檢或半代操：先看問題在哪，再決定要不要每月有人整理。</p>
+              </div>
+              <p class="gp-choose-note">同樣叫 GEO，有人要文章數量，有人要被找到、被說對。先對齊你要的結果，再比價錢；每個方案下面都寫了「這種情況你自己做就夠」。</p>
+            </div>
+
 <!-- GEO-PLANS-START -->
             <!-- geo-plans-1（2026-11-28）：新價目表。金額與能不能線上付款都以伺服器方案表為準，按鈕預設隱藏 -->
             <div class="gp-pricelist" id="price-list" aria-label="服務價目表">
@@ -1586,6 +1596,7 @@
                   <span class="tier-badge tier-badge-entry mono">自助版</span>
                   <h3>自己發：用發文幫手</h3>
                   <p>你出一句話，工具幫你寫；發不發由你決定。發文幫手目前能發到官網和 Threads。</p>
+                  <p class="gp-diy" data-diy="self">這種情況你自己做就夠：店裡已有人每週寫文、資料也齊全，用自助版就好，不必找人代操。</p>
                 </div>
                 <div class="gp-grid gp-grid-3">
                 <article class="gp-card is-featured" data-gp-plan="self-1p-month">
@@ -1667,6 +1678,8 @@
                   <span class="tier-badge tier-badge-ent mono">半代操</span>
                   <h3>在地小店 AI 搜尋整理與月度校準</h3>
                   <p>代操 3 個月起；首次一次付 3 個月，第 4 個月起每月續費，隨時可停照退款規則退。沒有官網的店，先建議做健檢或小型官網改造（若直接半代操，服務頁改做在 Google 商家服務說明與名片頁）。不保證排名、不恐嚇、不買假評、不寫「十大推薦」自排第一。</p>
+                  <p>兩個方案都包含：每月抽查 5 條三個月前發布的連結是否還在，失效的列出下一步；原稿與圖檔每月一併交給你，所有權歸店家。</p>
+                  <p class="gp-diy" data-diy="semi">這種情況你自己做就夠：價目、服務說明都寫清楚了，店裡也有人能每週更新，選自助版或只做健檢就好，不必買半代操。</p>
                 </div>
                 <div class="gp-grid gp-grid-2">
                 <article class="gp-card" data-gp-plan="semi-8x2">
@@ -1766,6 +1779,7 @@
                     <li>檢查網站開放程度、舊頁殘留與價格表缺口</li>
                     <li>交付白話《診斷報告與優先修復清單》</li>
                   </ul>
+                  <p class="gp-diy" data-diy="entry-audit">這種情況你自己做就夠：只想知道問題在哪、自己會改，做完健檢照清單改就好，不必再買代操。</p>
                   <div class="gp-actions">
                     <a class="btn btn-primary btn-full" href="/pay/?plan=entry-audit" data-pay-online data-pay-plan="entry-audit" hidden>線上付款 NT$3,800（單次）</a>
                     <p class="gp-closed" data-pay-closed="entry-audit" hidden>本月名額已滿，線上付款先關閉。想排下一個名額請加 LINE。</p>
@@ -1803,7 +1817,7 @@
                   </div><!-- /faq3-item -->
                   <div class="gp-faq3-item" data-faq3-q="start">
                     <h5 class="gp-faq3-q"><span class="gp-faq3-no" aria-hidden="true">②</span>GEO 健檢怎麼開始？</h5>
-                    <div class="gp-faq3-a"><p><strong>3 步：</strong>① 按下面線上付款，或先 LINE 問我。② 傳給我店名、官網或商家網址、主要服務跟價錢，再加 3 個你最想被 AI 推薦的問題。③ 5 個工作天內，我把白話的診斷報告和優先修復清單交給你。</p></div>
+                    <div class="gp-faq3-a"><p><strong>3 步：</strong>① 按下面線上付款，或先 LINE 問我。② 傳給我店名、官網或商家網址、主要服務跟價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問的問題。③ 5 個工作天內，我把白話的診斷報告和優先修復清單交給你。</p></div>
                   </div><!-- /faq3-item -->
                   <div class="gp-faq3-item" data-faq3-q="price">
                     <h5 class="gp-faq3-q"><span class="gp-faq3-no" aria-hidden="true">③</span>GEO 健檢大概多少？</h5>
@@ -2179,7 +2193,7 @@
                   <ol>
                     <li>你的官網網址（或主要粉專連結）</li>
                     <li>主力服務的大概價格區間</li>
-                    <li>你最希望 AI 推薦你的 3 個客人問題</li>
+                    <li>告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問的問題</li>
                   </ol>
                 </div>
               </div>
@@ -2318,7 +2332,7 @@
               </details>
               <details class="faq-item">
                 <summary><span><span class="faq-q-num">Q4.</span> 想預約健檢怎麼聯絡？</span></summary>
-                <div class="faq-answer"><p>加入官方 LINE @954pwtpz，傳你的網址、主要服務與價錢，以及 3 個最希望客人問 ChatGPT 時提到你的問題，就能開始。</p></div>
+                <div class="faq-answer"><p>加入官方 LINE @954pwtpz，傳你的網址、主要服務與價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問 ChatGPT 的問題，就能開始。</p></div>
               </details>
               <details class="faq-item">
                 <summary><span><span class="faq-q-num">Q5.</span> GEO 健檢多少錢，會拿到什麼？</span></summary>
