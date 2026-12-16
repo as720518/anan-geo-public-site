@@ -6169,8 +6169,91 @@ html.has-cat-tabs .category-panel.is-cat-collapsed {
 .gp-price strong { font-size: 2.3rem; line-height: 1.15; font-weight: 800; color: var(--accent-brass); letter-spacing: -0.01em; }
 .gp-price span { font-size: 1.05rem; color: var(--ink-secondary); }
 .gp-sub { margin: 0 0 14px; font-size: 0.98rem; line-height: 1.6; color: var(--ink-secondary); }
-.gp-list { margin: 0 0 20px; padding-left: 1.2em; flex: 1 1 auto; font-size: 1.02rem; line-height: 1.75; color: var(--ink-primary); }
+.gp-list { margin: 0 0 18px; padding-left: 1.2em; flex: 0 0 auto; font-size: 1.02rem; line-height: 1.75; color: var(--ink-primary); }
 .gp-list li + li { margin-top: 4px; }
+/* geo-plans-scope-1（2026-12-16）：每檔方案「包含／不包含／怎麼驗收」與健檢試做入口 */
+.gp-trial-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent-brass);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(217, 167, 74, 0.07);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--ink-primary);
+}
+.gp-scope {
+  margin: 0 0 18px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 13px;
+  flex: 1 1 auto;
+  align-content: start;
+}
+.gp-scope-item {
+  padding-left: 12px;
+  border-left: 2px solid var(--border-strong);
+}
+.gp-scope-item[data-scope="includes"] { border-left-color: var(--accent-teal); }
+.gp-scope-item[data-scope="excludes"] { border-left-color: rgba(226, 109, 90, 0.65); }
+.gp-scope-item[data-scope="acceptance"] { border-left-color: var(--accent-brass); }
+.gp-scope-item dt {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+.gp-scope-item[data-scope="includes"] dt { color: var(--accent-teal); }
+.gp-scope-item[data-scope="excludes"] dt { color: #e89b8d; }
+.gp-scope-item[data-scope="acceptance"] dt { color: var(--accent-brass); }
+.gp-scope-item dd {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+.ai-scope {
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--border-subtle);
+  display: grid;
+  gap: 10px;
+}
+.ai-scope-item {
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+}
+.ai-scope-item[data-scope="includes"] { border-left-color: var(--accent-teal); }
+.ai-scope-item[data-scope="excludes"] { border-left-color: rgba(226, 109, 90, 0.65); }
+.ai-scope-item[data-scope="acceptance"] { border-left-color: var(--accent-brass); }
+.ai-scope-item dt {
+  margin: 0 0 3px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.ai-scope-item[data-scope="includes"] dt { color: var(--accent-teal); }
+.ai-scope-item[data-scope="excludes"] dt { color: #e89b8d; }
+.ai-scope-item[data-scope="acceptance"] dt { color: var(--accent-brass); }
+.ai-scope-item dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+.ai-trial-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--accent-brass);
+  background: rgba(217, 167, 74, 0.07);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
 .gp-actions { display: grid; gap: 10px; }
 .gp-actions .btn { min-height: 48px; font-size: 1.02rem; white-space: normal; text-align: center; }
 .gp-actions [hidden] { display: none; }
@@ -6230,6 +6313,8 @@ html.has-cat-tabs .category-panel.is-cat-collapsed {
   .gp-card h4 { font-size: 1.35rem; }
   .gp-price strong { font-size: 2.5rem; }
   .gp-list, .gp-sub, .gp-rules p { font-size: 1.06rem; }
+  .gp-scope-item dt { font-size: 0.96rem; }
+  .gp-scope-item dd, .gp-trial-note { font-size: 0.98rem; line-height: 1.75; }
   .gp-actions .btn { min-height: 52px; font-size: 1.08rem; }
 }
 
