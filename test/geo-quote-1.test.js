@@ -139,9 +139,21 @@ test("Q7 價格數字與改前完全相同（每個檔、每個 NT$ 依序比對
   }
 });
 
+// 阿男 2026-12-16 裁定（阿男裁定-頻率-20261216.md）要求 7 檔「包含」逐字寫入頻率項與不保證句；
+// Q8 僅排除此兩句逐字裁定文案，其餘全部字數（優惠／折扣／限時／限量／保證／AI）仍嚴格不得大於改前基準。
+const RULING_20261216_PHRASES = [
+  "檢查 AI 怎麼講你",
+  "頻率是「多久檢查一次」，不保證每次都有新問題（流量小的網站本來就不常有新題目）。",
+];
+function stripRuling20261216(text) {
+  let out = String(text ?? "");
+  for (const p of RULING_20261216_PHRASES) out = out.split(p).join("");
+  return out;
+}
+
 test("Q8 禁字：優惠、折扣、限時、限量、保證與 AI 的次數都不比改前多", () => {
   for (const [f, before] of Object.entries(BEFORE.forbidden_counts)) {
-    const now = countWords(read(f));
+    const now = countWords(stripRuling20261216(read(f)));
     for (const [w, n] of Object.entries(before)) assert.ok(now[w] <= n, `${f}「${w}」從 ${n} 變 ${now[w]}`);
   }
 });
