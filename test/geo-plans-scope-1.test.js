@@ -4,7 +4,7 @@
 // 1. 7 檔方案（自助 590／990／年 9,900、半代操 4,800／6,800、全代操 16,800、健檢 3,800）每檔皆有包含／不包含／怎麼驗收三小段。
 // 2. 健檢 3,800 標成「先小範圍試做」入口，說明做完可升級。
 // 3. 價格數字一律不改；頁面與 ai/summary.json、.well-known/ard.json、ai-instructions/、llms.txt、llms-full.txt 逐字一致。
-// 4. 每檔「包含」依阿男裁定-頻率-20261216.md 寫入頻率三項（檢查 AI 怎麼講你、挖新問句、改網頁）與必寫一句不保證每次有新問題，
+// 4. 每檔「包含」依阿男裁定-頻率-20261216.md 寫入頻率三項（檢查搜尋助理怎麼講你、挖新問句、改網頁）與必寫一句不保證每次有新問題，
 //    消除自助版「不含定期監測報告」矛盾，並保留半代操／全代操既有每月同題復測約定。
 // 跑法：node --test --test-timeout=120000 test/geo-plans-scope-1.test.js
 import assert from "node:assert/strict";
@@ -41,43 +41,43 @@ const EXPECTED_FREQUENCY = {
     check_ai: "一次完整檢查",
     mine_queries: "一次",
     update_pages: "給改法清單，客人自己改",
-    mustInclude: ["檢查 AI 怎麼講你：一次完整檢查", "挖新問句：一次", "改網頁：給改法清單，客人自己改"],
+    mustInclude: ["檢查搜尋助理怎麼講你：一次完整檢查", "挖新問句：一次", "改網頁：給改法清單，客人自己改"],
   },
   "self-1p-month": {
     check_ai: "每月一次報告",
     mine_queries: "每月",
     update_pages: "客人自己改",
-    mustInclude: ["檢查 AI 怎麼講你：每月一次報告", "挖新問句：每月", "改網頁：客人自己改"],
+    mustInclude: ["檢查搜尋助理怎麼講你：每月一次報告", "挖新問句：每月", "改網頁：客人自己改"],
   },
   "self-all-month": {
     check_ai: "每月一次報告",
     mine_queries: "每月",
     update_pages: "客人自己改",
-    mustInclude: ["檢查 AI 怎麼講你：每月一次報告", "挖新問句：每月", "改網頁：客人自己改"],
+    mustInclude: ["檢查搜尋助理怎麼講你：每月一次報告", "挖新問句：每月", "改網頁：客人自己改"],
   },
   "self-all-year": {
     check_ai: "每月一次報告",
     mine_queries: "每月",
     update_pages: "客人自己改",
-    mustInclude: ["檢查 AI 怎麼講你：每月一次報告", "挖新問句：每月", "改網頁：客人自己改"],
+    mustInclude: ["檢查搜尋助理怎麼講你：每月一次報告", "挖新問句：每月", "改網頁：客人自己改"],
   },
   "semi-8x2": {
     check_ai: "每 7 天",
     mine_queries: "每 7 天",
     update_pages: "每月改 1 頁（新建服務或決策頁或依探針微調舊頁 5% 關鍵段）",
-    mustInclude: ["檢查 AI 怎麼講你：每 7 天", "挖新問句：每 7 天", "改網頁：每月改 1 頁", "每月同題復測 1 次"],
+    mustInclude: ["檢查搜尋助理怎麼講你：每 7 天", "挖新問句：每 7 天", "改網頁：每月改 1 頁", "每月同題復測 1 次"],
   },
   "semi-12x3": {
     check_ai: "每 5 天",
     mine_queries: "每 5 天",
     update_pages: "每月改 2 頁（新建服務或決策頁或依探針微調舊頁 5% 關鍵段）",
-    mustInclude: ["檢查 AI 怎麼講你：每 5 天", "挖新問句：每 5 天", "改網頁：每月改 2 頁", "每月同題復測 1 次"],
+    mustInclude: ["檢查搜尋助理怎麼講你：每 5 天", "挖新問句：每 5 天", "改網頁：每月改 2 頁", "每月同題復測 1 次"],
   },
   "full-geo": {
     check_ai: "每 3 天",
     mine_queries: "每 3 天",
     update_pages: "有問題 3 天內改好",
-    mustInclude: ["檢查 AI 怎麼講你：每 3 天", "挖新問句：每 3 天", "改網頁：有問題 3 天內改好", "每月就 ChatGPT、Gemini、Perplexity、Google AIO 共 20 題 80 格同題復測 1 次"],
+    mustInclude: ["檢查搜尋助理怎麼講你：每 3 天", "挖新問句：每 3 天", "改網頁：有問題 3 天內改好", "每月就 ChatGPT、Gemini、Perplexity、Google AIO 共 20 題 80 格同題復測 1 次"],
   },
 };
 
@@ -252,7 +252,7 @@ test("S3 .well-known/ard.json、ai-instructions/、index.html、llms.txt、llms-
   }
 });
 
-test("S4 守門：新增範圍文字不含禁字、不出現正面保證、不出現裁定外獨立 AI、不出現我們／獨立它", () => {
+test("S4 守門：新增範圍文字不含禁字、不出現正面保證、不出現獨立 AI、不出現我們／獨立它", () => {
   const summary = JSON.parse(read("ai/summary.json"));
   const W = (...cps) => String.fromCodePoint(...cps);
   const banned = [
@@ -273,9 +273,8 @@ test("S4 守門：新增範圍文字不含禁字、不出現正面保證、不�
     }
     assert.equal(/(?<![不])保證/.test(texts), false, `${id} scope 不得出現正面保證字樣`);
     assert.equal(texts.replace(/其他/g, "").includes("它"), false, `${id} scope 不得出現獨立「它」`);
-    // 僅允許阿男 12-16 裁定逐字句「檢查 AI 怎麼講你」中的 AI
-    const withoutRulingAi = texts.replace(/檢查 AI 怎麼講你/g, "");
-    assert.equal(/(?<![A-Za-z0-9])AI(?![A-Za-z0-9])/.test(withoutRulingAi), false, `${id} scope 不得新增裁定外獨立 AI 字樣`);
+    // fx1 送審前檢查（rule-check-1）：scope 文案一律不得有獨立 AI 字樣，裁定欄名改寫為「檢查搜尋助理怎麼講你」
+    assert.equal(/(?<![A-Za-z0-9])AI(?![A-Za-z0-9])/.test(texts), false, `${id} scope 不得有獨立 AI 字樣`);
   }
 });
 
@@ -374,13 +373,13 @@ export function checkFrequencyText(planId, includesText) {
   // 不得混入別檔的檢查頻率（例如 4,800 寫成每 5 天）
   for (const [otherId, o] of Object.entries(EXPECTED_FREQUENCY)) {
     if (otherId === planId || o.check_ai === exp.check_ai) continue;
-    if (includesText.includes(`檢查 AI 怎麼講你：${o.check_ai}；`)) issues.push(`${planId} 混入 ${otherId} 的頻率「${o.check_ai}」`);
+    if (includesText.includes(`檢查搜尋助理怎麼講你：${o.check_ai}；`)) issues.push(`${planId} 混入 ${otherId} 的頻率「${o.check_ai}」`);
   }
   if (SELF_IDS.includes(planId) && /不含定期/.test(includesText)) issues.push(`${planId} 仍寫不含定期`);
   if (MANAGED_IDS.includes(planId)) {
     if (!includesText.includes("同題復測 1 次")) issues.push(`${planId} 刪掉了既有每月同題復測約定`);
     if (!includesText.includes(RETEST_VS_FREQ)) issues.push(`${planId} 沒寫清每月同題復測與檢查頻率的區別`);
-    if (includesText.indexOf("同題復測 1 次") > includesText.indexOf("檢查 AI 怎麼講你：")) issues.push(`${planId} 區別說明順序錯`);
+    if (includesText.indexOf("同題復測 1 次") > includesText.indexOf("檢查搜尋助理怎麼講你：")) issues.push(`${planId} 區別說明順序錯`);
   }
   return issues;
 }
