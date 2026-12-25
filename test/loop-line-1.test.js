@@ -102,8 +102,16 @@ test("結尾只有一個下一步，帶 utm_campaign=loop-line-post，且連到�
 });
 
 test("不誇大、不催逼", () => {
-  // 「限時動態」是 LINE 的功能名稱，不算催逼
-  assert.doesNotMatch(text(page().match(/<body>[\s\S]*<\/body>/)[0]), /保證|限時(?!動態)|限量|最後機會|錯過|淘汰|必看|爆紅|業績翻倍/);
+  assert.doesNotMatch(text(page().match(/<body>[\s\S]*<\/body>/)[0]), /保證|限時|限量|最後機會|錯過|淘汰|必看|爆紅|業績翻倍/);
+});
+
+test("對外文案禁用字：新頁與 /all/ 指南區標題不含 AI、人工智慧、優惠、折扣、限時", () => {
+  const bad = /(?<![A-Za-z0-9_])AI(?![A-Za-z0-9_])|人工智慧|優惠|折扣|限時/;
+  // 頁尾標語是 geo-footer-1 全站定稿（geo-footer-1.test.js 逐字守著），只排除這一句
+  const body = text(page().match(/<body>[\s\S]*<\/body>/)[0]).replace("幫店家檢查 AI 會不會推薦你，並一起修好。", "");
+  assert.doesNotMatch(body, bad);
+  assert.doesNotMatch(JSON.stringify(graph()), bad);
+  assert.doesNotMatch(text(read("all/index.html").match(/<h2>\d+ 篇白話指南[\s\S]*?<\/h2>/)[0]), bad);
 });
 
 test("同步點：sitemap、rss、llms、llms-full、summary.json 各一次；/all/ 有卡片且篇數對", () => {
