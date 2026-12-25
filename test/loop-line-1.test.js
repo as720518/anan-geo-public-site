@@ -105,13 +105,42 @@ test("不誇大、不催逼", () => {
   assert.doesNotMatch(text(page().match(/<body>[\s\S]*<\/body>/)[0]), /保證|限時|限量|最後機會|錯過|淘汰|必看|爆紅|業績翻倍/);
 });
 
-test("對外文案禁用字：新頁與 /all/ 指南區標題不含 AI、人工智慧、優惠、折扣、限時", () => {
+test("對外文案禁用字：新頁與本單在其他檔新增的文案不含 AI、人工智慧、優惠、折扣、限時", () => {
   const bad = /(?<![A-Za-z0-9_])AI(?![A-Za-z0-9_])|人工智慧|優惠|折扣|限時/;
   // 頁尾標語是 geo-footer-1 全站定稿（geo-footer-1.test.js 逐字守著），只排除這一句
   const body = text(page().match(/<body>[\s\S]*<\/body>/)[0]).replace("幫店家檢查 AI 會不會推薦你，並一起修好。", "");
   assert.doesNotMatch(body, bad);
   assert.doesNotMatch(JSON.stringify(graph()), bad);
-  assert.doesNotMatch(text(read("all/index.html").match(/<h2>\d+ 篇白話指南[\s\S]*?<\/h2>/)[0]), bad);
+  // 其他檔案只查本單新增的文案，不拿禁用字去改線上既有文字
+  const added = [
+    read("all/index.html").match(/<article[^>]*id="article-7"[\s\S]*?<\/article>/)[0],
+    read("all/index.html").match(/<button[^>]*data-guide="g7"[\s\S]*?<\/button>/)[0],
+    read("guides/line-assistant-guide/index.html").split("\n").find((l) => l.includes(PATH_)),
+    read("guides/store-owner-lesson-1/index.html").match(new RegExp(`<a[^>]*href="${PATH_}"[\\s\\S]*?</a>`))[0],
+    read("rss.xml").split("<item>").find((b) => b.includes(URL_)),
+    read("llms.txt").split("\n").find((l) => l.includes(URL_)),
+    read("llms-full.txt").match(/### 4\.7 [\s\S]*?(?=\n## )/)[0],
+  ];
+  for (const a of added) assert.doesNotMatch(text(a), bad);
+});
+
+test("/all/ 指南區標題：只把篇數改成 7，其餘維持線上原文（基底 563bae1）", () => {
+  const h2 = text(read("all/index.html").match(/<h2>\d+ 篇白話指南[\s\S]*?<\/h2>/)[0]);
+  assert.equal(h2, "6 篇白話指南與微課：看懂怎麼讓 AI 推薦你".replace(/^6/, "7"));
+});
+
+test("則數用完（剩 0 則）與還有剩（例如 1 則）分開答：剩 0 則不得教指定則數", () => {
+  const faq = node("FAQPage").mainEntity;
+  const zero = faq.find((q) => /用完了/.test(q.name)).acceptedAnswer.text;
+  assert.match(zero, /剩下 0 則/);
+  assert.match(zero, /等下個月/);
+  assert.match(zero, /升級/);
+  assert.doesNotMatch(zero, /指定群發訊息則數|隨機|一部分好友/);
+  const some = faq.find((q) => /還有剩/.test(q.name)).acceptedAnswer.text;
+  assert.match(some, /指定群發訊息則數/);
+  assert.match(some, /不能超過可傳送則數/);
+  assert.match(some, /只剩 1 則，最多就填 1 則/);
+  assert.match(some, /隨機/);
 });
 
 test("同步點：sitemap、rss、llms、llms-full、summary.json 各一次；/all/ 有卡片且篇數對", () => {
