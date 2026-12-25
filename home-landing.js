@@ -94,13 +94,39 @@
     }
   }
 
+  function looksLikeSiteUrl(raw) {
+    if (!raw || /\s/.test(raw)) return false;
+    try {
+      const u = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+      return !u.username && /^[^.]+(\.[^.]+)+$/.test(u.hostname);
+    } catch {
+      return false;
+    }
+  }
+
   function bindQuickCheckForm() {
     const form = document.getElementById("quick-check-form");
     if (!form) return;
+    // free-check-1：頁面有放提示欄（/free-check/）才先看網址寫得完不完整；首頁與導流頁沒有提示欄，行為不變
+    const hint = form.querySelector("[data-quick-check-hint]");
     form.addEventListener("submit", (ev) => {
       const input = form.querySelector('input[name="url"]');
       if (!input) return;
       const raw = String(input.value || "").trim();
+      if (hint) {
+        const ok = looksLikeSiteUrl(raw);
+        hint.hidden = ok;
+        if (!ok) {
+          ev.preventDefault();
+          hint.textContent = raw
+            ? "這個網址好像不完整。請填像 https://你的店名.com 這樣的網址，中間不要有空格。從瀏覽器上方整段複製過來最準。"
+            : "先填你的網址，像 https://你的店名.com 這樣，再按一次就可以。";
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          return;
+        }
+        input.removeAttribute("aria-invalid");
+      }
       if (!raw) return;
       const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
       ev.preventDefault();

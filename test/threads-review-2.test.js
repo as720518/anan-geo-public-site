@@ -131,7 +131,8 @@ test("TR2-5 每個有頁尾的公開頁（含動態文章頁樣板）都連到 /
   // 12-02 首頁瘦身新增 /all/、/from-video/、/from-card/，12-03 新增 /about/：
   // 18 個靜態頁＋動態文章頁樣板，共 19 個有頁尾的公開頁（12-05 geo-banner-1 新增 /updates/）。
   // 12-25 loop-line-1 新增 /guides/line-how-to-post/：19 個靜態頁＋樣板，共 20 個。
-  assert.equal(n, 20, "19 個靜態頁＋文章頁樣板");
+  // 12-25 free-check-1 新增 /free-check/：20 個靜態頁＋樣板，共 21 個。
+  assert.equal(n, 21, "20 個靜態頁＋文章頁樣板");
   // 完整價目與服務分頁隨舊首頁搬到 /all/。
   assert.match(read("all/index.html"), /id="services"/);
 });

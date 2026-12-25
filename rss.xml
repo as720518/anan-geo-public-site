@@ -5,8 +5,16 @@
     <link>https://anangeo.com/</link>
     <description>以 1,298 筆跨引擎實測原答、GeoLook (MIT) 延伸體檢與透明工程證據為核心的繁體中文生成式引擎最佳化（GEO）公開知識庫。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Fri, 25 Dec 2026 04:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 06:00:00 +0000</lastBuildDate>
     <atom:link href="https://anangeo.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>預算有限，有沒有免費的 GEO 初檢？</title>
+      <link>https://anangeo.com/free-check/</link>
+      <guid isPermaLink="true">https://anangeo.com/free-check/</guid>
+      <pubDate>Fri, 25 Dec 2026 06:00:00 +0000</pubDate>
+      <description>有。填網址約 10 秒就能看到總分，免費、不用登入。這頁寫清楚它看哪幾項、看不到什麼、看完自己先改哪三件事，還有什麼時候才需要 NT$3,800 健檢。免費版不等於保證被推薦。</description>
+    </item>
 
     <item>
       <title>LINE 怎麼發文？現在還能用的發法、步驟、費用與範例</title>

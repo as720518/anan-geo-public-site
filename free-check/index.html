@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>預算有限，有沒有免費的 GEO 初檢？｜阿男 GEO 實戰工坊</title>
+  <meta name="description" content="有。填網址約 10 秒就能看到總分，免費、不用登入。這頁寫清楚它看哪幾項、看不到什麼、看完自己先改哪三件事，還有什麼時候才需要 NT$3,800 健檢。免費版不等於保證被推薦。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anangeo.com/free-check/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="阿男 GEO 實戰工坊 RSS" href="https://anangeo.com/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="阿男 GEO 實戰工坊">
+  <meta property="og:title" content="預算有限，有沒有免費的 GEO 初檢？">
+  <meta property="og:description" content="有。填網址約 10 秒看到總分，免費、不用登入。先看它檢查什麼、看不到什麼，再決定要不要往下做。">
+  <meta property="og:url" content="https://anangeo.com/free-check/">
+  <meta property="og:image" content="https://anangeo.com/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="預算有限，有沒有免費的 GEO 初檢？">
+  <meta name="twitter:description" content="有。填網址約 10 秒看到總分，免費、不用登入。先看它檢查什麼、看不到什麼，再決定要不要往下做。">
+  <meta name="twitter:image" content="https://anangeo.com/og-cover.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .post-guide p, .post-guide li { line-height: 1.85; }
+    .post-guide .subpage-card > p, .post-guide .subpage-card > ul { max-width: 42em; }
+    .post-guide h2 { scroll-margin-top: 88px; }
+    .post-guide .check-list { margin: 0 0 16px; }
+    .post-guide .subpage-card a { text-decoration: underline; text-underline-offset: 3px; }
+    .post-guide td { font-size: 0.95rem; line-height: 1.7; }
+    .post-guide td strong { color: var(--ink-primary); }
+    .post-guide .is-open { color: #82ebd2; font-weight: 700; }
+    .post-steps { list-style: none; counter-reset: s; margin: 6px 0 18px; padding: 0; }
+    .post-steps li { counter-increment: s; position: relative; padding: 16px 0 16px 48px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 88px; }
+    .post-steps li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 30px; height: 30px; line-height: 30px; border-radius: 8px; text-align: center; background: var(--accent-brass); color: #0b1117; font-weight: 800; }
+    .post-steps strong { display: block; color: var(--ink-primary); }
+    .post-steps span { display: block; max-width: 40em; color: var(--ink-secondary); }
+    .post-guide td small { display: block; color: var(--ink-muted); font-size: 0.85rem; font-weight: 400; }
+    .free-check td:first-child { min-width: 11em; color: var(--ink-primary); font-weight: 700; }
+    .free-check td:nth-child(2) { white-space: nowrap; }
+    .free-check .subpage-card { scroll-margin-top: 88px; }
+    .fc-box { max-width: 720px; margin: 26px 0 24px; padding: 22px 24px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); scroll-margin-top: 100px; }
+    .fc-label { display: block; margin-bottom: 8px; color: var(--ink-primary); font-weight: 700; }
+    .fc-row { display: flex; gap: 12px; }
+    .fc-row .live-url-input { flex: 1 1 auto; min-width: 0; min-height: 50px; font-size: 1rem; }
+    .fc-row .live-url-input[aria-invalid="true"] { border-color: #f4d38c; }
+    .fc-row .btn { flex: 0 0 auto; min-height: 50px; }
+    .fc-box p { margin: 12px 0 0; line-height: 1.7; }
+    .fc-hint { color: #f4d38c; }
+    .fc-note { color: var(--ink-secondary); font-size: 0.92rem; }
+    .fc-shot { margin: 22px 0; }
+    .fc-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+    .fc-shot figcaption { margin-top: 10px; color: var(--ink-muted); font-size: 0.9rem; }
+    .fc-scope { margin: 0 0 16px; }
+    .fc-scope div { display: grid; grid-template-columns: 6em 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-subtle); }
+    .fc-scope dt { color: var(--ink-primary); font-weight: 700; }
+    .fc-scope dd { margin: 0; color: var(--ink-secondary); line-height: 1.85; }
+    @media (max-width: 720px) {
+      .fc-box { padding: 18px; }
+      .fc-row { flex-direction: column; }
+      .fc-scope div { grid-template-columns: 1fr; gap: 4px; }
+      .free-check td:nth-child(2) { white-space: normal; }
+      .post-guide .subpage-card { padding: 24px 20px; }
+      .post-guide .table-wrap { border: 0; border-radius: 0; overflow: visible; }
+      .post-guide table { background: none; }
+      .post-guide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .post-guide table, .post-guide tbody, .post-guide tr, .post-guide td { display: block; }
+      .post-guide tr { padding: 14px 0; border-top: 1px solid var(--border-strong); }
+      .post-guide td { padding: 3px 0 3px 7.2em; border: 0; position: relative; }
+      .post-guide td::before { content: attr(data-label); position: absolute; left: 0; width: 6.8em; color: var(--ink-muted); font-size: 0.85rem; }
+      .post-guide td:first-child::before { content: none; }
+      .post-guide td:first-child { padding-left: 0; margin-bottom: 4px; font-size: 1.05rem; color: var(--ink-primary); font-weight: 700; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://anangeo.com/#website",
+        "url": "https://anangeo.com/",
+        "name": "阿男 GEO 實戰工坊",
+        "inLanguage": "zh-Hant",
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://anangeo.com/#organization",
+        "name": "阿男 GEO 實戰工坊",
+        "url": "https://anangeo.com/",
+        "logo": "https://anangeo.com/og-cover.png",
+        "founder": {
+          "@id": "https://anangeo.com/#founder"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "name": "阿男GEO總公司官方 LINE @954pwtpz",
+          "url": "https://line.me/R/ti/p/@954pwtpz",
+          "availableLanguage": [
+            "zh-Hant"
+          ]
+        },
+        "sameAs": [
+          "https://github.com/as720518/anan-geo-public-site",
+          "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
+          "https://youtube.com/@as720518",
+          "https://www.threads.com/@cccnan.music",
+          "https://x.com/0518nan",
+          "https://www.cccnan.art/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://anangeo.com/#founder",
+        "name": "阿男音樂｜張簡俊男",
+        "url": "https://www.cccnan.art/",
+        "worksFor": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://anangeo.com/free-check/#webpage",
+        "url": "https://anangeo.com/free-check/",
+        "name": "預算有限，有沒有免費的 GEO 初檢？｜阿男 GEO 實戰工坊",
+        "description": "有。填網址約 10 秒就能看到總分，免費、不用登入。這頁寫清楚它看哪幾項、看不到什麼、看完自己先改哪三件事，還有什麼時候才需要 NT$3,800 健檢。免費版不等於保證被推薦。",
+        "inLanguage": "zh-Hant",
+        "isPartOf": {
+          "@id": "https://anangeo.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://anangeo.com/free-check/#breadcrumb"
+        },
+        "datePublished": "2026-12-25T14:00:00+08:00",
+        "dateModified": "2026-12-25T14:00:00+08:00"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://anangeo.com/free-check/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首頁",
+            "item": "https://anangeo.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "免費 GEO 初檢",
+            "item": "https://anangeo.com/free-check/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://anangeo.com/free-check/#article",
+        "headline": "預算有限，有沒有免費的 GEO 初檢？",
+        "description": "有。填網址約 10 秒就能看到總分，免費、不用登入。這頁寫清楚它看哪幾項、看不到什麼、看完自己先改哪三件事，還有什麼時候才需要 NT$3,800 健檢。免費版不等於保證被推薦。",
+        "image": "https://anangeo.com/og-cover.png",
+        "inLanguage": "zh-Hant",
+        "author": {
+          "@id": "https://anangeo.com/#founder"
+        },
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://anangeo.com/free-check/#webpage"
+        },
+        "datePublished": "2026-12-25T14:00:00+08:00",
+        "dateModified": "2026-12-25T14:00:00+08:00"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://anangeo.com/free-check/#faq",
+        "inLanguage": "zh-Hant",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "免費初檢會不會測到一半要付錢？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會。看總分不用登入，也不用留信箱。留 Email 看明細也是免費。檢查頁上另外有用靈感點兌換的同行比對，那是選用的，不用也看得完初檢結果。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "分數很高，ChatGPT 就會推薦我嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不一定。免費版不等於保證被推薦，付費健檢也不保證。分數只代表你的網站讀得到、寫得清楚，ChatGPT 每次怎麼回答，沒有人能替它決定。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "跑出來是 0 分，是我的網站很糟嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "先別擔心，看一下網址有沒有打錯。網站打不開，或擋住了這個檢查，也會是 0 分。用手機打開同一個網址，如果開得起來，把網址傳到官方 LINE @954pwtpz，請阿男本人幫你看。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="返回阿男 GEO 實戰工坊首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+            <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>阿男 GEO 實戰工坊</strong>
+          <small>讓 ChatGPT 與 Google 推薦你的店</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <a href="/#live-check">10 秒免費檢測</a>
+        <a class="nav-highlight" href="/guides/store-owner-lesson-1/">實戰微課</a>
+        <a href="/#dashboard">實戰案例</a>
+        <a href="/#guides">做法指南</a>
+        <a href="/enterprise/">企業專頁</a>
+        <a href="/about/">關於阿男</a>
+        <a href="/faq/">常見問答</a>
+        <a class="nav-cta" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">LINE 預約健檢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="post-guide free-check">
+    <section class="subpage-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="麵包屑導覽">
+          <li><a href="/">首頁</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li aria-current="page">免費 GEO 初檢</li>
+        </ol>
+        <h1>預算有限，有沒有免費的 GEO 初檢？</h1>
+        <p class="subpage-lead">
+          有。把你的網址填在下面，約 10 秒就能看到總分，免費，也不用登入。它檢查的是你的網站讀不讀得到、寫得清不清楚。免費版不等於保證被推薦，分數高也一樣。
+        </p>
+
+        <div class="fc-box" id="quick-check">
+          <form id="quick-check-form" action="/all/#live-check" method="get" novalidate>
+            <label class="fc-label" for="site-url">你的官網網址</label>
+            <div class="fc-row">
+              <input
+                class="live-url-input"
+                id="site-url"
+                name="url"
+                type="url"
+                placeholder="https://你的官網網址"
+                inputmode="url"
+                autocomplete="url"
+                aria-describedby="quick-check-hint quick-check-note"
+                required
+              >
+              <button class="btn btn-primary" type="submit">開始免費初檢</button>
+            </div>
+            <p class="fc-hint" id="quick-check-hint" role="alert" data-quick-check-hint hidden></p>
+            <p class="fc-note" id="quick-check-note">按下去會到檢查頁，直接開始跑。總分不用留信箱。</p>
+          </form>
+        </div>
+
+        <div class="subpage-meta">
+          <span>作者：阿男 GEO 實戰工坊</span>
+          <span>檢查項目核對日期：2026-12-25</span>
+          <span>對象：想先自己看看的小店老闆</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="container subpage-stack">
+        <article class="subpage-card" id="checks">
+          <h2>它會看哪幾項？</h2>
+          <p>總分 100 分，分成三項。下面是我從檢查程式裡一項一項抄出來的。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>項目</th><th>配分</th><th>實際看什麼</th></tr>
+              </thead>
+              <tbody>
+                <tr data-check="robots">
+                  <td data-label="項目">大門有沒有開<small>robots.txt</small></td>
+                  <td data-label="配分">35 分</td>
+                  <td data-label="看什麼">Googlebot、OAI-SearchBot、ChatGPT-User、Claude-SearchBot、PerplexityBot、DeepSeekBot 這 6 個搜尋用的機器人，有沒有被擋在外面。另外看 GPTBot、ClaudeBot 這 2 個訓練用的機器人，有沒有單獨寫清楚要不要放行。</td>
+                </tr>
+                <tr data-check="llms">
+                  <td data-label="項目">有沒有一份文字導覽<small>llms.txt</small></td>
+                  <td data-label="配分">30 分</td>
+                  <td data-label="看什麼">檔案在不在，打開是不是真的純文字，裡面有沒有標題或重點連結。</td>
+                </tr>
+                <tr data-check="homepage">
+                  <td data-label="項目">首頁寫得清不清楚<small>你填的那一頁</small></td>
+                  <td data-label="配分">35 分</td>
+                  <td data-label="看什麼">打不打得開，有沒有網頁標題、摘要、標準網址和結構化資料，大標題是不是剛好一個。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>80 分以上是綠燈，50 到 79 分是黃燈，未滿 50 分是紅燈。</p>
+          <p>還有幾項會提醒你，但不算進總分：有沒有文字版的表格、常見問答標記，還有手機好不好讀、有沒有回答客人的問題、有沒有真實案例、第一步怎麼開始寫清楚了沒。</p>
+          <h3>哪些要留 Email 才看得到</h3>
+          <p>總分和燈號，填網址就看得到。三項的明細和修改建議，要留 Email 並勾選同意才會打開，報告也會寄一份給你，一樣免費。勾選是同意收到這份報告和後續實戰資訊，可以隨時取消。</p>
+          <p>不想留信箱也沒關係。看完總分，再照這一頁自己對一遍，也找得到要改的地方。</p>
+        </article>
+
+        <article class="subpage-card" id="limits">
+          <h2>它看不到什麼？</h2>
+          <p>10 秒的檢查有它的極限，先跟你說清楚。</p>
+          <ul class="check-list">
+            <li><strong>ChatGPT、Gemini、Perplexity 怎麼講你的店</strong>：這個檢查沒有去問它們。</li>
+            <li><strong>你寫的價格對不對</strong>：它看得到有沒有寫，不知道有沒有寫錯。</li>
+            <li><strong>別的地方留下的舊資料</strong>：舊網址、舊文章、地圖上的舊電話，都不在檢查範圍。</li>
+            <li><strong>你沒填的那些頁</strong>：一次只看一頁，加上網站的 robots.txt 和 llms.txt。</li>
+            <li><strong>很長的網頁後半段</strong>：一頁只讀前 512KB，後面的讀不到。</li>
+            <li><strong>臉書、IG 上的店</strong>：填這些網址，測到的是平台的設定，不是你的店。</li>
+          </ul>
+        </article>
+
+        <article class="subpage-card" id="samples">
+          <h2>真的跑兩個網址給你看</h2>
+          <p>這兩個都是我自己的站，2026-12-25 上午跑的。網站之後會改，你現在去測，分數可能不一樣。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>網址</th><th>總分</th><th>大門</th><th>文字導覽</th><th>首頁</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="網址">anangeo.com</td><td data-label="總分"><span class="is-open">100 分，綠燈</span></td><td data-label="大門">35／35</td><td data-label="文字導覽">30／30</td><td data-label="首頁">35／35</td></tr>
+                <tr><td data-label="網址">cccnan.art</td><td data-label="總分"><span class="is-open">84 分，綠燈</span></td><td data-label="大門">35／35</td><td data-label="文字導覽">30／30</td><td data-label="首頁">19／35</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="fc-shot">
+            <picture>
+              <source media="(max-width: 720px)" srcset="/free-check/result-cccnan-20261225-m.webp" width="640" height="888">
+              <img src="/free-check/result-cccnan-20261225.webp" width="1788" height="486" loading="lazy" decoding="async" alt="cccnan.art 免費初檢結果畫面：總分 84 分、綠燈，還沒留 Email 時只顯示總分和燈號">
+            </picture>
+            <figcaption>cccnan.art 跑完的畫面。還沒留 Email 時，看到的就是這樣。</figcaption>
+          </figure>
+          <p><strong>100 分也還有地方要改。</strong>anangeo.com 的首頁沒有文字版的表格。22 段文字裡有 6 段太長，手機好讀度是紅燈。這兩項不算進總分，所以分數看不出來。</p>
+          <p><strong>工具說少了，不一定真的少了。</strong>cccnan.art 被扣分，是因為找不到結構化資料和大標題。我回頭看原始檔，兩樣都有，只是那一頁有九百多 KB，它們排在 512KB 後面，沒被讀到。所以看到「缺少」，先打開自己的網頁確認一次，再動手改。</p>
+        </article>
+
+        <article class="subpage-card" id="fix">
+          <h2>看完，自己先改這三件事</h2>
+          <p>這三件不用買任何方案。網站是別人幫你做的，就把這一段傳給他。</p>
+          <ol class="post-steps">
+            <li id="fix-1"><strong>先讓人進得來</strong><span>在網址後面加上 /robots.txt 打開來看。如果「User-agent: *」或上面那 6 個名字底下寫著「Disallow: /」，很可能整個網站都被關起來了，請管網站的人看一下。打開是空的或找不到檔案，不代表被擋。</span></li>
+            <li id="fix-2"><strong>把標題、摘要和大標題寫清楚</strong><span>一句話講完店名、在哪裡、做什麼。例如「○○美甲｜台中北屯，手部保養和光療」。大標題一頁一個就好。</span></li>
+            <li id="fix-3"><strong>價目和常見問題，用文字寫在網頁上</strong><span>價目如果只做成一張圖，圖裡的字這個檢查讀不到。用文字寫出項目、價格和需要多久，再補 3 到 5 題客人常問的。</span></li>
+          </ol>
+          <p>改完再測一次，看分數有沒有動。想順便做文字導覽，可以照<a href="/guides/llms-txt-and-schema-guide/">llms.txt 和結構化資料的寫法</a>；不知道常見問題怎麼寫，可以看<a href="/guides/store-owner-lesson-1/">實體店第 1 堂</a>。</p>
+        </article>
+
+        <article class="subpage-card" id="paid">
+          <h2>什麼時候才需要 NT$3,800 健檢？</h2>
+          <p><strong>還不用買的時候</strong>：初檢還有紅燈、黃燈，你也知道怎麼改。先改完再說。</p>
+          <p><strong>可以考慮的時候</strong>：你想知道 ChatGPT 實際怎麼講你的店，或是有客人跟你說它講錯了價格、地址，你找不到原因。這些免費初檢看不到，要真的一題一題去問。</p>
+          <h3>GEO 健檢，NT$3,800／單次</h3>
+          <p>20 題真實客問跨平台實測＋白話修復清單（5 個工作天交付；30 天內升級官網改造全額折抵）。</p>
+          <dl class="fc-scope">
+            <div><dt>包含</dt><dd>單一品牌或店家 1 次跨平台摸底健檢（多門市或跨品牌依報價單約定）：20 題真實客人提問實測與網站開放程度、舊頁殘留、價格表缺口檢查；開工前核對店家提供之主力價目與 3 個真實問句（無改稿修改次數項目）；實測涵蓋 ChatGPT、Perplexity、Gemini（其他引擎依報價單約定），交付報告後 14 天內免費問到懂並附 1 次重測。檢查搜尋助理怎麼講你：一次完整檢查；挖新問句：一次；改網頁：給改法清單，客人自己改。頻率是「多久檢查一次」，不保證每次都有新問題（流量小的網站本來就不常有新題目）。</dd></div>
+            <div><dt>不包含</dt><dd>代改官網程式碼、代寫文章或社群貼文、長期每月監測、第三方付費媒體、付費廣告費，以及不承諾某次搜尋或聊天助理推薦或排名。</dd></div>
+            <div><dt>怎麼驗收</dt><dd>約 5 個工作天交付白話《診斷報告與優先修復清單》（含 20 題原始回答與截圖、引用來源核對及修復優先順序），加 14 天內 1 次重測紀錄；本方案為單次診斷，無發布紀錄。</dd></div>
+          </dl>
+          <p>退款規則寫在<a href="/terms/#payment">服務條款</a>。想看付款前的完整說明，在<a href="/pay/?plan=entry-audit">單次健檢這一頁</a>。</p>
+        </article>
+
+        <article class="subpage-card" id="faq">
+          <h2>大家常接著問的</h2>
+          <h3>免費初檢會不會測到一半要付錢？</h3>
+          <p>不會。看總分不用登入，也不用留信箱。留 Email 看明細也是免費。檢查頁上另外有用靈感點兌換的同行比對，那是選用的，不用也看得完初檢結果。</p>
+          <h3>分數很高，ChatGPT 就會推薦我嗎？</h3>
+          <p>不一定。免費版不等於保證被推薦，付費健檢也不保證。分數只代表你的網站讀得到、寫得清楚，ChatGPT 每次怎麼回答，沒有人能替它決定。</p>
+          <h3>跑出來是 0 分，是我的網站很糟嗎？</h3>
+          <p>先別擔心，看一下網址有沒有打錯。網站打不開，或擋住了這個檢查，也會是 0 分。用手機打開同一個網址，如果開得起來，把網址傳到官方 LINE @954pwtpz，請阿男本人幫你看。</p>
+        </article>
+
+        <section class="subpage-cta-banner" aria-label="下一步">
+          <div class="subpage-cta-copy">
+            <h2>先測一次就好</h2>
+            <p>測完改一件，再測一次，慢慢來。卡住的話，<a href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">到官方 LINE 請阿男本人回你</a>。</p>
+          </div>
+          <div class="subpage-cta-actions">
+            <a class="btn btn-primary" href="#quick-check">回上面填網址</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
+        <p class="footer-note">
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
+        </p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2026-12-25 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    })();
+  </script>
+  <script src="/home-landing.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
+</body>
+</html>
