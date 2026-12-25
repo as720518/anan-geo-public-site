@@ -23,7 +23,7 @@
   - GeoLook 6 維體檢分數：由 41/100 升至 89/100。
   - 站點與跨平台擴充：累積 63 項內容主題、313 筆跨平台觸點紀錄。
 
-## 4. 六篇實戰教學、破案實錄與操作指南全文索引
+## 4. 七篇實戰教學、破案實錄與操作指南全文索引
 
 ### 4.1 為什麼有官網，搜尋助理還是找不到你？
 - 獨立網址：https://anangeo.com/guides/why-ai-misses-your-site/
@@ -52,6 +52,14 @@
 ### 4.6 LINE 發文幫手 3 分鐘使用教學：拍照講 20 秒語音，一鍵同步官網＋Threads
 - 獨立網址：https://anangeo.com/guides/line-assistant-guide/
 - 5 步驟流程：① 加官方 LINE `@954pwtpz` 輸入「我要開通」完成綁定；② 每天拍照＋講 20 秒語音或打兩句話；③ 選擇四段式貼文或原稿純排版；④ 一鍵確認發布同步上官網與 Threads；⑤ 沒靈感可從痛點題庫挑題開講。
+
+### 4.7 LINE 怎麼發文？現在還能用的發法、步驟、費用與範例
+- 獨立網址：https://anangeo.com/guides/line-how-to-post/
+- 核心結論：LINE VOOM 已於 2026-09-30 在台灣停止服務，個人與官方帳號都不能再發 VOOM 貼文。店家發消息給好友用官方帳號「群發訊息」；發給熟客群用群組「記事本」貼文。
+- 群發六步：登入 manager.line.biz → 群發訊息、建立新訊息 → 選對象與時間 → 放內容（最多 3 個對話框）→ 存草稿並傳測試訊息 → 傳送。
+- LINE 官方帳號月費（2026-11-01 起，未稅，由 LINE 收取，與本工坊服務費無關）：輕用量 0 元含 200 則；中用量 1,000 元含 3,000 則；高用量 1,400 元含 6,000 則，加購第 1～50,000 則每則 0.2 元、第 50,001 則起每則 0.15 元。
+- 則數算法：傳送的好友數 × 每月群發次數；一對一聊天、自動回應、加入好友的歡迎訊息不計費。
+- 官方出處：https://notice.line.me/line/ios/document/notice?documentId=100027593&lang=zh-Hant 、https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/ 、https://tw.linebiz.com/manual/line-official-account/oa-manager-sendmsg/ （查證日期 2026-12-25）。
 
 ## 5. 完整 12 題常見問答（FAQ 專頁摘要）
 - 獨立網址：https://anangeo.com/faq/

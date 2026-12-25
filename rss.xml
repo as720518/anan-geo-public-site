@@ -5,8 +5,16 @@
     <link>https://anangeo.com/</link>
     <description>以 1,298 筆跨引擎實測原答、GeoLook (MIT) 延伸體檢與透明工程證據為核心的繁體中文生成式引擎最佳化（GEO）公開知識庫。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 26 Nov 2026 04:15:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 04:00:00 +0000</lastBuildDate>
     <atom:link href="https://anangeo.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>LINE 怎麼發文？現在還能用的發法、步驟、費用與範例</title>
+      <link>https://anangeo.com/guides/line-how-to-post/</link>
+      <guid isPermaLink="true">https://anangeo.com/guides/line-how-to-post/</guid>
+      <pubDate>Fri, 25 Dec 2026 04:00:00 +0000</pubDate>
+      <description>LINE VOOM 已在 2026 年 9 月 30 日於台灣停止服務，不能再發貼文。店家要發消息給客人，現在用官方帳號的群發訊息；發給熟客群，用群組記事本。附步驟、每月則數、費用試算與可照抄的範例。</description>
+    </item>
 
     <item>
       <title>LINE 發文幫手 3 分鐘使用教學：講 20 秒語音同步官網＋Threads</title>
