@@ -163,7 +163,7 @@ test("fx1-6 重新整理後仍記得「信已寄出」與提醒文字；信沒�
 
 test("fx1-7 隱私頁中英文都寫到選填店名", () => {
   const page = readFileSync(path.join(ROOT, "privacy/index.html"), "utf8");
-  assert.match(page, /官網初檢與自願留存信箱<\/strong>：[^<]*選填[^<]*店名/);
+  assert.match(page, /免費看網站分數與自願留存信箱<\/strong>：[^<]*選填[^<]*店名/);
   assert.match(page, /Website Check Reports<\/strong>:[^<]*optional store name/);
 });
 

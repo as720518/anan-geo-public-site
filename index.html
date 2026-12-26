@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店</title>
-  <meta name="description" content="阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 AI 讀得懂的文字結構，提供免費 10 秒健檢、1,298 筆跨平台實測證據與透明價目方案。">
+  <meta name="description" content="阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 ChatGPT 讀得懂的文字結構，提供免費看網站分數、1,298 筆跨平台實測證據與透明價目方案。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://anangeo.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="阿男 GEO 實戰工坊">
   <meta property="og:title" content="阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店">
-  <meta property="og:description" content="免費 10 秒官網健檢、1,298 筆實測原答證據與透明價目方案，幫台灣實體小店與工作室把店名、價目與官方 LINE 寫清楚。">
+  <meta property="og:description" content="免費看網站分數、1,298 筆實測原答證據與透明價目方案，幫台灣實體小店與工作室把店名、價目與官方 LINE 寫清楚。">
   <meta property="og:url" content="https://anangeo.com/">
   <meta property="og:image" content="https://anangeo.com/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店">
-  <meta name="twitter:description" content="以 1,298 筆實測原答證據與 6 維體檢為核心的 GEO 實戰工坊，提供免費 10 秒健檢與透明方案。">
+  <meta name="twitter:description" content="以 1,298 筆實測原答證據與 6 維體檢為核心的 GEO 實戰工坊，提供免費看網站分數與透明方案。">
   <meta name="twitter:image" content="https://anangeo.com/og-cover.png">
   <link rel="stylesheet" href="./styles.css">
   <style>
@@ -125,44 +125,26 @@
       color: var(--ink-secondary);
       line-height: 1.65;
     }
-    body.geo-landing .proof-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      margin-bottom: 22px;
+    /* geo-compare-1：改網站前後，用兩條長度直接看 */
+    body.geo-landing .proof {
+      padding: 15px 16px 14px;
+      margin-bottom: 20px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-teal);
-      border-radius: 10px;
+      border-radius: 12px;
     }
-    body.geo-landing .proof-metric {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    body.geo-landing .proof-before {
-      font-size: 14.5px;
-      color: var(--accent-coral);
-      font-weight: 600;
-    }
-    body.geo-landing .proof-arrow {
-      color: var(--ink-muted);
-      font-size: 13px;
-    }
-    body.geo-landing .proof-after {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--accent-teal);
-    }
-    body.geo-landing .proof-caption {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      text-align: right;
-      line-height: 1.42;
-    }
+    body.geo-landing .proof-lead { margin: 0 0 10px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink-primary); }
+    body.geo-landing .proof-bars { margin: 0; display: grid; gap: 7px; }
+    body.geo-landing .keep { display: inline-block; }
+    body.geo-landing .proof-row { display: grid; grid-template-columns: 4em 1fr; gap: 12px; align-items: center; font-size: 13.5px; }
+    body.geo-landing .proof-row dt { color: var(--ink-secondary); }
+    body.geo-landing .proof-row dd { margin: 0; display: grid; grid-template-columns: 1fr 6.6em; align-items: center; gap: 12px; }
+    body.geo-landing .proof-track { display: block; height: 10px; border-radius: 5px; background: var(--bg-canvas); box-shadow: inset 0 0 0 1px var(--border-strong); overflow: hidden; }
+    body.geo-landing .proof-track i { display: block; width: 50%; height: 100%; background: var(--accent-teal); }
+    body.geo-landing .proof-num { color: var(--ink-secondary); white-space: nowrap; }
+    body.geo-landing .proof-num b { font-size: 17px; font-weight: 700; color: var(--ink-primary); font-variant-numeric: tabular-nums; }
+    body.geo-landing .proof-row.is-after b { font-size: 21px; color: var(--accent-teal); }
+    body.geo-landing .proof-note { margin: 11px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-secondary); text-wrap: pretty; }
 
     /* Primary Button */
     body.geo-landing .btn-primary {
@@ -251,6 +233,30 @@
       font-size: 12.5px;
       color: var(--ink-muted);
     }
+
+    /* geo-compare-1：免費的和付費的差在哪 */
+    body.geo-landing #quick-check, body.geo-landing #compare { scroll-margin-top: 56px; }
+    body.geo-landing #audit-card { scroll-margin-top: 116px; }
+    body.geo-landing .cmp { width: calc(100% + 12px); margin: 14px -6px 0; border: 0; border-collapse: separate; border-spacing: 6px 0; table-layout: fixed; text-align: left; font-size: 14px; line-height: 1.55; color: var(--ink-secondary); background: none; }
+    body.geo-landing .cmp th, body.geo-landing .cmp td { vertical-align: top; border: 0; background: none; text-wrap: pretty; }
+    body.geo-landing .cmp thead td { width: 38px; padding: 0; }
+    body.geo-landing .cmp thead th { padding: 14px 8px 13px 12px; font-weight: 400; }
+    body.geo-landing .cmp tbody th { padding: 9px 0; font-size: 12.5px; line-height: 21.7px; font-weight: 500; color: var(--ink-secondary); white-space: nowrap; }
+    body.geo-landing .cmp tbody td { padding: 9px 8px 9px 12px; }
+    body.geo-landing .cmp tbody th, body.geo-landing .cmp tbody td { border-top: 1px solid var(--border-subtle); }
+    body.geo-landing .cmp strong { font-weight: 600; color: var(--ink-primary); }
+    body.geo-landing .cmp-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.4; }
+    body.geo-landing .cmp-big { display: block; margin-top: 5px; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.32; color: var(--ink-primary); }
+    body.geo-landing .cmp [data-side="free"] { background: rgba(52, 179, 153, 0.075); }
+    body.geo-landing .cmp [data-side="paid"] { background: rgba(217, 167, 74, 0.085); }
+    body.geo-landing .cmp [data-side="free"] .cmp-name { color: var(--accent-teal); }
+    body.geo-landing .cmp [data-side="paid"] .cmp-name { color: var(--accent-brass); }
+    body.geo-landing .cmp thead [data-side] { border-radius: 12px 12px 0 0; }
+    body.geo-landing .cmp tbody tr:last-child [data-side] { border-radius: 0 0 12px 12px; padding-bottom: 14px; }
+    body.geo-landing .cmp-close { margin: 18px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.5; text-align: center; color: var(--ink-primary); }
+    body.geo-landing .cmp-links { display: flex; justify-content: center; gap: 28px; margin: 2px 0 0; }
+    body.geo-landing .cmp-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(217, 167, 74, 0.45); text-underline-offset: 5px; }
+    body.geo-landing .cmp-links a:focus-visible, body.geo-landing .card-fold summary:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: 3px; border-radius: 6px; }
 
     /* 3 Pricing Cards + 版面 C「適合誰」小標 */
     body.geo-landing .price-stack {
@@ -362,6 +368,20 @@
       color: var(--ink-muted);
       line-height: 1.55;
     }
+    /* geo-compare-1：3,800 卡先看三行，其餘點開 */
+    body.geo-landing .card-three { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14.5px; text-wrap: pretty; line-height: 1.55; color: var(--ink-primary); }
+    body.geo-landing .card-three li { padding: 9px 0; border-top: 1px solid var(--border-subtle); }
+    body.geo-landing .card-terms { margin: 0; padding-top: 9px; border-top: 1px solid var(--border-subtle); font-size: 13px; line-height: 1.7; color: var(--ink-secondary); }
+    body.geo-landing .card-terms a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    body.geo-landing .card-fold { margin: 6px 0 0; }
+    body.geo-landing .card-fold summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--ink-primary); cursor: pointer; }
+    body.geo-landing .card-fold summary::-webkit-details-marker { display: none; }
+    body.geo-landing .card-fold summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid var(--accent-brass); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    body.geo-landing .card-fold[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+    body.geo-landing .card-fold .fold-close, body.geo-landing .card-fold[open] .fold-open { display: none; }
+    body.geo-landing .card-fold[open] .fold-close { display: inline; }
+    body.geo-landing .card-fold-body { padding: 4px 0 2px; }
+    body.geo-landing .is-anchor .card-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
     /* geo-plans-scope-1：每檔包含／不包含／怎麼驗收與健檢試做入口 */
     body.geo-landing .card-trial-note {
       margin: 0 0 10px;
@@ -621,7 +641,7 @@
         "@id": "https://anangeo.com/#webpage",
         "url": "https://anangeo.com/",
         "name": "阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店",
-        "description": "阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 AI 讀得懂的文字結構，提供免費 10 秒健檢、1,298 筆跨平台實測證據與透明價目方案。",
+        "description": "阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 ChatGPT 讀得懂的文字結構，提供免費看網站分數、1,298 筆跨平台實測證據與透明價目方案。",
         "inLanguage": "zh-Hant",
         "isPartOf": { "@id": "https://anangeo.com/#website" },
         "about": { "@id": "https://anangeo.com/#organization" },
@@ -784,37 +804,40 @@
   </header>
 
   <main id="main">
-    <!-- 第 1 屏：一句話 ＋ 一個抽測證據（0/22→50%） ＋ 唯一主按鈕「免費 10 秒健檢」 -->
+    <!-- 第 1 屏：一句話 ＋ 一個抽測證據（0/22→50%） ＋ 唯一主按鈕「免費看網站分數」 -->
     <section class="hero" id="top">
       <div class="shell">
         <p class="kicker">台灣實體小店・工作室官網整理</p>
         <h1>客人問 ChatGPT 找店時，讓 ChatGPT 主動點名你。</h1>
         <p class="hero-sub">
-          把官網整理成搜尋引擎讀得懂的文字結構，正確說出你的店名、價目與官方 LINE。
+          把店名、價目和官方 LINE 在官網上寫清楚，<span class="keep">ChatGPT 才讀得到、講得對。</span>
         </p>
 
-        <div class="proof-strip" aria-label="單一品牌改站前後抽測證據">
-          <div class="proof-metric mono">
-            <span class="proof-before">0/22</span>
-            <span class="proof-arrow">→</span>
-            <span class="proof-after">50%</span>
-          </div>
-          <div class="proof-caption">
-            單一品牌抽測露出・<span class="mono">1,298 筆</span>原答<br>
-            該次抽測 LINE <span class="mono">7/7</span> 答對（各店成效不同）
-          </div>
+        <div class="proof">
+          <p class="proof-lead">客人沒講店名時，回答裡有沒有出現這家店</p>
+          <dl class="proof-bars">
+            <div class="proof-row">
+              <dt>改網站前</dt>
+              <dd><span class="proof-track" aria-hidden="true"></span><span class="proof-num"><b>0/22</b> 有出現</span></dd>
+            </div>
+            <div class="proof-row is-after">
+              <dt>改網站後</dt>
+              <dd><span class="proof-track" aria-hidden="true"><i></i></span><span class="proof-num"><b>50%</b> 有出現</span></dd>
+            </div>
+          </dl>
+          <p class="proof-note">這是一個品牌的抽測，累積 1,298 筆回答，每家店結果不同。改網站後是 ChatGPT 和 Perplexity 的結果，問官方 LINE 都是 7/7 答對。<span class="keep">整站體檢 41 分到 89 分。</span></p>
         </div>
 
-        <a class="btn-primary" href="/all/#live-check">免費 10 秒健檢</a>
-        <p class="hero-note">免登入・輸入網址立刻看網站體檢分（單一案例 <span class="mono">41 → 89</span> 分）</p>
+        <a class="btn-primary" href="/all/#live-check">免費看網站分數</a>
+        <p class="hero-note">免登入，輸入網址約 10 秒看到總分</p>
       </div>
     </section>
 
-    <!-- 第 2 屏：單一輸入框 10 秒健檢（直接送往原健檢工具） -->
+    <!-- 第 2 屏：單一輸入框，免費看網站分數（直接送往原檢查工具） -->
     <section class="act act-alt" id="quick-check">
       <div class="shell">
-        <h2 class="act-title">輸入網址，10 秒看哪裡該改</h2>
-        <p class="act-desc">檢查網站有沒有開門、重點導覽與文字版價目表。</p>
+        <h2 class="act-title">輸入網址，免費看網站分數</h2>
+        <p class="act-desc">看大門有沒有開、有沒有文字導覽、首頁寫得清不清楚。</p>
 
         <form class="check-box" id="quick-check-form" action="/all/#live-check" method="get">
           <label class="url-label" for="site-url">你的官網或商家網址</label>
@@ -827,13 +850,53 @@
             inputmode="url"
             required
           >
-          <button class="btn-primary" type="submit">開始免費 10 秒健檢</button>
+          <button class="btn-primary" type="submit">免費看網站分數</button>
           <div class="check-meta">
             <span>免填信箱先看總分</span>
             <a href="/all/?url=https%3A%2F%2Fanangeo.com#live-check">試測現站範例</a>
           </div>
         </form>
-        <p class="hero-note"><a href="/free-check/">免費初檢看哪幾項、看不到什麼？先看說明</a></p>
+        <p class="hero-note"><a href="/free-check/">分數看哪幾項、看不到什麼？先看說明</a></p>
+      </div>
+    </section>
+
+    <!-- geo-compare-1：免費的和付費的差在哪（數字照付款程式與 /terms/） -->
+    <section class="act" id="compare" aria-labelledby="compare-title">
+      <div class="shell">
+        <h2 class="act-title" id="compare-title">免費的和 NT$3,800，差在哪？</h2>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" data-side="free"><span class="cmp-name">免費看網站分數</span><span class="cmp-big">只看<br>你的網站</span></th>
+              <th scope="col" data-side="paid"><span class="cmp-name">GEO 健檢 <span class="cmp-price">NT$3,800</span></span><span class="cmp-big">問 ChatGPT<br>怎麼講你</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">看什麼</th>
+              <td data-side="free">大門有沒有開、有沒有文字導覽、首頁寫得清不清楚。<strong>不會去問 ChatGPT。</strong></td>
+              <td data-side="paid"><strong>真的拿 20 題客人會問的話</strong>去問 ChatGPT、Perplexity、Gemini，看有沒有講錯。</td>
+            </tr>
+            <tr>
+              <th scope="row">多久</th>
+              <td data-side="free">約 10 秒</td>
+              <td data-side="paid">約 5 個工作天</td>
+            </tr>
+            <tr>
+              <th scope="row">拿到</th>
+              <td data-side="free">總分和紅黃綠燈；留 Email 還能免費看明細</td>
+              <td data-side="paid">問答原文截圖和先改哪裡的清單；交報告後 14 天內可再測一次</td>
+            </tr>
+            <tr>
+              <th scope="row">適合</th>
+              <td data-side="free">想先自己看看、自己會改</td>
+              <td data-side="paid">想知道 ChatGPT 實際怎麼說你，或已經有客人說 ChatGPT 講錯</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="cmp-close">先測免費的。看完會改，就不用買。</p>
+        <p class="cmp-links"><a href="#quick-check">填網址看分數</a><a href="#audit-card">看健檢包含什麼</a></p>
       </div>
     </section>
 
@@ -847,7 +910,7 @@
           <h3 class="price-choose-title" id="price-choose-title">先想清楚你要的是哪一種</h3>
           <ul class="price-choose-list">
             <li><strong>只想要固定數量的文章、貼文</strong><span>選自助發文幫手就好：你講一句，看過再發。</span></li>
-            <li><strong>想讓以後客人問 ChatGPT、Google 時找得到你、說得對</strong><span>選健檢或半代操：先看問題在哪，再決定要不要每月有人整理。</span></li>
+            <li><strong>想讓以後客人問 ChatGPT、Google 時找得到你、說得對</strong><span>選 GEO 健檢或半代操：先看問題在哪，再決定要不要每月有人整理。</span></li>
           </ul>
           <p class="price-choose-note">同樣叫 GEO，有人要文章數量，有人要被找到、被說對。先對齊你要的結果，再比價錢。</p>
         </div>
@@ -855,29 +918,40 @@
         <div class="price-stack">
           <article class="price-card is-anchor">
             <span class="fit-tag">先小範圍試做入口・適合：想先看真實證據再決定</span>
-            <div class="card-top">
+            <div class="card-top" id="audit-card">
               <h3>GEO 健檢</h3>
               <span class="card-price mono">NT$3,800<small>／單次</small></span>
             </div>
-            <p class="card-summary">20 題真實客問跨平台實測＋白話修復清單（5 個工作天交付；30 天內升級官網改造全額折抵）。</p>
-            <p class="card-trial-note">先小範圍試做入口：先針對單一店家用 20 題真實客問摸底驗證，做完可照清單自己改，或升級小型官網改造（30 天內全額折抵）、半代操或全代操（半代操與全代操折抵規則依報價單約定）。</p>
-            <div data-home-plan-scope="entry-audit">
-              <dl class="card-scope" aria-label="GEO 健檢 範圍與驗收">
-                <div class="card-scope-item" data-scope="includes">
-                  <dt>包含</dt>
-                  <dd>單一品牌或店家 1 次跨平台摸底健檢（多門市或跨品牌依報價單約定）：20 題真實客人提問實測與網站開放程度、舊頁殘留、價格表缺口檢查；開工前核對店家提供之主力價目與 3 個真實問句（無改稿修改次數項目）；實測涵蓋 ChatGPT、Perplexity、Gemini（其他引擎依報價單約定），交付報告後 14 天內免費問到懂並附 1 次重測。檢查搜尋助理怎麼講你：一次完整檢查；挖新問句：一次；改網頁：給改法清單，客人自己改。頻率是「多久檢查一次」，不保證每次都有新問題（流量小的網站本來就不常有新題目）。</dd>
-                </div>
-                <div class="card-scope-item" data-scope="excludes">
-                  <dt>不包含</dt>
-                  <dd>代改官網程式碼、代寫文章或社群貼文、長期每月監測、第三方付費媒體、付費廣告費，以及不承諾某次搜尋或聊天助理推薦或排名。</dd>
-                </div>
-                <div class="card-scope-item" data-scope="acceptance">
-                  <dt>怎麼驗收</dt>
-                  <dd>約 5 個工作天交付白話《診斷報告與優先修復清單》（含 20 題原始回答與截圖、引用來源核對及修復優先順序），加 14 天內 1 次重測紀錄；本方案為單次診斷，無發布紀錄。</dd>
-                </div>
-              </dl>
-            </div><!-- /home-plan-scope -->
-            <p class="card-diy">這種情況你自己做就夠：只想知道問題在哪、自己會改，做完健檢照清單改就好，不必再買代操。</p>
+            <ul class="card-three">
+              <li>拿 20 題客人會問的話，去問 ChatGPT、Perplexity、Gemini</li>
+              <li>約 5 個工作天，給你問答原文截圖和先改哪裡的清單</li>
+              <li>交報告後 14 天內免費問到懂，再測一次</li>
+            </ul>
+            <p class="card-terms">不包含代改官網、代寫文章、每月監測。<br>退款：開工前全退；交報告後不退。<a href="/terms/#payment">看退款規則</a></p>
+            <details class="card-fold">
+              <summary><span class="fold-open">看完整內容</span><span class="fold-close">收起</span></summary>
+              <div class="card-fold-body">
+                <p class="card-summary">20 題真實客問跨平台實測＋白話修復清單（5 個工作天交付；30 天內升級官網改造全額折抵）。</p>
+                <p class="card-trial-note">先小範圍試做入口：先針對單一店家用 20 題真實客問摸底驗證，做完可照清單自己改，或升級小型官網改造（30 天內全額折抵）、半代操或全代操（半代操與全代操折抵規則依報價單約定）。</p>
+                <div data-home-plan-scope="entry-audit">
+                  <dl class="card-scope" aria-label="GEO 健檢 範圍與驗收">
+                    <div class="card-scope-item" data-scope="includes">
+                      <dt>包含</dt>
+                      <dd>單一品牌或店家 1 次跨平台摸底健檢（多門市或跨品牌依報價單約定）：20 題真實客人提問實測與網站開放程度、舊頁殘留、價格表缺口檢查；開工前核對店家提供之主力價目與 3 個真實問句（無改稿修改次數項目）；實測涵蓋 ChatGPT、Perplexity、Gemini（其他引擎依報價單約定），交付報告後 14 天內免費問到懂並附 1 次重測。檢查搜尋助理怎麼講你：一次完整檢查；挖新問句：一次；改網頁：給改法清單，客人自己改。頻率是「多久檢查一次」，不保證每次都有新問題（流量小的網站本來就不常有新題目）。</dd>
+                    </div>
+                    <div class="card-scope-item" data-scope="excludes">
+                      <dt>不包含</dt>
+                      <dd>代改官網程式碼、代寫文章或社群貼文、長期每月監測、第三方付費媒體、付費廣告費，以及不承諾某次搜尋或聊天助理推薦或排名。</dd>
+                    </div>
+                    <div class="card-scope-item" data-scope="acceptance">
+                      <dt>怎麼驗收</dt>
+                      <dd>約 5 個工作天交付白話《診斷報告與優先修復清單》（含 20 題原始回答與截圖、引用來源核對及修復優先順序），加 14 天內 1 次重測紀錄；本方案為單次診斷，無發布紀錄。</dd>
+                    </div>
+                  </dl>
+                </div><!-- /home-plan-scope -->
+                <p class="card-diy">這種情況你自己做就夠：只想知道問題在哪、自己會改，做完健檢照清單改就好，不必再買代操。</p>
+              </div>
+            </details>
             <a class="card-link" href="/pay/?plan=entry-audit">預約單次健檢 →</a>
           </article>
 

@@ -37,7 +37,7 @@
     "caseDataJson": "https://anangeo.com/data/case-cccnan.json",
     "publicEndpoints": [
       {
-        "name": "10 秒免費基礎 GEO 初檢 API",
+        "name": "免費看網站分數 API（約 10 秒，只看公開頁）",
         "method": "GET",
         "urlTemplate": "https://anangeo.com/api/check?url={targetUrl}",
         "description": "即時檢測公開網址的 robots.txt 爬蟲分流、llms.txt 純文字有效索引，以及首頁 HTML／JSON-LD（含唯一 h1、可見比較 table、壞掉描述與 FAQPage 偵測）。"

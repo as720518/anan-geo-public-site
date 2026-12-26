@@ -122,7 +122,7 @@ async function readJsonBodyLimited(request, maxBytes) {
         ok: false,
         status: 413,
         code: "PAYLOAD_TOO_LARGE",
-        error: "送出資料量超過上限，請重新執行基礎初檢後再試。",
+        error: "送出資料量超過上限，請重新看一次網站分數再試。",
       };
     }
   }
@@ -147,7 +147,7 @@ async function readJsonBodyLimited(request, maxBytes) {
               ok: false,
               status: 413,
               code: "PAYLOAD_TOO_LARGE",
-              error: "送出資料量超過上限，請重新執行基礎初檢後再試。",
+              error: "送出資料量超過上限，請重新看一次網站分數再試。",
             };
           }
           chunks.push(value);
@@ -171,7 +171,7 @@ async function readJsonBodyLimited(request, maxBytes) {
           ok: false,
           status: 413,
           code: "PAYLOAD_TOO_LARGE",
-          error: "送出資料量超過上限，請重新執行基礎初檢後再試。",
+          error: "送出資料量超過上限，請重新看一次網站分數再試。",
         };
       }
     }

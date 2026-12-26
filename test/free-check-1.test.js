@@ -1,5 +1,5 @@
 /**
- * free-check-1：/free-check/（預算有限，有沒有免費的 GEO 初檢？）
+ * free-check-1：/free-check/（預算有限，有沒有免費看網站分數的方法？）
  *
  * 守門：開頭先給答案；檢查項目、配分、讀取上限跟 functions/api/check.js 一致；
  * 要留 Email 才看得到明細這件事要講；NT$3,800 內容逐字等於首頁卡片；
@@ -19,7 +19,7 @@ const read = (p) => readFileSync(path.join(ROOT, p), "utf8");
 const PATH_ = "/free-check/";
 const URL_ = `https://anangeo.com${PATH_}`;
 const FILE = "free-check/index.html";
-const QUESTION = "預算有限，有沒有免費的 GEO 初檢？";
+const QUESTION = "預算有限，有沒有免費看網站分數的方法？"; // geo-compare-1：免費的一律改叫「免費看網站分數」
 const page = () => read(FILE);
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const text = (h) => decode(h.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();

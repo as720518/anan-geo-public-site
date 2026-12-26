@@ -21,7 +21,7 @@
 @media (min-width: 721px) {
   .site-header .share-top { order: 1; }
   .has-share .site-nav { margin-left: auto; }
-  .has-share .site-nav:has(> :nth-child(10)) { gap: 12px; }
+  .has-share .site-nav:has(> :nth-child(10)) { gap: 11px; }
 }
 /* 平板：一整排選單加分享放不下，收成跟手機一樣的「選單」鍵（is-compact 由 share-panel.js 看寬度加） */
 .has-share.is-compact .nav-toggle { display: inline-flex; align-items: center; order: 2; }
