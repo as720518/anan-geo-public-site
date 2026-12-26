@@ -161,13 +161,13 @@
           <div class="legal-bilingual-grid">
             <div class="legal-lang-pane" lang="zh-Hant">
               <span class="legal-lang-tag is-zh">繁體中文</span>
-              <p>我們僅收集提供「官網與 Threads 同步發布」及「公開網站初檢報告寄送」所必需的最小限度資料：</p>
+              <p>我們僅收集提供「官網與 Threads 同步發布」及「網站分數報告寄送」所必需的最小限度資料：</p>
               <ul class="check-list">
                 <li><strong>Threads 授權資料（僅於店家本人主動點擊授權時取得）</strong>：當店家老闆主動點擊授權連結並於 Meta 官方授權視窗同意後，我們透過 <code>threads_basic</code> 取得您的 <strong>Threads 用戶編號（Threads User ID）</strong> 與基本公開帳號識別資訊，並透過 <code>threads_content_publish</code> 取得代為發布貼文之授權權杖（Access Token）。</li>
                 <li><strong>Threads 公開串與留言（店家授權後才有）</strong>：用店家設定的關鍵字搜到的公開串，以及店家自己貼文底下的留言。內容與保存期限見<a href="#threads">「Threads 串接」</a>。</li>
                 <li><strong>LINE 官方帳號傳入之待發圖文與店家設定</strong>：店家本人主動於 LINE 聊天室傳送的待發布文案、活動海報或商品圖片、店名、公開官網網址與品牌色票設定，以及用於識別該店家身分的 LINE 用戶識別碼（LINE User ID）。</li>
                 <li data-item="voice-photo"><strong>老闆小秘書的語音與照片</strong>：您傳給小秘書的語音、照片，只在處理當下暫存在記憶體，轉成文字後就丟，不存音檔、不存圖片；只有您自己按「存憑證」，那張照片才會存進只有您能看的私有空間，傳「刪除全部資料」會一起刪掉。轉出來的文字會留在那則記事裡，記事刪掉就一起刪。名單外的客人傳的語音不轉文字。</li>
-                <li><strong>官網初檢與自願留存信箱</strong>：訪客使用首頁免費公開頁檢測並主動勾選同意後所填寫的公開官網網址與接收報告用電子信箱，以及選填的店名（只用在寄給您的信件，不寫入名單資料庫）。</li>
+                <li><strong>免費看網站分數與自願留存信箱</strong>：訪客使用首頁免費公開頁檢測並主動勾選同意後所填寫的公開官網網址與接收報告用電子信箱，以及選填的店名（只用在寄給您的信件，不寫入名單資料庫）。</li>
                 <li><strong>線上付款核對碼</strong>：卡號只在綠界頁面輸入。付款完成後，綠界回傳的卡號前六碼與末四碼只用來算一個加密雜湊，存在付款單與我們的靈感點帳本，供推薦獎勵核對付款人；我們不存卡號，也不存這幾碼數字。</li>
                 <li><strong>明確不收集之資料</strong>：我們絕不讀取您的 Threads 私人訊息、不抓取未授權追蹤者名單、不收集完整支付卡號，也不向任何第三方資料仲介購買個資。</li>
               </ul>
@@ -204,7 +204,7 @@
                 <li><strong>人工確認後才同步發文</strong>：店家在 LINE 傳送素材後，系統會先產生預覽卡片；只有在店家本人親自點擊「確認上架」按鈕（每日內容的按鈕叫「發布」）後，系統才會呼叫 Threads 官方 API 與店家官網端點，將該筆貼文同步發布至店家自己的官網與 Threads 帳號。</li>
                 <li><strong>多租戶帳號識別與防誤發</strong>：利用 LINE User ID 與 Threads User ID 核對租戶歸屬，確保每位老闆的草稿與權杖完全隔離，絕不跨店混用。</li>
                 <li><strong>撤銷與刪除回呼處理</strong>：於 Meta 觸發取消授權或資料刪除通知時，即時比對 Threads User ID 並自動清除對應權杖。</li>
-                <li><strong>報告寄送與客服支援</strong>：依訪客同意寄出初檢報告，或於店家聯繫官方 LINE 時協助排除設定問題。</li>
+                <li><strong>報告寄送與客服支援</strong>：依訪客同意寄出網站分數報告，或於店家聯繫官方 LINE 時協助排除設定問題。</li>
               </ul>
             </div>
             <div class="legal-lang-pane" lang="en">

@@ -16,7 +16,7 @@ export const REF_CODE_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;
 
 // 公開站主要頁面（每一項都實際存在於 sitemap.xml）
 export const PUBLIC_SHARE_PAGES = [
-  { id: "home", name: "首頁", desc: "認識阿男 GEO 實戰工坊，內有 10 秒免費檢測", path: "/" },
+  { id: "home", name: "首頁", desc: "認識阿男 GEO 實戰工坊，內有免費看網站分數", path: "/" },
   { id: "course", name: "實戰微課", desc: "台灣老闆 5 堂實戰微課", path: "/guides/store-owner-lesson-1/" },
   { id: "line-assistant", name: "LINE 發文幫手", desc: "LINE 發文幫手 3 分鐘教學", path: "/guides/line-assistant-guide/" },
   { id: "guide-why", name: "實戰教學", desc: "一篇看懂為什麼網路搜尋找不到你的店", path: "/guides/why-ai-misses-your-site/" },

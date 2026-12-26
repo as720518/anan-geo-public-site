@@ -130,7 +130,7 @@ test("fx1-4 換字後語句仍通順、網址與英數字不受影響", async ()
 
 test("fx1-5 店名與網址是客人自己的資料，原樣保留（不替客人改名）", async () => {
   const { report } = await send({ shop_name: "AI 咖啡", report: { ...EVIDENCE_REPORT, target_url: "https://warm.example.com/AI/" } });
-  assert.equal(report.subject, "你申請的〈AI 咖啡〉GEO 初檢報告");
+  assert.equal(report.subject, "你申請的〈AI 咖啡〉免費看網站分數報告");
   assert.ok(report.text.includes("檢查網址：https://warm.example.com/AI/"));
   const url = new URL(/href="([^"]*\?report=[^"]*)"/.exec(report.html)[1].replace(/&amp;/g, "&"));
   assert.equal(url.searchParams.get("report"), "https://warm.example.com/AI/");
@@ -163,7 +163,7 @@ test("fx1-6 重新整理後仍記得「信已寄出」與提醒文字；信沒�
 
 test("fx1-7 隱私頁中英文都寫到選填店名", () => {
   const page = readFileSync(path.join(ROOT, "privacy/index.html"), "utf8");
-  assert.match(page, /官網初檢與自願留存信箱<\/strong>：[^<]*選填[^<]*店名/);
+  assert.match(page, /免費看網站分數與自願留存信箱<\/strong>：[^<]*選填[^<]*店名/);
   assert.match(page, /Website Check Reports<\/strong>:[^<]*optional store name/);
 });
 

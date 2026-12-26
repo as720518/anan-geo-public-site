@@ -1,6 +1,6 @@
 /**
  * Cloudflare Pages Function: GET /api/check?url=<target>
- * 阿男 GEO 實戰工坊 — 10 秒免費基礎 GEO 初檢（純標準 Web API、零外部依賴）
+ * 阿男 GEO 實戰工坊 — 免費看網站分數（純標準 Web API、零外部依賴）
  *
  * 實測三項基礎指標（絕不捏造數字，抓不到明確標示「無法讀取／未設置」）：
  * 1. AI 爬蟲放行（/robots.txt）
@@ -35,7 +35,7 @@ const SEARCH_BOTS = [
 const TRAINING_BOTS = ["GPTBot", "ClaudeBot"];
 
 const DISCLAIMER_TEXT =
-  "本工具僅為基礎公開頁初檢（即時檢查 robots.txt、llms.txt 與首頁 HTML／JSON-LD），不含 20 題跨平台 AI 實測、站外舊快照追查與 WAF 深度掃描；分數亦不代表 AI 必然點名或排名。";
+  "這是免費的網站分數，只看公開頁（即時檢查 robots.txt、llms.txt 與首頁 HTML／JSON-LD），不含 20 題跨平台 AI 實測、站外舊快照追查與 WAF 深度掃描；分數亦不代表 AI 必然點名或排名。";
 
 const BLOCKED_HOST_EXACT = new Set([
   "localhost",
@@ -1317,7 +1317,7 @@ export async function runGeoBasicCheck(targetUrlObj, fetchFn = globalThis.fetch)
     next_step: {
       line_id: "@954pwtpz",
       line_url: "https://line.me/R/ti/p/@954pwtpz",
-      label: "加 LINE @954pwtpz 預約完整 20 題與 9 維度健檢",
+      label: "加 LINE @954pwtpz 預約 GEO 健檢（完整 20 題與 9 維度）",
     },
   };
 }

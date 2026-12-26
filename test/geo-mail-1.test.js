@@ -1,4 +1,4 @@
-// geo-mail-1：GEO 初檢報告信不要被 Gmail 分到「促銷內容」（交易信長相）
+// geo-mail-1：免費看網站分數報告信不要被 Gmail 分到「促銷內容」（交易信長相）
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -80,13 +80,15 @@ async function send({ body = {}, env = {}, mailOk = true } = {}) {
   };
 }
 const PK = { competitor_url: RIVAL.target_url, competitor_score: 80, competitor_report: RIVAL };
+// 「免費看網站分數」是服務名稱（總經理 2026-12-27 定），其他地方仍不准出現「免費」
+const withoutName = (s) => s.replaceAll("免費看網站分數", "");
 const countLinks = (html) => (html.match(/<a\b/gi) || []).length;
 
-test("gm1-1 寄件人：四種信都是「阿男｜GEO 初檢」<report@cccnan.art>，沒有 noreply、沒有 reply-to", async () => {
+test("gm1-1 寄件人：四種信都是「阿男｜免費看網站分數」<report@cccnan.art>，沒有 noreply、沒有 reply-to", async () => {
   const r = await send();
   assert.equal(r.mails.length, 4);
   for (const m of r.mails) {
-    assert.equal(m.from, "阿男｜GEO 初檢 <report@cccnan.art>");
+    assert.equal(m.from, "阿男｜免費看網站分數 <report@cccnan.art>");
     assert.ok(!/no-?reply/i.test(m.from));
     assert.ok(!("reply_to" in m) && !("replyTo" in m) && !("headers" in m));
   }
@@ -99,13 +101,13 @@ test("gm1-2 寄件人仍可被 RESEND_FROM 覆蓋，信尾的聯絡人提醒跟�
   assert.ok(r.report.html.includes("把 hello@cccnan.art 加入聯絡人"));
 });
 
-test("gm1-3 主旨：報告信「你申請的〈店名〉GEO 初檢報告」；四種信都沒有【】、工坊、折抵等行銷字", async () => {
+test("gm1-3 主旨：報告信「你申請的〈店名〉免費看網站分數報告」；四種信都沒有【】、工坊、折抵等行銷字", async () => {
   for (const body of [{}, PK]) {
     const r = await send({ body });
-    assert.equal(r.report.subject, `你申請的〈${SHOP}〉GEO 初檢報告`);
+    assert.equal(r.report.subject, `你申請的〈${SHOP}〉免費看網站分數報告`);
     for (const m of r.mails) {
       assert.ok(!/[【】]/.test(m.subject), m.subject);
-      assert.ok(!/工坊|優惠|折扣|折抵|限時|免費|專屬|NT\$|100%/.test(m.subject), m.subject);
+      assert.ok(!/工坊|優惠|折扣|折抵|限時|免費|專屬|NT\$|100%/.test(withoutName(m.subject)), m.subject);
     }
     assert.ok(r.day3.subject.includes(`〈${SHOP}〉`), r.day3.subject);
     assert.ok(r.day7.subject.includes(`〈${SHOP}〉`), r.day7.subject);
@@ -115,7 +117,7 @@ test("gm1-3 主旨：報告信「你申請的〈店名〉GEO 初檢報告」；�
 test("gm1-4 沒填店名時用網址代替；店名塞網址、電話、換行、行銷字一律不會進主旨", async () => {
   for (const shop_name of [undefined, "", "   ", 123, "點我 https://evil.test", "領獎 evil.test/a", "ｅｖｉｌ．ｔｅｓｔ", "打 0912345678", "限時優惠大放送"]) {
     const r = await send({ body: { shop_name } });
-    assert.equal(r.report.subject, "你申請的〈warm.example.com〉GEO 初檢報告", String(shop_name));
+    assert.equal(r.report.subject, "你申請的〈warm.example.com〉免費看網站分數報告", String(shop_name));
   }
   const bad = await send({ body: { shop_name: "【暖光】\r\nBcc: x‮<b>店〉" } });
   assert.ok(!/[\r\n‮【】<>]/.test(bad.report.subject), bad.report.subject);
@@ -129,18 +131,18 @@ test("gm1-5 報告信 html：開頭交代是客人申請的；連結 ≤3、主�
     const { report } = await send({ body });
     const html = report.html;
     const bodyText = html.replace(/<head[\s\S]*?<\/head>/i, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    assert.ok(bodyText.startsWith("你好，這是你剛剛在 anangeo.com 申請的初檢報告"), bodyText.slice(0, 60));
+    assert.ok(bodyText.startsWith("你好，這是你剛剛在 anangeo.com 申請的免費看網站分數報告"), bodyText.slice(0, 60));
     assert.ok(countLinks(html) >= 1 && countLinks(html) <= 3, `連結數 ${countLinks(html)}`);
     assert.equal((html.match(/看完整報告<\/a>/g) || []).length, 1);
     assert.ok(!/<img\b|<button\b/i.test(html));
     assert.ok(!/background|border-radius|display:\s*inline-block/i.test(html), "不可有色塊或按鈕樣式");
-    assert.ok(!/優惠|折扣|折抵|限時|免費|贈送|[【】]/.test(html + report.text));
+    assert.ok(!/優惠|折扣|折抵|限時|免費|贈送|[【】]/.test(withoutName(html + report.text)));
   }
 });
 
 test("gm1-6 報告信 html 與純文字版內容都完整（分數、三項檢查、建議、成交力、發文題目、對手比較）", async () => {
   const { report } = await send({ body: PK });
-  assert.ok(typeof report.text === "string" && report.text.startsWith("你好，這是你剛剛在 anangeo.com 申請的初檢報告"));
+  assert.ok(typeof report.text === "string" && report.text.startsWith("你好，這是你剛剛在 anangeo.com 申請的免費看網站分數報告"));
   for (const part of [
     SHOP, "2026-11-29 09:00（台灣時間）", "62 / 100", "80 / 100", "warm.example.com", "rival.example.net", "落後對手 18 分",
     "30 / 35", "檢查重點甲", "檢查重點乙", "檢查重點丙", "對手爬蟲重點", "對手索引重點", "對手首頁重點",

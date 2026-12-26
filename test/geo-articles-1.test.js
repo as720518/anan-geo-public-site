@@ -209,7 +209,7 @@ test("每篇文章有自己的頁面：canonical、OG、Article JSON-LD、麵包
       assert.equal(crumbs.itemListElement[2].item, url);
       assert.match(html, /class="breadcrumb"/);
       assert.match(html, /href="\/#faq3-[a-z-]+-title"[^>]*>[^<]*三題快答/);
-      assert.match(html, /href="\/#live-check"[^>]*>[^<]*免費健檢/);
+      assert.match(html, /href="\/#live-check"[^>]*>[^<]*免費看網站分數/);
       assert.ok(html.includes("第二段：怎麼做。"), "內文要完整顯示");
     }
     // 舊 relay id 網址、標題改過的 slug → 301 到正確網址

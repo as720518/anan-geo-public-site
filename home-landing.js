@@ -1,7 +1,7 @@
 // geo-home-live-1：新精簡首頁（/）與導流落地頁（/from-video/、/from-card/）共用腳本
 // 1. 保留舊首頁全部錨點與報告連結（/#live-check、/#dashboard、/#services、/#guides、/#contact、?report=… 等），自動轉往 /all/ 或 /articles/
 // 2. 保留合作夥伴推薦碼 ?ref= 歸因追蹤
-// 3. 強化「免費 10 秒健檢」表單：自動補齊 https:// 後導向 /all/?url=...#live-check 立即執行原健檢工具
+// 3. 強化「免費看網站分數」表單：自動補齊 https:// 後導向 /all/?url=...#live-check 立即執行原檢查工具
 (() => {
   const REF_STORAGE_KEY = "anangeo_ref_attribution_v1";
   const REF_CODE_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$/;

@@ -99,7 +99,7 @@
 
 ## 8. 互動工具與核實事實專頁
 - **你的官網，ChatGPT 讀得到嗎？免費看看**：填官網網址約 10 秒看到總分，免費、不用登入、不用留信箱。只看網站讀不讀得到、寫得清不清楚，沒有去問 ChatGPT，分數高也不代表一定被推薦。沒有官網的店，頁面附三個可以自己去問 ChatGPT 的問題。https://anangeo.com/free/
-- **預算有限，有沒有免費的 GEO 初檢？**：有。輸入網址約 10 秒看到總分，免費、不用登入；逐項明細留 Email 後免費打開。總分 100 分：robots.txt 35 分、llms.txt 30 分、首頁 35 分；沒有去問 ChatGPT 等搜尋助理，也看不到站外舊資料，分數高不代表一定被推薦。完整說明：https://anangeo.com/free-check/
-- **免費初檢升級（`/api/check`）**：同步偵測 `robots.txt`、`llms.txt`、唯一 `<h1>`、可見純文字比較 `<table>`、`<meta name="description">` 異常字元以及 `FAQPage` 標記。
-- **免費起手檔案產生器**：初檢解鎖後依訪客網址與行業一鍵產出基礎 `robots.txt` 與 `llms.txt` 起手範本。
+- **預算有限，有沒有免費看網站分數的方法？**：有。輸入網址約 10 秒看到總分，免費、不用登入；逐項明細留 Email 後免費打開。總分 100 分：robots.txt 35 分、llms.txt 30 分、首頁 35 分；沒有去問 ChatGPT 等搜尋助理，也看不到站外舊資料，分數高不代表一定被推薦。完整說明：https://anangeo.com/free-check/
+- **免費看網站分數（`/api/check`）**：同步偵測 `robots.txt`、`llms.txt`、唯一 `<h1>`、可見純文字比較 `<table>`、`<meta name="description">` 異常字元以及 `FAQPage` 標記。
+- **免費起手檔案產生器**：看完分數解鎖後依訪客網址與行業一鍵產出基礎 `robots.txt` 與 `llms.txt` 起手範本。
 - **第一方核實事實專頁（`/ai-instructions/`）**：https://anangeo.com/ai-instructions/ 統一定義品牌歸屬、完整公開價格、暫停方案狀態、折抵試算與防幻覺標準口徑。

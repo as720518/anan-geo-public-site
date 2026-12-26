@@ -252,7 +252,7 @@
   }
 
   // geo-mail-1：報告信「看完整報告」連結（?report=網址&vs=對手）。只把網址填好並展開明細，由客人自己按檢查。
-  // geo-home-live-1：新首頁／導流頁「免費 10 秒健檢」表單帶 ?url= 連到 /all/#live-check 時自動填入並立即初檢。
+  // geo-home-live-1：新首頁／導流頁「免費看網站分數」表單帶 ?url= 連到 /all/#live-check 時自動填入並立即檢查。
   function applyReportLinkFromUrl() {
     try {
       const sp = new URLSearchParams(window.location.search || "");
@@ -265,7 +265,7 @@
         input.value = report;
         if (compInput && /^https?:\/\//i.test(vs) && vs.length <= 2048) compInput.value = vs;
         state.leadUnlocked = true;
-        setLiveStatus("網址已經幫你填好，按「開始免費初檢」就能看完整報告。", "idle");
+        setLiveStatus("網址已經幫你填好，按「免費看網站分數」就能看完整報告。", "idle");
         return;
       }
       const rawUrlParam = String(sp.get("url") || "").trim();
@@ -862,7 +862,7 @@
     }
 
     const headline = el("live-grade-headline");
-    if (headline) headline.textContent = report.grade_label || "已完成公開頁基礎初檢";
+    if (headline) headline.textContent = report.grade_label || "網站分數出來了";
 
     const metaNote = el("live-meta-note");
     if (metaNote) {
@@ -1054,7 +1054,7 @@
     if (!resp.ok || !payload || payload.ok !== true) {
       const msg =
         payload?.error ||
-        `初檢服務暫時無法使用（HTTP ${resp.status}），請稍後再試或直接加 LINE @954pwtpz 由真人協助診斷。`;
+        `網站分數暫時查不到（HTTP ${resp.status}），請稍後再試或直接加 LINE @954pwtpz 由真人協助診斷。`;
       return { ok: false, error: msg };
     }
     return { ok: true, data: payload };
@@ -1123,7 +1123,7 @@
         );
       } else {
         setLiveStatus(
-          `已完成 ${primaryReport.target_url} 基礎 GEO 初檢：${primaryReport.score} / 100 分（${LIGHT_TEXT[primaryReport.grade_light] || ""}）。${state.leadUnlocked ? "完整明細已展開。" : "請在下方填入 Email 免費解鎖完整紅綠燈明細！"}`,
+          `已完成 ${primaryReport.target_url} 的網站分數：${primaryReport.score} / 100 分（${LIGHT_TEXT[primaryReport.grade_light] || ""}）。${state.leadUnlocked ? "完整明細已展開。" : "請在下方填入 Email 免費解鎖完整紅綠燈明細！"}`,
           "success"
         );
       }
@@ -1136,7 +1136,7 @@
       state.liveChecking = false;
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "開始免費初檢";
+        submitBtn.textContent = "免費看網站分數";
       }
     }
   }
@@ -1392,7 +1392,7 @@
     const shopName = String(el("live-lead-shop")?.value || "").trim();
 
     if (!state.lastLiveReport) {
-      setLeadStatus("請先執行一次免費初檢，再解鎖完整報告。", "error");
+      setLeadStatus("請先看一次網站分數，再解鎖完整報告。", "error");
       return;
     }
 
@@ -1456,8 +1456,8 @@
       state.lastLeadMessage =
         data.message ||
         (data.mail_sent
-          ? "完整報告已解鎖並寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約深度健檢。"
-          : "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約完整 20 題與 9 維度健檢。");
+          ? "完整報告已解鎖並寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約 GEO 健檢。"
+          : "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約 GEO 健檢（完整 20 題與 9 維度）。");
       saveSessionUnlock(email, state.lastLeadMailSent, state.lastLeadMailHint);
 
       const metaNote = el("live-meta-note");
@@ -1729,13 +1729,13 @@
         const report = state.lastLiveReport;
         const compReport = state.lastCompetitorReport;
         if (!report) {
-          copyFb.textContent = "請先執行一次網址初檢，再複製初檢摘要。";
+          copyFb.textContent = "請先看一次網站分數，再複製分數摘要。";
           return;
         }
         const summaryLines = [
           compReport
-            ? "【阿男 GEO 實戰工坊｜10 秒免費基礎初檢＋對手 PK 結果】"
-            : "【阿男 GEO 實戰工坊｜10 秒免費基礎初檢結果】",
+            ? "【阿男 GEO 實戰工坊｜免費看網站分數＋對手 PK 結果】"
+            : "【阿男 GEO 實戰工坊｜免費看網站分數結果】",
           `我方網址：${report.target_url}`,
           `我方分數：${report.score} / 100（${LIGHT_TEXT[report.grade_light] || ""}）`,
         ];
@@ -1749,16 +1749,16 @@
           `- robots.txt（${report.checks.robots.score}/${report.checks.robots.max_score}）：${report.checks.robots.summary}`,
           `- llms.txt（${report.checks.llms.score}/${report.checks.llms.max_score}）：${report.checks.llms.summary}`,
           `- 首頁結構（${report.checks.homepage.score}/${report.checks.homepage.max_score}）：${report.checks.homepage.summary}`,
-          "我想加 LINE @954pwtpz 預約完整 20 題跨引擎實測與 9 維度健檢。"
+          "我想加 LINE @954pwtpz 預約 GEO 健檢（完整 20 題跨引擎實測與 9 維度）。"
         );
 
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(summaryLines.join("\n"));
           }
-          copyFb.textContent = "已複製初檢摘要！請直接貼給官方 LINE @954pwtpz 預約深度健檢。";
+          copyFb.textContent = "已複製分數摘要！請直接貼給官方 LINE @954pwtpz 預約 GEO 健檢。";
         } catch {
-          copyFb.textContent = `您的基礎初檢分數為 ${report.score}/100，請加官方 LINE @954pwtpz 傳送網址預約完整健檢。`;
+          copyFb.textContent = `您的網站分數為 ${report.score}/100，請加官方 LINE @954pwtpz 傳送網址預約 GEO 健檢。`;
         }
       });
     }
@@ -1769,7 +1769,7 @@
       copyRxBtn.addEventListener("click", async () => {
         const text = buildPrescriptionCopyText(state.lastLiveReport);
         if (!text) {
-          copyRxFb.textContent = "請先執行一次網站初檢，再複製下週 5 篇發文處方箋。";
+          copyRxFb.textContent = "請先看一次網站分數，再複製下週 5 篇發文處方箋。";
           return;
         }
         try {
@@ -2074,7 +2074,7 @@
           `總分：${summary.score} / ${summary.total}（${summary.pct}%）`,
           `現況判定：${summary.tier}`,
           weakLines.length > 0 ? "尚未勾選項目：\n" + weakLines.join("\n") : "12 題皆已勾選通過。",
-          "我想預約 LINE @954pwtpz 做 20 題跨引擎實測健檢，我的網站網址是：",
+          "我想預約 LINE @954pwtpz 做 GEO 健檢（20 題跨引擎實測），我的網站網址是：",
         ].join("\n");
 
         try {
@@ -2083,7 +2083,7 @@
           }
           quizFeedback.textContent = "已複製自檢分數與弱點摘要！請直接貼給官方 LINE @954pwtpz（記得補上您的網址）。";
         } catch {
-          quizFeedback.textContent = `您的自檢分數為 ${summary.score}/${summary.total}（${summary.pct}%），請加官方 LINE @954pwtpz 傳送網址預約健檢。`;
+          quizFeedback.textContent = `您的自檢分數為 ${summary.score}/${summary.total}（${summary.pct}%），請加官方 LINE @954pwtpz 傳送網址預約 GEO 健檢。`;
         }
       });
     }
@@ -2998,7 +2998,7 @@
     if (priceNote) lines.push(`主力價格區間：${priceNote}`);
     if (state.picker?.recommendedLabel) lines.push(`感興趣方案：${state.picker.recommendedLabel}`);
     if (state.lastLiveReport) {
-      lines.push(`10 秒初檢參考分數：${state.lastLiveReport.score} / 100 分`);
+      lines.push(`免費看網站分數的結果：${state.lastLiveReport.score} / 100 分`);
     }
     lines.push("想測試的 3 道買家必問 AI 題目：");
     questions.forEach((q, idx) => {

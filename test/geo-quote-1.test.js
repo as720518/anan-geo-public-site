@@ -135,7 +135,9 @@ test("Q7 價格數字與改前完全相同（每個檔、每個 NT$ 依序比對
   assert.equal(files.length, 8);
   for (const f of files) {
     assert.ok(existsSync(resolve(GEO_ROOT, f)), `${f} 要存在`);
-    assert.deepEqual(diffPrices(BEFORE.prices[f], extractPrices(read(f))), [], `${f} 價格數字被動到`);
+    // geo-compare-1：首頁新增的對照區另由 geo-compare-1 CP-2 對付款程式核對；這裡只拿掉那一塊，原有價格照樣依序逐一比對
+    const html = f === "index.html" ? read(f).replace(/<section class="act" id="compare"[\s\S]*?<\/section>/, "") : read(f);
+    assert.deepEqual(diffPrices(BEFORE.prices[f], extractPrices(html)), [], `${f} 價格數字被動到`);
   }
 });
 

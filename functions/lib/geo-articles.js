@@ -416,7 +416,7 @@ const HEADER_HTML = `  <a class="skip-link" href="#main">跳到主要內容</a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
 
       <nav class="site-nav" id="site-nav" aria-label="主要導覽">
-        <a href="/#live-check">10 秒免費初檢</a>
+        <a href="/#live-check">免費看網站分數</a>
         <a href="/articles/">實戰文章</a>
         <a href="/#guides">實戰教學</a>
         <a href="/enterprise/">企業專頁</a>
@@ -736,14 +736,14 @@ ${renderProse(article.summary)}
 
 ${AUTHOR_BOX_HTML}
 
-      <aside class="article-next" aria-label="相關方案與免費健檢">
+      <aside class="article-next" aria-label="相關方案與免費看網站分數">
         <h2>想知道哪個方案適合你？先看三題快答</h2>
         <ul class="article-faq3-links">
 ${plans.map((p, i) => `          <li><a class="article-faq3-link${i === 0 ? " is-primary" : ""}" href="${p.href}">${escapeHtml(p.label)} →</a>${i === 0 ? '<span class="article-faq3-hint">跟這篇最相關</span>' : ""}</li>`).join("\n")}
         </ul>
         <div class="article-cta">
           <p>不確定 AI 讀不讀得懂你的網站？輸入網址，10 秒看結果，不用留資料。</p>
-          <a class="btn btn-primary article-cta-btn" href="/#live-check">免費健檢 →</a>
+          <a class="btn btn-primary article-cta-btn" href="/#live-check">免費看網站分數 →</a>
         </div>
       </aside>
 
@@ -877,7 +877,7 @@ ${
       ${renderPagination(categoryKey, page, totalPages)}
       <div class="article-cta articles-list-cta">
         <p>想知道 AI 讀不讀得懂你的網站？輸入網址，10 秒看結果。</p>
-        <a class="btn btn-primary" href="/#live-check">免費健檢 →</a>
+        <a class="btn btn-primary" href="/#live-check">免費看網站分數 →</a>
       </div>
     </div>`;
 

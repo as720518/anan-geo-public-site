@@ -580,7 +580,7 @@ export default {
       });
     }
 
-    // 2. API 端點：即時基礎初檢、名單解鎖與雲端手機後台（含 /api/admin/search-competitors）
+    // 2. API 端點：免費看網站分數、名單解鎖與雲端手機後台（含 /api/admin/search-competitors）
     // help-entry-geo-1：小幫手站內代理（只轉 product=geo，前端同源、付款頁 CSP 也放行）
     if (url.pathname === "/api/help/ask" || url.pathname === "/api/help/feedback") {
       return handleHelpProxy({ request, env, pathname: url.pathname });
