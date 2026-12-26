@@ -81,12 +81,11 @@
 
   /* ---------------- 我的連結 ---------------- */
 
-  let known = null; // 查到自己的碼就留著（只放記憶體）；沒登入或查失敗，下次打開再查
-  let asking = null;
+  let asking = null; // 只共用「正在問」的那一次；問完就丟，不留碼（別的分頁可能已經登出或換人）
 
-  function lookup() {
-    if (known) return Promise.resolve(known);
-    if (asking) return asking;
+  /** fresh：剛從別的分頁回來，連正在問的那一次也不算數，重新問。 */
+  function lookup(fresh) {
+    if (asking && !fresh) return asking;
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;
     let timer = 0;
     const timeout = new Promise((resolve) => {
@@ -96,7 +95,7 @@
       }, LOOKUP_TIMEOUT_MS);
     });
     const ask = Promise.resolve()
-      .then(() => fetch("/api/wallet/share", { credentials: "same-origin", ...(ctrl ? { signal: ctrl.signal } : {}) }))
+      .then(() => fetch("/api/wallet/share", { credentials: "same-origin", cache: "no-store", ...(ctrl ? { signal: ctrl.signal } : {}) }))
       .then((resp) => (resp.ok ? resp.json() : null))
       .then((data) => {
         if (!data || data.ok !== true) return { state: "failed", ref: "" };
@@ -105,19 +104,19 @@
         return ref ? { state: "mine", ref } : { state: "pending", ref: "" };
       })
       .catch(() => ({ state: "failed", ref: "" }));
-    asking = Promise.race([ask, timeout]).then((res) => {
+    const mine = Promise.race([ask, timeout]).then((res) => {
       clearTimeout(timer);
-      asking = null;
-      if (res.state === "mine") known = res;
+      if (asking === mine) asking = null;
       return res;
     });
-    return asking;
+    asking = mine;
+    return mine;
   }
 
   /** 給別頁重用：{ url, ref, state }。查不到碼一樣會給乾淨連結。 */
-  function getLink() {
+  function getLink(fresh) {
     const base = cleanPageUrl(window.location.href);
-    return lookup().then((res) => ({ url: withRef(base, res.ref), ref: res.ref, state: res.state }));
+    return lookup(fresh === true).then((res) => ({ url: withRef(base, res.ref), ref: res.ref, state: res.state }));
   }
 
   /* ---------------- 畫面小工具 ---------------- */
@@ -190,6 +189,8 @@
 
   /* ---------------- 連結＋按鈕（面板與文末共用） ---------------- */
 
+  const boxes = []; // 這一頁的面板與文末；要更新就一起更新，不會一個新一個舊
+
   function createLinkBox() {
     const root = el("div", "share-box");
     const label = el("p", "share-label", "這一頁的連結");
@@ -212,6 +213,24 @@
 
     let current = "";
     let copyTimer = 0;
+    let turn = 0; // 只收最後一次問到的結果
+
+    /** 收掉舊連結：還沒問到現在是誰之前，看不到也複製不到上一個人的碼。 */
+    function wipe() {
+      link.style.minHeight = link.offsetHeight ? `${link.offsetHeight}px` : ""; // 高度先留著，面板不會跳一下
+      current = "";
+      link.replaceChildren();
+      resetCopy();
+      setBusy(true);
+    }
+
+    function resetCopy() {
+      clearTimeout(copyTimer);
+      copyBtn.classList.remove("is-done");
+      const text = copyBtn.querySelector(".share-action-label");
+      text.textContent = "複製連結";
+      copyBtn.replaceChildren(icon("copy"), text);
+    }
 
     function setBusy(busy) {
       root.classList.toggle("is-loading", busy);
@@ -223,6 +242,7 @@
 
     function show(res) {
       current = res.url;
+      link.style.minHeight = "";
       label.textContent = res.ref ? "你的推薦連結" : "這一頁的連結";
       const cut = res.ref ? res.url.indexOf("?ref=") : res.url.length;
       link.replaceChildren(el("span", "", readableUrl(res.url.slice(0, cut))));
@@ -256,31 +276,61 @@
     });
 
     copyBtn.addEventListener("click", async () => {
+      const asked = turn;
       const ok = await copyText(current);
+      if (asked !== turn) return; // 複製途中連結換過了，不顯示舊的「已複製」
       const text = copyBtn.querySelector(".share-action-label");
       clearTimeout(copyTimer);
       copyBtn.classList.toggle("is-done", ok);
       copyBtn.replaceChildren(icon(ok ? "done" : "copy"), text);
       text.textContent = ok ? "已複製，去貼給朋友" : "請長按上面的連結複製";
       if (!ok) selectLink();
-      copyTimer = setTimeout(() => {
-        copyBtn.classList.remove("is-done");
-        copyBtn.replaceChildren(icon("copy"), text);
-        text.textContent = "複製連結";
-      }, 2600);
+      copyTimer = setTimeout(resetCopy, 2600);
     });
 
     moreBtn?.addEventListener("click", () => {
       navigator.share({ title: pageInfo().title, url: current }).catch(() => {}); // 使用者自己取消也會走到這裡
     });
 
-    return {
+    const box = {
       root,
-      load() {
-        setBusy(true);
-        return getLink().then(show);
+      used: false, // 問過一次才需要跟著更新
+      wipe,
+      load(fresh) {
+        const mine = (turn += 1);
+        box.used = true;
+        wipe();
+        return getLink(fresh).then((res) => {
+          if (mine === turn) show(res);
+        });
       },
     };
+    setBusy(true);
+    boxes.push(box);
+    return box;
+  }
+
+  /** 看得到的連結一起重問；fresh 只給第一個，後面的共用同一次。 */
+  function refreshBoxes(fresh) {
+    boxes.filter((box) => box.used).forEach((box, i) => box.load(fresh && i === 0));
+  }
+
+  /** 離開過這個分頁（可能去錢包登出或換人）再回來：連結重問一次。 */
+  function watchReturn() {
+    let away = false;
+    const leave = () => {
+      away = true;
+    };
+    const back = () => {
+      if (!away) return;
+      away = false;
+      refreshBoxes(true);
+    };
+    document.addEventListener("visibilitychange", () => (document.visibilityState === "hidden" ? leave : back)());
+    window.addEventListener("blur", leave);
+    window.addEventListener("focus", back);
+    window.addEventListener("pagehide", leave);
+    window.addEventListener("pageshow", back);
   }
 
   /* ---------------- 面板 ---------------- */
@@ -337,8 +387,9 @@
       dialog.style.setProperty("--share-right", `${Math.max(16, Math.round(document.documentElement.clientWidth - rect.right))}px`);
     }
     document.documentElement.classList.add("share-lock");
+    box.used = true;
+    refreshBoxes(false); // 文末那一塊也一起更新
     dialog.showModal();
-    box.load();
   }
 
   /* ---------------- 放到頁面上 ---------------- */
@@ -375,7 +426,6 @@
       box.load();
       return;
     }
-    box.root.classList.add("is-loading");
     const seen = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
@@ -405,6 +455,7 @@
     await loadStyle();
     mountTopButton();
     document.querySelectorAll("[data-share-end]").forEach(mountEndBlock);
+    watchReturn();
   }
 
   window.AnanShare = Object.freeze({ cleanPageUrl, withRef, lineShareUrl, normalizeRef, isPrivatePath, getLink, copyText, open: openPanel });

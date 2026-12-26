@@ -102,6 +102,25 @@ test("PS-3 查碼失敗（斷線、500、壞資料、逾時）仍給乾淨連結
   }
 });
 
+test("PS-10 同一頁開著：登出或換人後，每次都查當下是誰，不沿用前一個人的碼", async () => {
+  let now = mine;
+  const { api, log } = loadPanel(`${ORIGIN}/faq/`, { fetch: (p) => now(p) });
+  const link = async () => ({ ...(await api.getLink()) });
+  assert.equal((await link()).url, `${ORIGIN}/faq/?ref=ANMINE22`);
+  now = guest;
+  assert.deepEqual(await link(), { url: `${ORIGIN}/faq/`, ref: "", state: "guest" }, "登出後不可再帶碼");
+  now = json({ ok: true, logged_in: true, ready: true, ref_code: "ANOTHER2" });
+  assert.equal((await link()).url, `${ORIGIN}/faq/?ref=ANOTHER2`, "換人後帶新的人的碼");
+  now = async () => { throw new TypeError("network"); };
+  assert.equal((await link()).url, `${ORIGIN}/faq/`, "查不到就給乾淨連結，不拿舊碼頂替");
+
+  now = mine;
+  const before = log.gets.length;
+  const both = await Promise.all([api.getLink(), api.getLink()]);
+  assert.equal(log.gets.length, before + 1, "同時間只問一次");
+  assert.deepEqual(both.map((r) => r.ref), ["ANMINE22", "ANMINE22"]);
+});
+
 test("PS-4 記推薦碼：規則同 home-landing.js，存進 pay.js 會讀的鍵；不合格的碼不蓋掉原本的", () => {
   assert.match(read("pay/pay.js"), /REF_STORAGE_KEY = "anangeo_ref_code_v1"/);
   const ok = loadPanel(`${ORIGIN}/guides/line-how-to-post/?ref=anfriend`, { fetch: guest });
@@ -297,25 +316,35 @@ class Node {
   all(tag) { return this.children.flatMap((c) => [...(c.tagName === tag ? [c] : []), ...c.all(tag)]); }
 }
 
-async function openWallet(share, { hash = "", observer = true } = {}) {
+async function openWallet(share, { hash = "", observer = true, loggedOut = false } = {}) {
   const byId = {};
   for (const m of read("wallet/index.html").matchAll(/<([a-z0-9]+)\b[^>]*\bid="([^"]+)"[^>]*>/gi)) byId[m[2]] = Object.assign(new Node(m[1]), { hidden: /\shidden(\s|>)/.test(m[0]) });
   const me = { ok: true, account: { email_masked: "a***@example.com" }, balance: { free_points: 0, paid_points: 0 }, expiring: { lots: [], total_points: 0 }, items: [], vouchers: [], ledger: [] };
   const calls = [];
   const copied = [];
+  const session = { me: !loggedOut, share }; // 測試中途可以換成登出或別人
+  const events = {};
   const u = new URL(`${ORIGIN}/wallet/${hash}`);
   const location = { href: u.href, search: "", hash: u.hash, assign() {} };
   const navigator = { userAgent: "x", clipboard: { writeText: async (t) => { copied.push(t); } } };
-  const window = { location, navigator, history: { length: 1 }, addEventListener() {} };
+  const window = { location, navigator, history: { length: 1 }, addEventListener(t, fn) { (events[t] ||= []).push(fn); } };
   if (observer) window.IntersectionObserver = class { constructor(cb) { this.cb = cb; } observe() { setImmediate(() => this.cb([{ isIntersecting: true }])); } disconnect() {} };
   vm.runInNewContext(read("wallet/wallet.js"), {
     window, location, navigator, history: window.history, URL, URLSearchParams, Date, console, setTimeout: () => 0, clearTimeout() {},
     document: { getElementById: (id) => byId[id] || null, createElement: (t) => new Node(t), createTextNode: (t) => Object.assign(new Node("#text"), { _text: t }), querySelectorAll: () => [] },
-    fetch: async (p) => ((calls.push(p), p.endsWith("/me")) ? { status: 200, json: async () => me } : p.includes("/share") ? { status: share.status || 200, json: async () => share } : { status: 200, json: async () => ({ ok: true, rows: [] }) }),
+    fetch: async (p) => {
+      calls.push(p);
+      const reply = (body, status = 200) => ({ status, json: async () => body });
+      if (p.endsWith("/otp/verify")) session.me = true;
+      if (p.endsWith("/me")) return session.me ? reply(me) : reply({ ok: false }, 401);
+      if (p.includes("/share")) return reply(session.share, session.share.status || 200);
+      return reply({ ok: true, rows: [] });
+    },
   });
   const settle = async () => { for (let i = 0; i < 20; i += 1) await new Promise((r) => setImmediate(r)); };
   await settle();
-  return { byId, copied, settle, shareCalls: () => calls.filter((p) => p.includes("/share")).length, stats: byId["share-stats"], links: byId["share-links"] };
+  const fire = (t) => (events[t] || []).forEach((fn) => fn({ type: t }));
+  return { byId, copied, settle, session, fire, shareCalls: () => calls.filter((p) => p.includes("/share")).length, stats: byId["share-stats"], links: byId["share-links"] };
 }
 
 test("PS-9 錢包「我的推薦連結」：兩條連結可複製、可傳 LINE；查不到的數字不顯示", async () => {
@@ -353,4 +382,46 @@ test("PS-9 錢包「我的推薦連結」：兩條連結可複製、可傳 LINE�
   await old.settle();
   assert.equal(old.links.children.length, 2);
   assert.equal(old.byId["btn-share-load"].hidden, true);
+});
+
+test("PS-11 從分享面板按登入過來：登入成功的提示不可把畫面拉走，要停在推薦連結", async () => {
+  const base = { ok: true, logged_in: true, ready: true, ref_code: "ANMINE22" };
+  const login = async (hash) => {
+    const w = await openWallet(base, { hash, loggedOut: true });
+    w.byId["input-code"].value = "123456";
+    w.byId["form-code"].on.submit({ preventDefault() {} });
+    w.byId.notice.scrolled = false; // 「登入中…」那一次不算
+    await w.settle();
+    assert.match(w.byId.notice.textContent, /登入成功/);
+    return w;
+  };
+  const w = await login("#share");
+  assert.equal(w.byId.share.scrolled, true);
+  assert.equal(w.byId.notice.scrolled, false, "提示在上面，捲去看它就會讓客服鈕壓到複製鍵");
+  assert.equal((await login("")).byId.notice.scrolled, true, "平常登入照舊捲到提示");
+});
+
+test("PS-12 錢包開著、在別的分頁登出或換人：回來時舊連結先停用再換掉", async () => {
+  const base = { ok: true, logged_in: true, ready: true, ref_code: "ANMINE22" };
+  const urls = (w) => w.links.all("P").filter((p) => p.className === "share-link-url").map((p) => p.textContent);
+  const w = await openWallet(base);
+  const back = () => { w.fire("blur"); w.fire("focus"); };
+  const old = w.links.all("BUTTON");
+  back();
+  assert.ok(old.every((b) => b.disabled), "還沒確認是誰之前不能複製");
+  await w.settle();
+  assert.ok(old.every((b) => !b.disabled), "同一個人就恢復，不重畫");
+  assert.equal(urls(w)[0], "https://free.anangeo.com/?ref=ANMINE22");
+
+  w.session.share = { ...base, ref_code: "ANOTHER2" };
+  back();
+  await w.settle();
+  assert.deepEqual(urls(w), ["https://free.anangeo.com/?ref=ANOTHER2", "https://song.cccnan.art/?ref=ANOTHER2"]);
+
+  w.session.me = false;
+  w.session.share = { ok: true, logged_in: false };
+  back();
+  await w.settle();
+  assert.equal(w.links.children.length, 0);
+  assert.equal(w.byId["view-login"].hidden, false, "登出了就回到登入畫面");
 });

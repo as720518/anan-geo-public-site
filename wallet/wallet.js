@@ -24,6 +24,9 @@
     shareToken: 0, // geo-share-1：這一次讀推薦連結的編號
     shareFor: "", // 推薦連結讀的是誰的（同一個人只讀一次）
     shareWatch: null,
+    shareRef: "", // 畫面上這兩條連結帶的碼
+    shareButtons: [], // 兩條連結的按鈕，回到這一頁確認是誰之前先停用
+    shareLanding: false, // 從分享面板按登入過來，還在等連結排好位置
     doneToken: 0, // 目前結果畫面的編號，避免晚到的資料改到別張結果
   };
 
@@ -173,7 +176,8 @@
     while (node.firstChild) node.removeChild(node.firstChild);
   }
 
-  function showNotice(text, kind) {
+  // stay：只換字，不把畫面捲到提示那裡
+  function showNotice(text, kind, stay) {
     var box = $("notice");
     if (!text) {
       box.hidden = true;
@@ -183,7 +187,7 @@
     box.className = "notice" + (kind === "error" ? " notice-error" : kind === "ok" ? " notice-ok" : "");
     box.textContent = text;
     box.hidden = false;
-    if (typeof box.scrollIntoView === "function") {
+    if (!stay && typeof box.scrollIntoView === "function") {
       box.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }
@@ -1405,6 +1409,7 @@
     lineBtn.rel = "noopener noreferrer";
     lineBtn.setAttribute("aria-label", "把「" + item.name + "」傳給 LINE 朋友");
     box.appendChild(lineBtn);
+    state.shareButtons.push({ url: link, copy: copyBtn, line: lineBtn, href: lineBtn.href });
     return box;
   }
 
@@ -1424,6 +1429,9 @@
     clear(links);
     clear(stats);
     stats.hidden = true;
+    state.shareRef = "";
+    state.shareButtons = [];
+    setShareBusy(false);
     if (!data) {
       $("share-lead").textContent = "推薦連結暫時讀不到，你的點數不受影響。過一下再試就好。";
       $("btn-share-load").textContent = "再試一次";
@@ -1434,6 +1442,7 @@
       $("share-lead").textContent = "你的推薦碼還在準備中，過幾分鐘再回來看看。";
       return;
     }
+    state.shareRef = data.ref_code;
     $("share-lead").textContent = "朋友從你的連結進來，會記得是你介紹的。";
     SHARE_LINKS.forEach(function (item) {
       links.appendChild(shareLinkBlock(item, data.ref_code));
@@ -1452,13 +1461,67 @@
     api("/share?stats=1", "GET").then(function (res) {
       if (state.shareToken !== token) return; // 等資料時登出、換人或又讀了一次
       renderShare(res.status === 200 && res.data.ok && res.data.logged_in ? res.data : null);
+      placeShare();
     });
+  }
+
+  function setShareBusy(busy) {
+    $("share-links").setAttribute("aria-busy", String(busy));
+    state.shareButtons.forEach(function (b) {
+      b.copy.disabled = busy;
+      if (busy) b.line.removeAttribute("href");
+      else b.line.href = b.href;
+    });
+  }
+
+  // 離開過這個分頁再回來：可能在別的分頁登出或換人，先停用連結，確認還是同一個人才恢復
+  function recheckShare() {
+    if (!state.shareFor) return;
+    if (!state.shareRef) {
+      loadShare();
+      return;
+    }
+    var token = (state.shareToken += 1);
+    setShareBusy(true);
+    api("/share", "GET").then(function (res) {
+      if (state.shareToken !== token) return;
+      if (res.status !== 200 || !res.data.ok) {
+        renderShare(null); // 確認不了就不給舊連結，留一顆「再試一次」
+      } else if (res.data.logged_in && res.data.ref_code === state.shareRef) {
+        setShareBusy(false);
+      } else {
+        resetShare();
+        if (!state.busy) loadWallet({ expiredHint: true });
+      }
+    });
+  }
+
+  function watchShareReturn() {
+    var away = false;
+    function leave() {
+      away = true;
+    }
+    function back() {
+      if (!away) return;
+      away = false;
+      recheckShare();
+    }
+    window.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") leave();
+      else back();
+    });
+    window.addEventListener("blur", leave);
+    window.addEventListener("focus", back);
+    window.addEventListener("pagehide", leave);
+    window.addEventListener("pageshow", back);
   }
 
   // 登出或換人：收掉上一個人的連結與數字
   function resetShare() {
     state.shareToken += 1;
     state.shareFor = "";
+    state.shareRef = "";
+    state.shareButtons = [];
     clear($("share-links"));
     clear($("share-stats"));
     $("share-stats").hidden = true;
@@ -1486,9 +1549,36 @@
   function goToShare() {
     if (window.location.hash !== "#share" || state.wantShare) return;
     state.wantShare = true;
+    state.shareLanding = true;
     setTab("shop");
     var target = $("share");
     if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ block: "start" });
+    // 自己先動了就聽他的，不再幫他捲
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (type) {
+      window.addEventListener(type, function () { state.shareLanding = false; }, { once: true, passive: true });
+    });
+  }
+
+  // 連結出來後把第一組（網址、複製、傳 LINE）排進「最上面的點數列」與「右下客服鈕」中間，兩邊都不壓到
+  function placeShare() {
+    if (!state.shareLanding) return;
+    state.shareLanding = false;
+    var card = $("share");
+    var first = $("share-links").firstChild;
+    if (!first || typeof card.getBoundingClientRect !== "function") return;
+    var gap = 12;
+    var bar = $("shop-bar");
+    if (window.getComputedStyle(bar).display === "contents") bar = bar.firstElementChild; // 字放很大時只有這一列固定
+    var top = bar.offsetHeight + gap;
+    var help = document.querySelector(".help-geo-group");
+    var bottom = (help ? help.getBoundingClientRect().top : $("back-bar").getBoundingClientRect().top - 60) - gap;
+    var group = first.getBoundingClientRect();
+    var move = Math.max(card.getBoundingClientRect().top - top, group.bottom - bottom);
+    // 畫面太矮放不下：先捨標題與說明，再不夠就只保「複製連結」完整露出來
+    var parts = state.shareButtons[0];
+    var urlTop = parts.url.getBoundingClientRect().top;
+    if (urlTop - move < top) move = Math.max(urlTop - top, parts.copy.getBoundingClientRect().bottom - bottom);
+    window.scrollBy(0, move);
   }
   // geo-share-1 end
 
@@ -1530,6 +1620,7 @@
       if (res.status === 401) {
         state.view = null;
         clearPages();
+        resetShare(); // 過期後可能換人登入，遮過的信箱又剛好一樣，所以這裡就收掉
         showView("login");
         showLoginHint();
         if (opts && opts.expiredHint) showNotice("登入已過期，請重新收驗證碼登入。", "");
@@ -1635,7 +1726,7 @@
           $("input-code").value = "";
           var bonus = Number(res.data.first_bind_points || 0);
           loadWallet().then(function (ok) {
-            if (ok) showNotice(bonus > 0 ? "登入成功！第一次驗證信箱，送你 " + bonus + " 點回饋點。" : "登入成功。", "ok");
+            if (ok) showNotice(bonus > 0 ? "登入成功！第一次驗證信箱，送你 " + bonus + " 點回饋點。" : "登入成功。", "ok", state.shareLanding);
           });
         } else {
           showNotice(res.data.error || "驗證碼不正確或已過期。", "error");
@@ -1692,5 +1783,6 @@
   setupShop();
   setupPages();
   bindEvents();
+  watchShareReturn();
   loadWallet();
 })();

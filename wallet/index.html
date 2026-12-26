@@ -152,6 +152,9 @@
     .share-link-url strong { color: var(--accent-brass); font-weight: 600; white-space: nowrap; }
     .share-link .btn { text-align: center; text-decoration: none; }
     .share-link .btn + .btn { margin-top: 10px; }
+    #share-links { transition: opacity 0.2s ease; }
+    #share-links[aria-busy="true"] { opacity: 0.5; transition-delay: 0.25s; } /* 很快確認好就不閃 */
+    #share-links[aria-busy="true"] .share-link-url { user-select: none; -webkit-user-select: none; }
     .share-stats { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 0; padding: 20px 0 0; border-top: 1px solid var(--border-subtle); }
     .share-stats div { min-width: 0; }
     .share-stats dt { color: var(--ink-secondary); font-size: 1.125rem; }
