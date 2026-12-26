@@ -97,7 +97,7 @@ function lightMeta(light) {
   }
   return {
     light: "red",
-    label: "紅燈・正在流失客人",
+    label: "紅燈・先從這幾項補起",
     short: "紅燈",
     color: "#f07c67",
     bg: "rgba(240, 124, 103, 0.17)",
@@ -114,13 +114,13 @@ function verdictCopyForScore(score, light) {
   }
   if (light === "yellow" || score >= 50) {
     return {
-      headline: "有基本門面，但少做關鍵幾步，客人容易被同行帶走！",
-      sub: "AI 看得到你一部分資料，但少了明確的導覽手冊或清楚的價目問答，遇到客人比價時容易被更齊全的對手搶單。",
+      headline: "基本的有了，還差幾步可以補",
+      sub: "AI 看得到你一部分資料，但少了網站導覽檔，或價目、常見問題寫得不夠清楚。照下面的順序補，一次補一項就好。",
     };
   }
   return {
-    headline: "警報！現在 AI 幾乎讀不懂你家網站，正在默默流失精準客人",
-    sub: "當客人直接問 ChatGPT「推薦哪一家？」時，你的網站可能連門都進不去，或 AI 找不到價格與聯絡方式，只好推薦隔壁同行。",
+    headline: "現在 AI 還不太讀得懂你的網站，先從第一項補起",
+    sub: "AI 可能還進不來你的網站，或找不到價格與聯絡方式。這些都補得起來，下面照先後排好了。",
   };
 }
 
