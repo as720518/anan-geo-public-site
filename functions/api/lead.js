@@ -1,14 +1,14 @@
 /**
  * Cloudflare Workers / Pages Function: POST /api/lead
- * 阿男 GEO 實戰工坊 — Email 解鎖完整初檢（含對手 PK）報告、Resend 自動追單三部曲與推廣名單收集（純標準 Web API、零外部依賴）
+ * 阿男 GEO 實戰工坊 — Email 解鎖「免費看網站分數」完整報告（含對手 PK）、Resend 自動追單三部曲與推廣名單收集（純標準 Web API、零外部依賴）
  *
  * 行為規格：
  * - 支援 POST /api/lead 與 OPTIONS CORS preflight（其他方法回 405）
  * - 嚴格驗證：Email 格式、consent === true、target_url（與選填 competitor_url）公開網址規則、分數摘要與負載大小上限（<= 32 KB）
  * - 若設定 env.RESEND_API_KEY：
- *   1. 第 1 封（當下立即寄出）：「你申請的〈店名〉GEO 初檢報告」（交易信，文字為主；含三項明細、修復建議、退訂說明與 LINE @954pwtpz）
+ *   1. 第 1 封（當下立即寄出）：「你申請的〈店名〉免費看網站分數報告」（交易信，文字為主；含三項明細、修復建議、退訂說明與 LINE @954pwtpz）
  *   2. 第 2 封（scheduled_at = +72 小時／第 3 天）：《真實破案實錄：為什麼網站有做傳統 SEO，ChatGPT 與 Gemini 還是推薦對手或報錯價格？》
- *   3. 第 3 封（scheduled_at = +168 小時／第 7 天）：《專屬健檢折抵提醒：NT$3,800 深度 20 題健檢 30 天內可 100% 折抵改造費》
+ *   3. 第 3 封（scheduled_at = +168 小時／第 7 天）：《GEO 健檢折抵提醒：NT$3,800 的 20 題實測，30 天內可 100% 折抵改造費》
  *   4. 若設定 env.RESEND_AUDIENCE_ID：新增聯絡人至 Resend Audience
  *   5. 若設定 env.ADMIN_NOTIFY_EMAIL：同步寄出新名單通知給管理員
  * - 排程信失敗獨立容錯，絕不影響第 0 天即時信與前端解鎖；若未設定 env.RESEND_API_KEY 或 Resend 暫時異常，仍回傳 HTTP 200 unlocked: true，絕不洩漏金鑰
@@ -33,7 +33,7 @@ const CORS_HEADERS = {
 const MAX_BODY_BYTES = 32 * 1024;
 const RESEND_TIMEOUT_MS = 8000;
 const DEFAULT_FROM_ADDRESS = "report@cccnan.art";
-const DEFAULT_FROM = `阿男｜GEO 初檢 <${DEFAULT_FROM_ADDRESS}>`;
+const DEFAULT_FROM = `阿男｜免費看網站分數 <${DEFAULT_FROM_ADDRESS}>`;
 const SITE_URL = "https://anangeo.com";
 const LINE_ID = "@954pwtpz";
 const LINE_URL = "https://line.me/R/ti/p/@954pwtpz";
@@ -422,15 +422,15 @@ function buildVisitorEmail({ targetSummary: rawTarget, competitorSummary: rawCom
   const mailHint = buildMailHint(fromAddress);
   const checkedAt = formatTaipeiTime(submittedAt);
 
-  const subject = stripHeaderBreaks(`你申請的〈${shop}〉GEO 初檢報告`);
+  const subject = stripHeaderBreaks(`你申請的〈${shop}〉免費看網站分數報告`);
 
-  const opening = "你好，這是你剛剛在 anangeo.com 申請的初檢報告。";
+  const opening = "你好，這是你剛剛在 anangeo.com 申請的免費看網站分數報告。";
   const scoreLine = `總分：${myScoreText} / 100 分（${lightText}）`;
   const compScoreLine = isPk ? `對手 ${compHost}：${compScoreText} / 100 分${verdict ? `，${verdict.text}` : ""}` : "";
   const linkNote = "打開後網址已經填好，按一下檢查按鈕就會重新跑一次並顯示完整內容。";
   const contactLine = `有看不懂的地方，加官方 LINE ${LINE_ID} 問我就可以`;
   const disclaimer =
-    "這份初檢只看公開頁面（robots.txt、llms.txt 與首頁內容），不含 20 題實測，也不保證排名或一定被推薦。GEO 服務與 cccnan.art 的客製紀念歌曲業務分開營運。";
+    "這份報告只看公開頁面（robots.txt、llms.txt 與首頁內容），不含 20 題實測，也不保證排名或一定被推薦。GEO 服務與 cccnan.art 的客製紀念歌曲業務分開營運。";
   const unsubscribe = `你在 anangeo.com 勾選同意接收報告與後續實戰資訊，所以收到這封信。不想再收到後續信件，請在官方 LINE ${LINE_ID} 說「取消訂閱」，我們會停止寄送。`;
 
   const checkDefs = [
@@ -570,12 +570,12 @@ function buildDay3CaseStudyEmail({ targetSummary, competitorSummary, shopName })
   const compHost = isPk ? getDisplayHost(competitorSummary.target_url) : "";
 
   const subject = stripHeaderBreaks(
-    `〈${shopName || myHost}〉GEO 初檢後續：為什麼 ChatGPT 與 Gemini 還是推薦對手或報錯價格`
+    `〈${shopName || myHost}〉免費看網站分數後續：為什麼 ChatGPT 與 Gemini 還是推薦對手或報錯價格`
   );
 
   const contextNote = isPk
-    ? `3 天前您在 anangeo.com 剛為 <strong>${escapeHtml(myHost)}</strong>（${escapeHtml(myScoreText)} / 100 分）與 <strong>${escapeHtml(compHost)}</strong> 做過基礎 PK 初檢。`
-    : `3 天前您在 anangeo.com 剛為 <strong>${escapeHtml(myHost)}</strong>（基礎分數 ${escapeHtml(myScoreText)} / 100 分）做過公開頁初檢。`;
+    ? `3 天前您在 anangeo.com 用「免費看網站分數」看過 <strong>${escapeHtml(myHost)}</strong>（${escapeHtml(myScoreText)} / 100 分），也比對了 <strong>${escapeHtml(compHost)}</strong>。`
+    : `3 天前您在 anangeo.com 用「免費看網站分數」看過 <strong>${escapeHtml(myHost)}</strong>（基礎分數 ${escapeHtml(myScoreText)} / 100 分）。`;
 
   const html = `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -648,7 +648,7 @@ function buildDay7CreditReminderEmail({ targetSummary, competitorSummary, shopNa
   const compHost = isPk ? getDisplayHost(competitorSummary.target_url) : "";
 
   const subject = stripHeaderBreaks(
-    `你上週申請的〈${shopName || myHost}〉GEO 初檢：20 題健檢說明`
+    `你上週申請的〈${shopName || myHost}〉免費看網站分數：20 題 GEO 健檢說明`
   );
 
   const pkReminder = isPk
@@ -661,8 +661,8 @@ function buildDay7CreditReminderEmail({ targetSummary, competitorSummary, shopNa
 <body style="margin:0;padding:24px;background:#f1f5f9;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;color:#0f172a;">
   <div style="max-width:660px;margin:0 auto;background:#ffffff;border-radius:14px;border:1px solid #cbd5e1;overflow:hidden;">
     <div style="padding:22px 26px;background:#0b1117;color:#ecf1f6;border-bottom:3px solid #d9a74a;">
-      <div style="font-size:12px;letter-spacing:0.08em;color:#d9a74a;">阿男 GEO 實戰工坊・第 7 天專屬健檢折抵提醒</div>
-      <h1 style="margin:6px 0 0;font-size:20px;line-height:1.45;">專屬健檢折抵提醒：NT$3,800 深度 20 題健檢 30 天內可 100% 折抵改造費</h1>
+      <div style="font-size:12px;letter-spacing:0.08em;color:#d9a74a;">阿男 GEO 實戰工坊・第 7 天提醒</div>
+      <h1 style="margin:6px 0 0;font-size:20px;line-height:1.45;">GEO 健檢折抵提醒：NT$3,800 的 20 題實測，30 天內可 100% 折抵改造費</h1>
     </div>
 
     <div style="padding:24px 26px;font-size:15px;line-height:1.72;color:#1e293b;">
@@ -670,15 +670,15 @@ function buildDay7CreditReminderEmail({ targetSummary, competitorSummary, shopNa
         您好！距離您在 anangeo.com 檢測 <strong>${escapeHtml(myHost)}</strong>（基礎準備度 ${escapeHtml(myScoreText)} / 100 分）${pkReminder}已經過了一週。
       </p>
       <p style="margin:0 0 16px;">
-        免費 10 秒初檢能幫您確認 <code>robots.txt</code>、<code>llms.txt</code> 與首頁標籤等基礎設定，但真正會影響客戶詢價的，是 <strong>ChatGPT、Gemini、Perplexity 在無痕新對話裡實際怎麼介紹您與對手</strong>。
+        「免費看網站分數」能幫您確認 <code>robots.txt</code>、<code>llms.txt</code> 與首頁標籤等基礎設定，但真正會影響客戶詢價的，是 <strong>ChatGPT、Gemini、Perplexity 在無痕新對話裡實際怎麼介紹您與對手</strong>。
       </p>
 
       <div style="margin:18px 0;padding:18px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;">
-        <div style="font-weight:700;font-size:16px;color:#92400e;margin-bottom:8px;">入門級《基礎 GEO 健檢與 20 題 AI 診斷報告》— NT$3,800</div>
+        <div style="font-weight:700;font-size:16px;color:#92400e;margin-bottom:8px;">GEO 健檢與 20 題診斷報告— NT$3,800</div>
         <ul style="margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.7;color:#78350f;">
           <li><strong>20 題跨平台無痕實測原答證據</strong>：每題開新對話、不餵答案，真實抓出 AI 有沒有點名您、有沒有推薦對手或報錯舊價格。</li>
-          <li><strong>9 維度站點深度體檢＋修復清單</strong>：從爬蟲、Schema 到跨平台信源一次盤點優先順序。</li>
-          <li><strong>30 天內 100% 折抵改造費</strong>：若健檢後 30 天內決定升級小型官網 GEO 地基一次改造（NT$18,000），這筆 NT$3,800 健檢費可直接 <strong>100% 全額折抵</strong>。</li>
+          <li><strong>9 維度網站檢查＋修復清單</strong>：從爬蟲、Schema 到跨平台信源一次盤點優先順序。</li>
+          <li><strong>30 天內 100% 折抵改造費</strong>：若 GEO 健檢後 30 天內決定升級小型官網 GEO 地基一次改造（NT$18,000），這筆 NT$3,800 GEO 健檢費可直接 <strong>100% 全額折抵</strong>。</li>
         </ul>
         <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#78350f;">
           還不確定您這個產業應該問 AI 哪 20 題嗎？歡迎先直接加官方 LINE <strong>${LINE_ID}</strong> 傳送您的網址，我們可以先<strong>免費幫您挑選 5 題最貼近您產業的真實測試題</strong>一起確認方向，確認有幫助再決定！
@@ -698,14 +698,14 @@ function buildDay7CreditReminderEmail({ targetSummary, competitorSummary, shopNa
 </html>`;
 
   const text = [
-    "【阿男 GEO 實戰工坊｜第 7 天專屬健檢折抵提醒】",
-    "專屬健檢折抵提醒：NT$3,800 深度 20 題健檢 30 天內可 100% 折抵改造費",
+    "【阿男 GEO 實戰工坊｜第 7 天提醒】",
+    "GEO 健檢折抵提醒：NT$3,800 的 20 題實測，30 天內可 100% 折抵改造費",
     "",
     `您好！距離您在 anangeo.com 檢測 ${targetSummary.target_url}（基礎分數 ${myScoreText} / 100 分）已經一週。`,
     "",
-    "入門級《基礎 GEO 健檢與 20 題 AI 診斷報告》（NT$3,800）包含：",
+    "GEO 健檢與 20 題診斷報告（NT$3,800）包含：",
     "- 20 題跨平台無痕實測原答證據（不餵答案，查明 AI 是否推薦對手或報錯舊價格）",
-    "- 9 維度站點深度體檢與優先修復清單",
+    "- 9 維度網站檢查與優先修復清單",
     "- 30 天內升級小型官網 GEO 地基一次改造（NT$18,000），NT$3,800 可 100% 折抵改造費",
     "",
     `歡迎直接加入官方 LINE ${LINE_ID}（${LINE_URL}），傳送您的網址即可免費先挑 5 題產業測試題一起討論。`,
@@ -731,7 +731,7 @@ function buildAdminNotifyEmail({ email, targetSummary, competitorSummary, submit
 <html lang="zh-Hant">
 <head><meta charset="utf-8"></head>
 <body style="font-family:'PingFang TC','Noto Sans TC',sans-serif;color:#0f172a;padding:16px;">
-  <h2 style="margin:0 0 12px;">anangeo.com 收到新 GEO 初檢解鎖名單</h2>
+  <h2 style="margin:0 0 12px;">anangeo.com 收到新的免費看網站分數解鎖名單</h2>
   <table style="border-collapse:collapse;font-size:14px;">
     <tr><td style="padding:6px 12px;font-weight:700;">訪客 Email</td><td style="padding:6px 12px;">${escapeHtml(email)}</td></tr>
     <tr><td style="padding:6px 12px;font-weight:700;">測驗網址</td><td style="padding:6px 12px;">${escapeHtml(targetSummary.target_url)}</td></tr>
@@ -990,7 +990,7 @@ export async function onRequest(context) {
           day7_at: null,
         },
         mode: "preview_unlock",
-        message: "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約 20 題深度健檢。",
+        message: "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約 GEO 健檢（20 題實測）。",
       },
       200
     );
@@ -1120,7 +1120,7 @@ export async function onRequest(context) {
       ...(mailSent ? { mail_hint: buildMailHint(fromAddress) } : {}),
       mode: mailSent ? "resend_live" : "resend_fallback",
       message: mailSent
-        ? "完整報告已解鎖並同步寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約深度健檢。"
+        ? "完整報告已解鎖並同步寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約 GEO 健檢。"
         : "完整報告已為您免費解鎖！（信件寄送暫時忙碌，您可直接檢視或複製完整明細並加 LINE @954pwtpz）。",
     },
     200

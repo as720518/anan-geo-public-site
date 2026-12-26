@@ -23,8 +23,8 @@ export const PLANS = Object.freeze([
   Object.freeze({
     id: "entry_audit",
     payPlanId: "entry-audit",
-    name: "GEO 單次健檢（20 題診斷報告）",
-    shortLabel: "NT$3,800 GEO 單次健檢",
+    name: "GEO 健檢（20 題診斷報告）",
+    shortLabel: "NT$3,800 GEO 健檢",
     price: 3800,
     unitLabel: "／單次",
     defaultDirectCost: 0,
@@ -127,7 +127,7 @@ export const ADJUSTMENTS = Object.freeze([
   }),
   Object.freeze({
     id: "credit_3800",
-    label: "30 天內健檢 NT$3,800 全額折抵",
+    label: "30 天內 GEO 健檢 NT$3,800 全額折抵",
     shortDesc: "先做 NT$3,800 單次健檢、30 天內升級 NT$18,000 小型官網改造可全額折抵（只需補 NT$14,200）",
   }),
 ]);
@@ -270,14 +270,14 @@ export function buildClientQuoteText({
   }
 
   if (result.adjustmentApplied && result.adjustmentAmount > 0) {
-    lines.push(`・健檢折抵：${result.adjustment.label}（折抵 ${formatNtd(result.adjustmentAmount)}）`);
+    lines.push(`・GEO 健檢折抵：${result.adjustment.label}（折抵 ${formatNtd(result.adjustmentAmount)}）`);
     lines.push(`・實際應付金額：${formatNtd(result.clientPayable)}${result.unitLabel}`);
   } else {
     lines.push(`・實際應付金額：${formatNtd(result.clientPayable)}${result.unitLabel}`);
   }
 
   if (result.plan.id === "entry_audit") {
-    lines.push("・升級折抵說明：看過健檢實測報告後，30 天內決定升級 NT$18,000 小型官網改造可 100% 全額折抵 NT$3,800（只需補 NT$14,200）。");
+    lines.push("・升級折抵說明：看過 GEO 健檢實測報告後，30 天內決定升級 NT$18,000 小型官網改造可 100% 全額折抵 NT$3,800（只需補 NT$14,200）。");
   }
   lines.push("・透明承諾：不加收刷卡手續費、不自動扣款、不含付費廣告投放。");
 

@@ -429,7 +429,7 @@
         ? `PK 對手 ${hostOnly(lead.competitor_url)}（${lead.competitor_score} 分）`
         : lead.competitor_url
           ? `對手：${hostOnly(lead.competitor_url)}`
-          : "單站初檢";
+          : "單站看分數";
     const actionsHtml = compact
       ? ""
       : `<div class="record-actions">
@@ -1359,7 +1359,7 @@
   function buildLineSummaryText(auditData) {
     const t = auditData.target;
     const lines = [
-      `【GEO 基礎公開頁健檢摘要｜${auditData.client_name}】`,
+      `【免費看網站分數｜${auditData.client_name}】`,
       `檢測網址：${t.target_url}`,
       `基礎準備度：${t.score} / 100 分（${t.grade_label || ""}）`,
       `- AI 爬蟲放行：${t.checks?.robots?.score ?? 0} / 35`,
@@ -1379,7 +1379,7 @@
     }
     const partnerSig = getEffectivePartnerName();
     if (partnerSig) {
-      lines.push("", `推薦協助健檢窗口：${partnerSig}`);
+      lines.push("", `推薦協助窗口：${partnerSig}`);
     }
     return lines.join("\n");
   }
@@ -2199,7 +2199,7 @@
               entries[i].report = res.data;
             } else {
               entries[i].status = "error";
-              entries[i].error = res.data?.error || `HTTP ${res.status} 無法完成初檢`;
+              entries[i].error = res.data?.error || `HTTP ${res.status} 無法看到這站的分數`;
             }
           } catch {
             entries[i].status = "error";

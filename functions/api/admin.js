@@ -1191,7 +1191,7 @@ export async function onRequest(context) {
       {
         ok: false,
         code: "FORBIDDEN",
-        error: "合夥人權限僅開放關鍵字找對手與免費健檢，無法存取總名單或站長管理端點。",
+        error: "合夥人權限僅開放關鍵字找對手與免費看網站分數，無法存取總名單或站長管理端點。",
       },
       403
     );

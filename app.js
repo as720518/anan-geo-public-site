@@ -1456,8 +1456,8 @@
       state.lastLeadMessage =
         data.message ||
         (data.mail_sent
-          ? "完整報告已解鎖並寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約深度健檢。"
-          : "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約完整 20 題與 9 維度健檢。");
+          ? "完整報告已解鎖並寄送至您的信箱！歡迎加官方 LINE @954pwtpz 預約 GEO 健檢。"
+          : "完整報告已為您免費解鎖！歡迎加官方 LINE @954pwtpz 預約 GEO 健檢（完整 20 題與 9 維度）。");
       saveSessionUnlock(email, state.lastLeadMailSent, state.lastLeadMailHint);
 
       const metaNote = el("live-meta-note");
@@ -1749,16 +1749,16 @@
           `- robots.txt（${report.checks.robots.score}/${report.checks.robots.max_score}）：${report.checks.robots.summary}`,
           `- llms.txt（${report.checks.llms.score}/${report.checks.llms.max_score}）：${report.checks.llms.summary}`,
           `- 首頁結構（${report.checks.homepage.score}/${report.checks.homepage.max_score}）：${report.checks.homepage.summary}`,
-          "我想加 LINE @954pwtpz 預約完整 20 題跨引擎實測與 9 維度健檢。"
+          "我想加 LINE @954pwtpz 預約 GEO 健檢（完整 20 題跨引擎實測與 9 維度）。"
         );
 
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(summaryLines.join("\n"));
           }
-          copyFb.textContent = "已複製分數摘要！請直接貼給官方 LINE @954pwtpz 預約深度健檢。";
+          copyFb.textContent = "已複製分數摘要！請直接貼給官方 LINE @954pwtpz 預約 GEO 健檢。";
         } catch {
-          copyFb.textContent = `您的網站分數為 ${report.score}/100，請加官方 LINE @954pwtpz 傳送網址預約完整健檢。`;
+          copyFb.textContent = `您的網站分數為 ${report.score}/100，請加官方 LINE @954pwtpz 傳送網址預約 GEO 健檢。`;
         }
       });
     }
@@ -2074,7 +2074,7 @@
           `總分：${summary.score} / ${summary.total}（${summary.pct}%）`,
           `現況判定：${summary.tier}`,
           weakLines.length > 0 ? "尚未勾選項目：\n" + weakLines.join("\n") : "12 題皆已勾選通過。",
-          "我想預約 LINE @954pwtpz 做 20 題跨引擎實測健檢，我的網站網址是：",
+          "我想預約 LINE @954pwtpz 做 GEO 健檢（20 題跨引擎實測），我的網站網址是：",
         ].join("\n");
 
         try {
@@ -2083,7 +2083,7 @@
           }
           quizFeedback.textContent = "已複製自檢分數與弱點摘要！請直接貼給官方 LINE @954pwtpz（記得補上您的網址）。";
         } catch {
-          quizFeedback.textContent = `您的自檢分數為 ${summary.score}/${summary.total}（${summary.pct}%），請加官方 LINE @954pwtpz 傳送網址預約健檢。`;
+          quizFeedback.textContent = `您的自檢分數為 ${summary.score}/${summary.total}（${summary.pct}%），請加官方 LINE @954pwtpz 傳送網址預約 GEO 健檢。`;
         }
       });
     }

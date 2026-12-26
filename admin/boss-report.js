@@ -3,7 +3,7 @@
  * 純前端單檔 Blob 下載與雲端後台共用模組（零外部依賴、零 CDN、完全離線可用）
  *
  * 支援兩種模式：
- * 1. 單站健檢簡報（competitorReports 為空）
+ * 1. 單站簡報（competitorReports 為空）
  * 2. 我方 vs 最多 4 家對手 PK 簡報（competitorReports 1～4 家）
  */
 
@@ -1175,7 +1175,7 @@ export function buildBossReportHtml({
         </div>
       </section>`;
 
-  // 5 大老闆白話體檢卡片
+  // 5 大老闆白話能力卡片
   const dimCardsHtml = dimensions
     .map((dim, idx) => {
       const m = lightMeta(dim.light);
@@ -1258,12 +1258,12 @@ export function buildBossReportHtml({
   const partnerBadgeHtml = cleanPartnerName
     ? `<div class="partner-badge" data-partner-attribution="1">
         <span class="partner-badge-dot" aria-hidden="true"></span>
-        <span>特約合夥人免費健檢推薦・服務窗口：<strong>${escapeHtml(cleanPartnerName)}</strong></span>
+        <span class="partner-badge-text"><span>特約合夥人推薦・免費看網站分數</span> <span>服務窗口：<strong>${escapeHtml(cleanPartnerName)}</strong></span></span>
       </div>`
     : "";
 
   const partnerCtaNoteHtml = cleanPartnerName
-    ? `<p class="partner-cta-note">本份體檢簡報由特約合夥人 <strong>${escapeHtml(cleanPartnerName)}</strong> 免費協助產出，聯繫官方 LINE 預約深度健檢時歡迎告知推薦窗口。</p>`
+    ? `<p class="partner-cta-note">這份簡報由特約合夥人 <strong>${escapeHtml(cleanPartnerName)}</strong> 免費協助產出，加官方 LINE 預約 GEO 健檢時，歡迎告知推薦窗口。</p>`
     : "";
 
   const { convDiag, rx, prescriptionCopyText } = resolveConversionAndPrescription(targetReport, displayName);
@@ -1317,7 +1317,7 @@ export function buildBossReportHtml({
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>${escapeHtml(displayName)}｜AI 獲客體質健檢簡報${isPkMode ? "（含同業 PK）" : ""}</title>
+  <title>${escapeHtml(displayName)}｜免費看網站分數簡報${isPkMode ? "（含同業 PK）" : ""}</title>
   <style>
     :root {
       --bg: #080d14;
@@ -1463,6 +1463,13 @@ export function buildBossReportHtml({
 
     .partner-badge strong {
       color: #ffffff;
+    }
+
+    .partner-badge-text {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 14px;
+      min-width: 0;
     }
 
     .partner-badge-dot {
@@ -2069,7 +2076,7 @@ export function buildBossReportHtml({
       font-size: 13px;
     }
 
-    /* ==================== 五大白話體檢卡 ==================== */
+    /* ==================== 五大白話能力卡 ==================== */
     .dim-list {
       display: flex;
       flex-direction: column;
@@ -2604,6 +2611,7 @@ export function buildBossReportHtml({
       }
       h1, h2, h3, h4, .verdict-headline, .pk-name, .ring-num, .insight-q, .rx-title { color: #0f172a !important; }
       .hero-meta, .verdict-sub, .sec-sub, .dim-status, .action-detail, .conv-summary, .rx-tips, .footer { color: #475569 !important; }
+      .partner-badge, .partner-badge strong, .partner-cta-note, .partner-cta-note strong, .mode-badge { color: #0f172a !important; }
       .btn-ghost { display: none !important; }
     }
   </style>
@@ -2613,8 +2621,8 @@ export function buildBossReportHtml({
     <!-- 頂部動態得分儀表板 -->
     <header class="hero">
       <div class="hero-top-bar">
-        <span class="eyebrow">阿男 GEO 實戰工坊・老闆專用白話體檢簡報</span>
-        <span class="mode-badge">${isPkMode ? `同業 PK 模式（共 ${rankedAll.length} 站）` : "單站深度白話體檢"}</span>
+        <span class="eyebrow">阿男 GEO 實戰工坊・免費看網站分數</span>
+        <span class="mode-badge">${isPkMode ? `同業 PK 模式（共 ${rankedAll.length} 站）` : "只看你的網站"}</span>
       </div>
       <h1>${escapeHtml(displayName)}｜AI 獲客體質總覽</h1>
       <div class="hero-meta">
@@ -2697,7 +2705,7 @@ export function buildBossReportHtml({
     <!-- 彩色橫條 PK 對比圖 / 基準對比 -->
     ${pkSectionHtml}
 
-    <!-- 100% 老闆白話五項健檢卡片 -->
+    <!-- 100% 老闆白話五項能力卡片 -->
     <section class="section card">
       <div class="section-head">
         <div>
@@ -2738,7 +2746,7 @@ export function buildBossReportHtml({
         </div>
       </div>
       <p class="sec-sub" style="margin:0;">
-        這份簡報先幫你抓出網站公開門面的關鍵缺口；如果想直接看真實買家問 20 個問題時，AI 到底推薦了你還是推薦了對手、有沒有報錯價，歡迎預約「入門實測健檢」（NT$3,800，30 天內升級改造可全額折抵）。
+        這份簡報先幫你抓出網站公開門面的關鍵缺口；如果想直接看真實買家問 20 個問題時，ChatGPT 到底推薦了你還是推薦了對手、有沒有報錯價，歡迎預約「GEO 健檢」（NT$3,800，30 天內升級改造可全額折抵）。
       </p>
       ${partnerCtaNoteHtml}
       <div class="cta-actions">
@@ -2841,7 +2849,7 @@ export function buildBossReportHtml({
       });
     });
 
-    // 3. 點擊五張白話體檢卡片展開／收合並聯動雷達圖解說
+    // 3. 點擊五張白話能力卡片展開／收合並聯動雷達圖解說
     document.querySelectorAll("[data-dim-card]").forEach(function (card) {
       var trigger = card.querySelector(".dim-card-trigger");
       var body = card.querySelector(".dim-body");
