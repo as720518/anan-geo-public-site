@@ -349,7 +349,7 @@ async function openWallet(share, { hash = "", observer = true, loggedOut = false
 
 test("PS-9 錢包「我的推薦連結」：兩條連結可複製、可傳 LINE；查不到的數字不顯示", async () => {
   const base = { ok: true, logged_in: true, ready: true, ref_code: "ANMINE22" };
-  const free = "https://free.anangeo.com/?ref=ANMINE22";
+  const free = "https://anangeo.com/?ref=ANMINE22";
   const song = "https://song.cccnan.art/?ref=ANMINE22";
   const w = await openWallet({ ...base, referral_count: 2, reward_points: 1200, reward_twd: null }, { hash: "#share" });
   assert.deepEqual(w.links.all("P").filter((p) => p.className === "share-link-url").map((p) => p.textContent), [free, song], "看得到完整連結");
@@ -411,12 +411,12 @@ test("PS-12 錢包開著、在別的分頁登出或換人：回來時舊連結�
   assert.ok(old.every((b) => b.disabled), "還沒確認是誰之前不能複製");
   await w.settle();
   assert.ok(old.every((b) => !b.disabled), "同一個人就恢復，不重畫");
-  assert.equal(urls(w)[0], "https://free.anangeo.com/?ref=ANMINE22");
+  assert.equal(urls(w)[0], "https://anangeo.com/?ref=ANMINE22");
 
   w.session.share = { ...base, ref_code: "ANOTHER2" };
   back();
   await w.settle();
-  assert.deepEqual(urls(w), ["https://free.anangeo.com/?ref=ANOTHER2", "https://song.cccnan.art/?ref=ANOTHER2"]);
+  assert.deepEqual(urls(w), ["https://anangeo.com/?ref=ANOTHER2", "https://song.cccnan.art/?ref=ANOTHER2"]);
 
   w.session.me = false;
   w.session.share = { ok: true, logged_in: false };
