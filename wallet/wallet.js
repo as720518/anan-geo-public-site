@@ -1380,7 +1380,7 @@
   // ---------- 我的推薦連結：兩條連結可複製、可傳 LINE；數字查不到就不顯示 ----------
   // 590 那邊的 ?ref= 與這裡是同一套碼（點數中心 point_accounts.ref_code）。
   var SHARE_LINKS = [
-    { url: "https://anangeo.com/", name: "免費幫店家看看", desc: "傳給開店的朋友，讓他免費看看自己的官網。" },
+    { url: "https://free.anangeo.com/", name: "免費幫店家看看", desc: "傳給開店的朋友，讓他免費看看自己的官網。" },
     { url: "https://song.cccnan.art/", name: "590 客製歌", desc: "傳給想送歌的朋友，先聽，喜歡再付。" },
   ];
 

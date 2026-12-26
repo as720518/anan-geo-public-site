@@ -42,8 +42,13 @@
     return ref ? `${url}?ref=${encodeURIComponent(ref)}` : url;
   }
 
-  function lineShareUrl(url) {
-    return `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
+  function lineShareUrl(url, words) {
+    return `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}${words ? `&text=${encodeURIComponent(words)}` : ""}`;
+  }
+
+  /** 一句話加連結；沒有那句話就只有連結。 */
+  function shareText(words, url) {
+    return words ? `${words}\n${url}` : url;
   }
 
   /** 畫面上把中文網址顯示成看得懂的字；複製出去的一律是原本的編碼網址。 */
@@ -191,7 +196,10 @@
 
   const boxes = []; // 這一頁的面板與文末；要更新就一起更新，不會一個新一個舊
 
-  function createLinkBox() {
+  /** getWords：頁面有放幾句話可選時（/free/），複製與傳送會帶上選到的那一句。 */
+  function createLinkBox(getWords) {
+    const words = () => (getWords ? getWords() : "");
+    const copyLabel = getWords ? "複製文字和連結" : "複製連結";
     const root = el("div", "share-box");
     const label = el("p", "share-label", "這一頁的連結");
     const link = el("p", "share-url");
@@ -199,7 +207,7 @@
     const note = el("p", "share-note");
     note.setAttribute("aria-live", "polite");
     const actions = el("div", "share-actions");
-    const copyBtn = action("button", "copy", "copy", "複製連結");
+    const copyBtn = action("button", "copy", "copy", copyLabel);
     const lineBtn = action("a", "line", "line", "傳給 LINE 朋友");
     lineBtn.target = "_blank";
     lineBtn.rel = "noopener noreferrer";
@@ -228,7 +236,7 @@
       clearTimeout(copyTimer);
       copyBtn.classList.remove("is-done");
       const text = copyBtn.querySelector(".share-action-label");
-      text.textContent = "複製連結";
+      text.textContent = copyLabel;
       copyBtn.replaceChildren(icon("copy"), text);
     }
 
@@ -247,7 +255,7 @@
       const cut = res.ref ? res.url.indexOf("?ref=") : res.url.length;
       link.replaceChildren(el("span", "", readableUrl(res.url.slice(0, cut))));
       if (res.ref) link.append(el("wbr"), el("strong", "", res.url.slice(cut)));
-      lineBtn.href = lineShareUrl(res.url);
+      lineBtn.href = lineShareUrl(res.url, words());
       note.replaceChildren();
       if (res.state === "guest") {
         const login = el("a", "", "登入");
@@ -277,7 +285,7 @@
 
     copyBtn.addEventListener("click", async () => {
       const asked = turn;
-      const ok = await copyText(current);
+      const ok = await copyText(shareText(words(), current));
       if (asked !== turn) return; // 複製途中連結換過了，不顯示舊的「已複製」
       const text = copyBtn.querySelector(".share-action-label");
       clearTimeout(copyTimer);
@@ -289,13 +297,19 @@
     });
 
     moreBtn?.addEventListener("click", () => {
-      navigator.share({ title: pageInfo().title, url: current }).catch(() => {}); // 使用者自己取消也會走到這裡
+      navigator.share({ title: pageInfo().title, url: current, ...(getWords ? { text: words() } : {}) }).catch(() => {}); // 使用者自己取消也會走到這裡
     });
 
     const box = {
       root,
       used: false, // 問過一次才需要跟著更新
       wipe,
+      /** 換一句話：LINE 的連結跟著換，「已複製」收回來 */
+      reword() {
+        if (!current) return;
+        resetCopy();
+        lineBtn.href = lineShareUrl(current, words());
+      },
       load(fresh) {
         const mine = (turn += 1);
         box.used = true;
@@ -414,12 +428,18 @@
   }
 
   function mountEndBlock(slot) {
-    const section = el("section", "share-end");
-    section.setAttribute("aria-label", "分享這一頁");
-    const copy = el("div", "share-end-copy");
-    copy.append(el("h2", "", "覺得有用，傳給一個開店的朋友"), el("p", "", "他可能也正在找這個答案。"));
-    const box = createLinkBox();
-    section.append(copy, box.root);
+    const choices = document.querySelector("[data-share-words]"); // 頁面自己有標題和幾句話，這裡只放連結與按鈕
+    const box = createLinkBox(choices ? () => choices.querySelector("input:checked")?.value || "" : null);
+    let section = box.root;
+    if (choices) {
+      choices.addEventListener("change", box.reword);
+    } else {
+      section = el("section", "share-end");
+      section.setAttribute("aria-label", "分享這一頁");
+      const copy = el("div", "share-end-copy");
+      copy.append(el("h2", "", "覺得有用，傳給一個開店的朋友"), el("p", "", "他可能也正在找這個答案。"));
+      section.append(copy, box.root);
+    }
     slot.replaceChildren(section);
     // 快看到這一塊時才查，不拖慢開頁
     if (typeof IntersectionObserver !== "function") {
@@ -458,7 +478,7 @@
     watchReturn();
   }
 
-  window.AnanShare = Object.freeze({ cleanPageUrl, withRef, lineShareUrl, normalizeRef, isPrivatePath, getLink, copyText, open: openPanel });
+  window.AnanShare = Object.freeze({ cleanPageUrl, withRef, lineShareUrl, shareText, normalizeRef, isPrivatePath, getLink, copyText, open: openPanel });
 
   rememberIncomingRef();
   if (document.currentScript?.getAttribute("data-share") === "off") return;
