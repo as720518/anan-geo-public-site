@@ -488,6 +488,7 @@ function renderShell({ title, description, canonical, ogType = "website", ogImag
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImage)}">
 ${extraHead}  <link rel="stylesheet" href="/styles.css">
+  <script src="/share-panel.js" defer></script>
   ${jsonLdScript(jsonLd)}
 </head>
 <body class="articles-page">
@@ -731,6 +732,8 @@ ${renderProse(article.summary)}
         ${article.threadsPermalink ? `<p class="article-threads"><a href="${escapeHtml(article.threadsPermalink)}" target="_blank" rel="noopener noreferrer">這篇也發在 Threads，去那裡留言 →</a></p>` : ""}
       </article>
 
+      <div data-share-end></div>
+
 ${AUTHOR_BOX_HTML}
 
       <aside class="article-next" aria-label="相關方案與免費健檢">
@@ -959,11 +962,12 @@ export async function handleArticlesRequest(request, env, ctx) {
   }
   seg = seg.normalize("NFKC").toLowerCase();
   const byId = all.find((a) => a.id.toLowerCase() === seg);
-  if (byId) return redirect(articleUrl(byId));
+  // geo-share-1：分享出去的舊網址轉到新網址時，?ref= 要一起帶過去，不然推薦碼會不見
+  if (byId) return redirect(articleUrl(byId) + url.search);
   const short = seg.includes("-") ? seg.slice(seg.lastIndexOf("-") + 1) : seg;
   const article = all.find((a) => a.slug === seg) || all.find((a) => a.shortId === short);
   if (!article) return htmlResponse(renderNotFound(), 404);
-  if (article.slug !== seg) return redirect(articleUrl(article));
+  if (article.slug !== seg) return redirect(articleUrl(article) + url.search);
   return htmlResponse(renderArticlePage(article, all));
 }
 

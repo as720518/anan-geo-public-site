@@ -21,6 +21,9 @@
     unsure: {}, // 品項或券號 → 送出過但不知道有沒有成功（成功才丟掉）
     tab: "shop", // 商店頁現在看哪一頁：shop、mine、ledger
     filter: "", // 商店分類；空的是全部
+    shareToken: 0, // geo-share-1：這一次讀推薦連結的編號
+    shareFor: "", // 推薦連結讀的是誰的（同一個人只讀一次）
+    shareWatch: null,
     doneToken: 0, // 目前結果畫面的編號，避免晚到的資料改到別張結果
   };
 
@@ -1369,17 +1372,139 @@
   }
   // ref-bind-1 end
 
+  // geo-share-1
+  // ---------- 我的推薦連結：兩條連結可複製、可傳 LINE；數字查不到就不顯示 ----------
+  // 590 那邊的 ?ref= 與這裡是同一套碼（點數中心 point_accounts.ref_code）。
+  var SHARE_LINKS = [
+    { url: "https://free.anangeo.com/", name: "免費幫店家看看", desc: "傳給開店的朋友，讓他免費看看自己的官網。" },
+    { url: "https://song.cccnan.art/", name: "590 客製歌", desc: "傳給想送歌的朋友，先聽，喜歡再付。" },
+  ];
+
+  function shareLinkBlock(item, refCode) {
+    var tail = "?ref=" + encodeURIComponent(refCode);
+    var full = item.url + tail;
+    var box = el("div", "share-link");
+    box.appendChild(el("h3", "", item.name));
+    box.appendChild(el("p", "muted", item.desc));
+    var link = el("p", "share-link-url", item.url);
+    link.appendChild(el("wbr")); // 太長時整段推薦碼一起換行
+    link.appendChild(el("strong", "", tail));
+    box.appendChild(link);
+    var copyBtn = el("button", "btn btn-primary", "複製連結");
+    copyBtn.type = "button";
+    copyBtn.setAttribute("aria-label", "複製「" + item.name + "」的連結");
+    copyBtn.addEventListener("click", function () {
+      copyText(full, copyBtn, function () {
+        showNotice("複製沒成功，請長按上面的連結自己複製。", "error");
+      });
+    });
+    box.appendChild(copyBtn);
+    var lineBtn = el("a", "btn btn-ghost", "傳給 LINE 朋友");
+    lineBtn.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(full);
+    lineBtn.target = "_blank";
+    lineBtn.rel = "noopener noreferrer";
+    lineBtn.setAttribute("aria-label", "把「" + item.name + "」傳給 LINE 朋友");
+    box.appendChild(lineBtn);
+    return box;
+  }
+
+  function shareStat(label, value, unit) {
+    var row = el("div");
+    row.appendChild(el("dt", "", label));
+    var dd = el("dd");
+    dd.appendChild(el("strong", "", value.toLocaleString("en-US")));
+    dd.appendChild(document.createTextNode(unit));
+    row.appendChild(dd);
+    return row;
+  }
+
+  function renderShare(data) {
+    var links = $("share-links");
+    var stats = $("share-stats");
+    clear(links);
+    clear(stats);
+    stats.hidden = true;
+    if (!data) {
+      $("share-lead").textContent = "推薦連結暫時讀不到，你的點數不受影響。過一下再試就好。";
+      $("btn-share-load").textContent = "再試一次";
+      $("btn-share-load").hidden = false;
+      return;
+    }
+    if (!data.ready || !data.ref_code) {
+      $("share-lead").textContent = "你的推薦碼還在準備中，過幾分鐘再回來看看。";
+      return;
+    }
+    $("share-lead").textContent = "朋友從你的連結進來，會記得是你介紹的。";
+    SHARE_LINKS.forEach(function (item) {
+      links.appendChild(shareLinkBlock(item, data.ref_code));
+    });
+    if (typeof data.referral_count === "number") stats.appendChild(shareStat("你介紹了", data.referral_count, "位"));
+    if (typeof data.reward_points === "number") stats.appendChild(shareStat("拿到回饋點", data.reward_points, "點"));
+    if (typeof data.reward_twd === "number") stats.appendChild(shareStat("累計分潤（含還沒發的）", data.reward_twd, "元"));
+    stats.hidden = !stats.firstChild;
+  }
+
+  function loadShare() {
+    var token = (state.shareToken += 1);
+    state.shareFor = state.who;
+    $("btn-share-load").hidden = true;
+    if (!$("share-links").firstChild) $("share-lead").textContent = "讀取中…";
+    api("/share?stats=1", "GET").then(function (res) {
+      if (state.shareToken !== token) return; // 等資料時登出、換人或又讀了一次
+      renderShare(res.status === 200 && res.data.ok && res.data.logged_in ? res.data : null);
+    });
+  }
+
+  // 登出或換人：收掉上一個人的連結與數字
+  function resetShare() {
+    state.shareToken += 1;
+    state.shareFor = "";
+    clear($("share-links"));
+    clear($("share-stats"));
+    $("share-stats").hidden = true;
+    $("share-lead").textContent = "";
+    $("btn-share-load").hidden = true;
+  }
+
+  // 滑到這一塊才讀，每次登入只讀一次；很舊的瀏覽器不會通知滑到哪，就給一顆按鈕
+  function watchShare() {
+    if (state.shareFor === state.who || state.shareWatch) return;
+    if (typeof window.IntersectionObserver !== "function") {
+      $("btn-share-load").hidden = false;
+      return;
+    }
+    state.shareWatch = new window.IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      state.shareWatch.disconnect();
+      state.shareWatch = null;
+      loadShare();
+    }, { rootMargin: "300px 0px" });
+    state.shareWatch.observe($("share"));
+  }
+
+  // 從分享面板按「登入」過來（/wallet/#share）：登入後直接捲到這一塊，只捲一次
+  function goToShare() {
+    if (window.location.hash !== "#share" || state.wantShare) return;
+    state.wantShare = true;
+    setTab("shop");
+    var target = $("share");
+    if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ block: "start" });
+  }
+  // geo-share-1 end
+
   function renderWallet(view) {
     // ps-02：換了另一個帳戶登入，就不再沿用上一個人那筆還不確定的操作
     var who = (view.account && view.account.email_masked) || "";
     if (state.who && state.who !== who) {
       state.pendingKeys = {};
       state.unsure = {};
+      resetShare();
     }
     state.who = who;
     state.view = view;
     renderExpiringNotice(view.expiring);
     renderReferral(view.referral);
+    watchShare();
     syncPendingInvite(view);
     $("who").textContent = "登入信箱：" + ((view.account && view.account.email_masked) || "");
     $("bal-free").textContent = String(view.balance.free_points);
@@ -1391,6 +1516,7 @@
     renderLedger(view);
     showView("wallet");
     prefillEntry();
+    goToShare();
   }
 
   // ---------- 動作 ----------
@@ -1532,14 +1658,18 @@
     $("btn-refresh").addEventListener("click", function () {
       if (state.busy) return;
       showNotice("");
+      state.shareFor = "";
       loadWallet({ expiredHint: true });
     });
+
+    $("btn-share-load").addEventListener("click", loadShare);
 
     $("btn-logout").addEventListener("click", function () {
       if (state.busy) return;
       api("/logout", "POST", {}).then(function () {
         state.view = null;
         clearPages();
+        resetShare();
         state.pendingKeys = {};
         state.unsure = {};
         closeDone();

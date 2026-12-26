@@ -388,6 +388,13 @@ export class GeoPointsHubClient {
     return this.requestJson("GET", `/v1/wallet/mine?${sp.toString()}`);
   }
 
+  // geo-share-1：我介紹的朋友與回饋小計（點數中心現在只開給 cccnan_web，geo_web 會收到 403；
+  // 收到 403 就當查不到，錢包不顯示那個數字）
+  getMyReferrals({ accountId }) {
+    const sp = new URLSearchParams({ account_id: String(accountId || "") });
+    return this.requestJson("GET", `/v1/accounts/me/referrals?${sp.toString()}`);
+  }
+
   redeemWalletVoucher({ accountId, skuCode, idempotencyKey }) {
     return this.requestJson("POST", "/v1/wallet/redeem-voucher", {
       account_id: accountId,

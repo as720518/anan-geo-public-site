@@ -7,6 +7,7 @@
  * - GET  /api/wallet/me            本人的回饋點、創作點、即將到期、可換清單、我的券、明細
  * - GET  /api/wallet/ledger        點數明細（ps-06：?kind= 分類、?before= 往前翻）
  * - GET  /api/wallet/mine          我換到的（ps-06：?before= 往前翻）
+ * - GET  /api/wallet/share         我的推薦碼（geo-share-1：?stats=1 另附介紹幾位、拿到多少；沒登入回 logged_in:false，不回 401）
  * - POST /api/wallet/redeem        換體驗券（扣點在 points-hub 只經既有 redeemPoints）
  * - POST /api/wallet/logout        登出
  * - POST /api/wallet/voucher       兌換體驗券（voucher-hub-1：輸入站長發的券號，依券種回下一步）
@@ -346,6 +347,52 @@ function mineRowView(r) {
   };
 }
 
+// geo-share-1：分享面板與「我的推薦連結」。推薦碼格式與站上 app.js、pay.js 相同。
+const SHARE_REF_RE = /^[A-Z0-9][A-Z0-9_-]{3,31}$/;
+const RECENT_LEDGER_LIMIT = 10; // 點數中心 /v1/accounts/summary 的 recent_ledger 最多給 10 筆
+
+function countOrNull(v) {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : null;
+}
+
+/**
+ * 只有「流水全部都在手上」才算得出推薦回饋點；算法同點數中心 getMyReferrals（推薦入帳減退款收回，到期不算）。
+ * 筆數到上限代表可能還有更早的，算不準就回 null（畫面不顯示，不猜）。
+ */
+function referralPointsFromSummary(summary) {
+  const rows = summary?.recent_ledger;
+  if (!Array.isArray(rows) || rows.length >= RECENT_LEDGER_LIMIT) return null;
+  if (summary.account?.partner_status === "active") return null; // 推廣大使拿的是分潤，不是點數
+  let net = 0;
+  for (const row of rows) {
+    const isEarn = row?.tx_type === "earn_referral";
+    const isClawback = row?.tx_type === "clawback" && row?.sku_or_quest_code === "referral_paid_deal";
+    if (isEarn || isClawback) net += Number(row.delta_free || 0) + Number(row.delta_paid || 0);
+  }
+  return Math.max(0, net);
+}
+
+/** 只給畫面要的三樣：碼、幾位、拿到多少。不帶帳號編號、不帶朋友的名字或信箱。 */
+async function readShareInfo(pointsHub, accountId, withStats) {
+  const safe = (fn) => Promise.resolve().then(fn).catch(() => null);
+  const [summary, mine] = await Promise.all([
+    safe(() => pointsHub.getAccountSummary({ accountId })),
+    withStats && typeof pointsHub.getMyReferrals === "function" ? safe(() => pointsHub.getMyReferrals({ accountId })) : null,
+  ]);
+  if (!summary?.ok || summary.account?.id !== accountId) return null;
+  const code = String(summary.account.ref_code || "").trim().toUpperCase();
+  const info = { ready: SHARE_REF_RE.test(code), ref_code: SHARE_REF_RE.test(code) ? code : null };
+  if (!withStats) return info;
+  const own = mine?.ok && mine.account_id === accountId ? mine : null;
+  const reward = own?.rewards && typeof own.rewards === "object" ? own.rewards : null;
+  return {
+    ...info,
+    referral_count: own ? countOrNull(own.referral_count) : null,
+    reward_points: reward?.kind === "points" ? countOrNull(reward.points_total) : reward ? null : referralPointsFromSummary(summary),
+    reward_twd: reward?.kind === "cash" ? countOrNull(reward.total_twd) : null,
+  };
+}
+
 const PAGE_CURSOR_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const LEDGER_KINDS = ["", "earn", "spend", "expire"];
 
@@ -367,6 +414,7 @@ export async function onRequest(context) {
     "/api/wallet/me": "GET",
     "/api/wallet/ledger": "GET",
     "/api/wallet/mine": "GET",
+    "/api/wallet/share": "GET",
     "/api/wallet/redeem": "POST",
     "/api/wallet/logout": "POST",
     "/api/wallet/voucher": "POST",
@@ -460,7 +508,11 @@ export async function onRequest(context) {
 
   // 以下都要先登入；帳戶一律取自會話
   const session = await readSession(request, env);
-  if (!session) return jsonResponse(AUTH_REQUIRED, 401);
+  if (!session) {
+    // geo-share-1：沒登入也能分享，所以這支不回 401，只說還沒登入
+    if (pathname === "/api/wallet/share") return jsonResponse({ ok: true, logged_in: false });
+    return jsonResponse(AUTH_REQUIRED, 401);
+  }
   if (!pointsHub) return hubUnavailable();
 
   // 4. 看餘額、明細、我的券
@@ -502,6 +554,18 @@ export async function onRequest(context) {
       session_expires_at: session.exp,
       server_now: getNowSec(env),
     });
+  }
+
+  // 4.05 geo-share-1：我的推薦碼。看誰的一律看會話，網址帶來的帳號不看
+  if (pathname === "/api/wallet/share") {
+    const info = await readShareInfo(pointsHub, session.accountId, reqUrl.searchParams.get("stats") === "1");
+    if (!info) {
+      return jsonResponse(
+        { ok: false, logged_in: true, code: "SHARE_UNAVAILABLE", error: "推薦連結暫時讀不到，請過一下再試。" },
+        503
+      );
+    }
+    return jsonResponse({ ok: true, logged_in: true, ...info });
   }
 
   // 4.1 ps-06：明細與我換到的。看誰的一律看會話；翻頁位置由帳本檢查是不是這個人自己的

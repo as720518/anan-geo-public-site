@@ -140,6 +140,24 @@
     .expiring-notice { border: 2px solid var(--accent-coral); border-radius: 14px; padding: 12px 14px; margin: 16px 0 14px; font-size: 1.375rem; font-weight: 700; }
     .expiring-notice .btn-link { display: block; text-align: left; }
 
+    /* geo-share-1：我的推薦連結 */
+    #share p { text-wrap: pretty; }
+    .share-link { padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--border-subtle); }
+    .share-link h3 { margin: 0; font-size: 1.375rem; line-height: 1.4; font-weight: 700; }
+    .share-link .muted { margin: 2px 0 12px; }
+    .share-link-url {
+      margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-canvas);
+      font-size: 1.25rem; line-height: 1.5; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all;
+    }
+    .share-link-url strong { color: var(--accent-brass); font-weight: 600; white-space: nowrap; }
+    .share-link .btn { text-align: center; text-decoration: none; }
+    .share-link .btn + .btn { margin-top: 10px; }
+    .share-stats { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 0; padding: 20px 0 0; border-top: 1px solid var(--border-subtle); }
+    .share-stats div { min-width: 0; }
+    .share-stats dt { color: var(--ink-secondary); font-size: 1.125rem; }
+    .share-stats dd { margin: 0; font-size: 1.25rem; }
+    .share-stats strong { font-family: var(--font-display); font-size: 2.25rem; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; }
+
     .rules { color: var(--ink-secondary); font-size: 1.125rem; padding-left: 22px; margin: 0; }
     .rules li + li { margin-top: 6px; }
     .foot { text-align: center; margin-top: 8px; }
@@ -225,7 +243,7 @@
     .shop-tabs button:focus-visible, .shop-filters button:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: 2px; }
     .is-shop .shop-section { background: none; border: 0; border-radius: 0; padding: 0; }
     .is-shop #h-items { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .is-shop #h-items, .is-shop #voucher, .is-shop #h-ledger, .is-shop #notice { scroll-margin-top: 10rem; }
+    .is-shop #h-items, .is-shop #share, .is-shop #voucher, .is-shop #h-ledger, .is-shop #notice { scroll-margin-top: 10rem; }
     .shop-card { border: 1px solid var(--border-subtle); border-radius: 20px; padding: 18px 16px; background: var(--bg-surface); }
     .shop-card + .shop-card { margin-top: 14px; }
     .shop-card p { margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -274,7 +292,7 @@
       .shop-bar-row { position: sticky; top: 0; z-index: 5; margin: 0 -16px 10px; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-strong); }
       .shop-bar .btn-link { display: none; }
       .shop-bar-soon { margin-bottom: 12px; }
-      .is-shop #h-items, .is-shop #voucher, .is-shop #h-ledger, .is-shop #notice { scroll-margin-top: 4rem; }
+      .is-shop #h-items, .is-shop #share, .is-shop #voucher, .is-shop #h-ledger, .is-shop #notice { scroll-margin-top: 4rem; }
       .shop-head { flex-wrap: wrap; }
       .shop-name { flex-basis: calc(100% - 48px); }
       .sheet-actions { grid-template-columns: minmax(0, 1fr); }
@@ -402,6 +420,15 @@
           <button type="button" id="referral-decline-btn" class="btn">先不要</button>
         </div>
         <p id="referral-note" class="referral-note"></p>
+      </section>
+
+      <!-- geo-share-1：我的推薦連結（連結與數字由 wallet.js 依登入的人填） -->
+      <section id="share" class="card on-shop" aria-labelledby="h-share">
+        <h2 id="h-share">我的推薦連結</h2>
+        <p id="share-lead" class="lead"></p>
+        <div id="share-links"></div>
+        <button id="btn-share-load" type="button" class="btn btn-ghost" hidden>顯示我的推薦連結</button>
+        <dl id="share-stats" class="share-stats" hidden></dl>
       </section>
 
       <section id="voucher" class="card on-shop" aria-labelledby="h-entry">
