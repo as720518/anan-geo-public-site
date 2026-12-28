@@ -86,9 +86,12 @@ test("CP-3 NT$3,800 卡預設三行，點「看完整內容」才展開；退款
 });
 
 test("CP-4 首屏數字與來源不變，講成白話；41→89 不寫成免費工具的分數", () => {
-  const t = text(hero());
+  // geo-small-shop-1：另核對 M07 的日期和交期，原抽測的數字仍逐一比對。
+  const sample = pick(hero(), /<figure class="answer-sample"[^>]*>[\s\S]*?<\/figure>/, "M07 節錄");
+  assert.deepEqual(text(sample).match(/\d+/g), ["1", "10", "2026", "12", "28"]);
+  const t = text(hero().replace(sample, ""));
   for (const w of ["0/22", "50%", "1,298", "7/7", "41", "89", "一個品牌", "每家店"]) assert.ok(t.includes(w), w);
-  assert.deepEqual([...new Set(t.match(/\d[\d,]*(?:\/\d+)?%?/g))].sort(), ["0/22", "1,298", "10", "41", "50%", "7/7", "89"].sort());
+  assert.deepEqual([...new Set(t.match(/\d[\d,]*(?:\/\d+)?%?/g))].sort(), ["0/22", "1,298", "10", "11/18", "14", "2", "24", "35", "41", "50%", "7", "7/7", "89"].sort());
   assert.doesNotMatch(t, /文字結構|露出|原答|讀得懂的/);
   assert.ok(t.includes(FREE));
   assert.doesNotMatch(text(pick(hero(), /<p class="hero-note">[\s\S]*?<\/p>/, "按鈕下說明")), /41|89/);

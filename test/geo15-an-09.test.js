@@ -50,15 +50,18 @@ test("驗收 1：首頁 H1 不再用「它」指 ChatGPT，直接寫出 ChatGPT"
   assert.ok(h1Text.includes("主動點名你"), `首頁 H1 要保留「主動點名你」的意思：${h1Text}`);
 });
 
-test("驗收 2：首頁與方案頁（/all/）可見文字 0 處「我們」", () => {
-  assert.equal(countWord(homeText, "我們"), 0, "首頁仍有「我們」");
+test("驗收 2：除了首屏自家音樂網站指定出處句，首頁與方案頁（/all/）可見文字 0 處「我們」", () => {
+  assert.equal(countWord(homeText.replace("我們自己的音樂網站，11/18～24 問 ChatGPT，14 題出現 7 題", ""), "我們"), 0, "首頁仍有「我們」");
   assert.equal(countWord(allText, "我們"), 0, "方案頁 /all/ 仍有「我們」");
 });
 
-test("驗收 3：首頁與方案頁（/all/）可見文字 0 處獨立「它」", () => {
+test("驗收 3：除了發文幫手指定句，首頁與方案頁（/all/）可見文字 0 處獨立「它」", () => {
   // 「其他」是普通詞，不算代名詞；先移除再數。
   const stripOther = (s) => s.replace(/其他/g, "");
-  assert.equal(countWord(stripOther(homeText), "它"), 0, "首頁仍有代名詞「它」");
+  // geo-small-shop-1 指定發文幫手原句，只容許這一次。
+  const helper = "你講一句話，它寫好，你看過按確認才發；目前發官網和 Threads";
+  assert.ok(homeText.includes(helper));
+  assert.equal(countWord(stripOther(homeText.replace(helper, "")), "它"), 0, "首頁仍有代名詞「它」");
   assert.equal(countWord(stripOther(allText), "它"), 0, "方案頁 /all/ 仍有代名詞「它」");
 });
 

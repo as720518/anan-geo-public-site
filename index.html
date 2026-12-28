@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店</title>
-  <meta name="description" content="阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 ChatGPT 讀得懂的文字結構，提供免費看網站分數、1,298 筆跨平台實測證據與透明價目方案。">
+  <meta name="description" content="阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 ChatGPT 讀得懂的文字結構，提供免費看網站分數、累積 1,298 筆跨平台實測證據與透明價目方案。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://anangeo.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="阿男 GEO 實戰工坊">
   <meta property="og:title" content="阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店">
-  <meta property="og:description" content="免費看網站分數、1,298 筆實測原答證據與透明價目方案，幫台灣實體小店與工作室把店名、價目與官方 LINE 寫清楚。">
+  <meta property="og:description" content="免費看網站分數、累積 1,298 筆實測原答證據與透明價目方案，幫台灣實體小店與工作室把店名、價目與官方 LINE 寫清楚。">
   <meta property="og:url" content="https://anangeo.com/">
   <meta property="og:image" content="https://anangeo.com/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店">
-  <meta name="twitter:description" content="以 1,298 筆實測原答證據與 6 維體檢為核心的 GEO 實戰工坊，提供免費看網站分數與透明方案。">
+  <meta name="twitter:description" content="以累積 1,298 筆實測原答證據與 6 維體檢為核心的 GEO 實戰工坊，提供免費看網站分數與透明方案。">
   <meta name="twitter:image" content="https://anangeo.com/og-cover.png">
   <link rel="stylesheet" href="./styles.css">
   <style>
@@ -119,15 +119,75 @@
       letter-spacing: 0.01em;
       color: var(--ink-primary);
     }
-    body.geo-landing .hero-sub {
-      margin: 0 0 22px;
+    /* 問句靠右，回答保留原文，圈出被提到的店名。 */
+    .answer-sample { margin: 0 0 14px; }
+    .sample-phone {
+      padding: 22px 19px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      background: var(--bg-canvas);
+      box-shadow: inset 0 0 0 4px var(--bg-elevated), 0 12px 26px #0002;
       font-size: 15px;
+      text-wrap: pretty;
+    }
+    .sample-phone::before {
+      content: "";
+      display: block;
+      margin: -11px auto 13px;
+      width: 42px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--border-strong);
+    }
+    .sample-question {
+      margin: 0 0 12px auto;
+      max-width: 95%;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border-radius: 15px 15px 3px 15px;
+    }
+    .sample-phone blockquote { margin: 0; color: var(--ink-secondary); }
+    .sample-phone strong { color: var(--ink-primary); line-height: 2.25; font-size: 16px; }
+    .sample-phone mark {
+      background: none;
+      color: var(--accent-brass);
+      border: 2px solid;
+      border-radius: 50%;
+      padding: 4px 8px;
+    }
+    .answer-sample figcaption {
+      margin-top: 10px;
       color: var(--ink-secondary);
-      line-height: 1.65;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    @media (min-width: 920px) {
+      body.geo-landing .topbar-inner,
+      body.geo-landing .hero .shell { max-width: 1000px; }
+      body.geo-landing .hero .shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 370px;
+        column-gap: 7%;
+        align-content: center;
+      }
+      .answer-sample { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin: 0; }
+      .sample-phone { padding: 30px 26px; font-size: 17px; line-height: 1.8; }
+      .sample-phone::before { margin-bottom: 24px; }
+      .sample-question { margin-bottom: 24px; }
+      .sample-phone strong { font-size: 19px; }
+      body.geo-landing .hero h1 { font-size: 36px; text-wrap: balance; }
+    }
+    @media (max-width: 919px) {
+      body.geo-landing .hero { min-height: calc(100svh - 57px - var(--help-height)); padding: 20px 0 24px; }
+      body.geo-landing .kicker { margin-bottom: 6px; }
+      body.geo-landing .hero h1 { font-size: clamp(23px, 6.25vw, 30px); text-wrap: balance; }
+      body.geo-landing .hero .proof { margin-bottom: 12px; padding: 12px 14px 0; }
+      body.geo-landing .hero .hero-note { margin-top: 6px; }
     }
     /* geo-compare-1：改網站前後，用兩條長度直接看 */
     body.geo-landing .proof {
-      padding: 15px 16px 14px;
+      padding: 15px 16px 0;
       margin-bottom: 20px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -144,7 +204,21 @@
     body.geo-landing .proof-num { color: var(--ink-secondary); white-space: nowrap; }
     body.geo-landing .proof-num b { font-size: 17px; font-weight: 700; color: var(--ink-primary); font-variant-numeric: tabular-nums; }
     body.geo-landing .proof-row.is-after b { font-size: 21px; color: var(--accent-teal); }
-    body.geo-landing .proof-note { margin: 11px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-secondary); text-wrap: pretty; }
+    .proof-method summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      font-size: clamp(13px, 1.5vw, 14px);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      list-style: none;
+    }
+    .proof-method summary::-webkit-details-marker { display: none; }
+    .proof-method summary span { color: var(--accent-brass); white-space: nowrap; }
+    .proof-method[open] .fold-open, .proof-method:not([open]) .fold-close { display: none; }
+    body.geo-landing .proof-sub { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-secondary); text-wrap: pretty; }
+    body.geo-landing .proof-note { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-secondary); text-wrap: pretty; }
 
     /* Primary Button */
     body.geo-landing .btn-primary {
@@ -233,6 +307,13 @@
       font-size: 12.5px;
       color: var(--ink-muted);
     }
+    body.geo-landing .check-nosite {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: center;
+    }
+    body.geo-landing .check-nosite a { display: inline-block; }
 
     /* geo-compare-1：免費的和付費的差在哪 */
     body.geo-landing #quick-check, body.geo-landing #compare { scroll-margin-top: 56px; }
@@ -258,6 +339,28 @@
     body.geo-landing .cmp-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(217, 167, 74, 0.45); text-underline-offset: 5px; }
     body.geo-landing .cmp-links a:focus-visible, body.geo-landing .card-fold summary:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: 3px; border-radius: 6px; }
 
+    /* 小店版：費率與全年合計在收合時也可讀。 */
+    body.geo-landing .price-card.shop-plan {
+      border-color: var(--accent-brass);
+      background: linear-gradient(160deg, var(--accent-brass-soft), var(--bg-surface) 60%);
+      padding: 20px;
+      margin: 16px 0 26px;
+    }
+    .shop-plan h3 { margin: 0; font: 700 24px/1.4 var(--font-display); }
+    .shop-prices, .shop-totals { display: grid; gap: 8px; margin: 12px 0 0; }
+    .shop-plan dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .shop-plan dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .shop-prices dd { color: var(--ink-secondary); font-size: 14px; }
+    .shop-prices strong { color: var(--accent-brass); font-size: 24px; }
+    .shop-cancel, .shop-extra { margin: 4px 0 0; font-size: 14px; color: var(--ink-secondary); }
+    .shop-cancel { text-align: right; }
+    .shop-totals { padding-top: 14px; border-top: 1px solid var(--border-strong); }
+    .shop-totals dd { font-weight: 700; }
+    .shop-plan .card-fold-body p { margin: 0 0 12px; font-size: 15px; text-wrap: pretty; }
+    .shop-plan .btn-primary { margin-top: 8px; }
+    .shop-plan .btn-primary:active { transform: translateY(1px); }
+    body.geo-landing .card-price .daily-rate { display: block; text-align: right; font: 500 14px/1.5 var(--font-sans); }
+    .semi-includes { margin: 10px 0; font-size: 15px; text-wrap: pretty; }
     /* 3 Pricing Cards + 版面 C「適合誰」小標 */
     body.geo-landing .price-stack {
       display: flex;
@@ -467,8 +570,21 @@
     body.geo-landing .more-plans-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
       padding: 9px 0;
       border-bottom: 1px solid var(--border-subtle);
+    }
+    body.geo-landing .more-plans-row strong {
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--ink-primary);
+    }
+    body.geo-landing .more-plans-row .daily-rate {
+      display: block;
+      font: 500 12px/1.45 var(--font-sans);
+      color: var(--ink-secondary);
     }
     body.geo-landing .more-plans-row:last-of-type { border-bottom: none; }
     body.geo-landing .rules-note {
@@ -576,6 +692,69 @@
     body.geo-landing .site-footer .footer-legal a {
       color: var(--ink-secondary);
     }
+    @media (max-width: 919px) {
+      /* 底欄獨佔一整行，錨點、鍵盤焦點與頁尾都留出可讀空間。 */
+      html {
+        --help-height: calc(64px + env(safe-area-inset-bottom, 0px));
+        --help-bottom: calc(var(--help-height) + var(--keyboard, 0px));
+        scroll-padding-block: 64px calc(var(--help-bottom) + 12px);
+      }
+      body.geo-landing .proof-lead { text-wrap: balance; }
+      body.geo-landing .semi-includes { word-break: keep-all; overflow-wrap: anywhere; }
+      body.geo-landing .url-input,
+      body.geo-landing .help-geo-input { font-size: 16px; }
+      body.geo-landing .site-footer { padding-bottom: calc(var(--help-bottom) + 16px); }
+      body.geo-landing .help-geo-group {
+        --help-right: calc(20px + env(safe-area-inset-right, 0px));
+        inset: auto 0 var(--keyboard, 0px);
+        height: var(--help-height);
+        z-index: 21;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 8px var(--help-right) 0 20px;
+        background: var(--bg-canvas);
+        box-shadow: inset 0 1px var(--border-subtle);
+      }
+      .help-geo-toggle {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--bg-canvas);
+        background: var(--accent-brass);
+        color: var(--bg-canvas);
+        box-shadow: 0 3px 10px #0004;
+        cursor: pointer;
+      }
+      .help-geo-toggle:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: 2px; }
+      .help-geo-toggle[aria-expanded="true"] { background: var(--ink-primary); }
+      .help-geo-options {
+        position: absolute;
+        right: var(--help-right);
+        bottom: calc(100% + 8px);
+        max-height: calc(var(--visible-height, 100dvh) - var(--help-height) - 16px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        display: grid;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: 18px;
+        background: var(--bg-canvas);
+        box-shadow: 0 8px 24px #0005;
+        visibility: hidden;
+      }
+      .help-geo-toggle[aria-expanded="true"] + .help-geo-options { visibility: visible; }
+      body.geo-landing .help-geo-options .help-geo-human { color: var(--ink-primary); }
+      body.geo-landing .help-geo-panel {
+        z-index: 21;
+        right: 12px;
+        bottom: calc(var(--help-bottom) + 8px);
+        max-height: min(72vh, 620px, calc(var(--visible-height, 100dvh) - var(--help-height) - 16px));
+      }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -589,13 +768,13 @@
         "alternateName": "Anan GEO Workshop",
         "inLanguage": "zh-Hant",
         "publisher": { "@id": "https://anangeo.com/#organization" },
-        "description": "以 1,298 筆實測原答、6 維體檢、AI 舊價破案實錄與 12 題準備度自檢為核心的公開 GEO 實戰方法與案例站。"
+        "description": "以累積 1,298 筆實測原答、6 維體檢、AI 舊價破案實錄與 12 題準備度自檢為核心的公開 GEO 實戰方法與案例站。"
       },
       {
         "@type": "Organization",
         "@id": "https://anangeo.com/#organization",
         "name": "阿男 GEO 實戰工坊",
-        "alternateName": ["Anan GEO Workshop", "阿男 GEO", "張簡俊男 GEO 實戰工坊"],
+        "alternateName": ["Anan GEO Workshop", "阿男 GEO", "GEO 發文幫手"],
         "url": "https://anangeo.com/",
         "logo": "https://anangeo.com/og-cover.png",
         "image": "https://anangeo.com/og-cover.png",
@@ -622,8 +801,8 @@
       {
         "@type": "Person",
         "@id": "https://anangeo.com/#founder",
-        "name": "阿男音樂｜張簡俊男",
-        "alternateName": ["阿男", "張簡俊男", "阿男音樂", "阿男 GEO 實戰工坊"],
+        "name": "阿男",
+        "alternateName": ["阿男音樂", "阿男 GEO 實戰工坊"],
         "jobTitle": ["GEO 實戰顧問", "音樂創作人"],
         "url": "https://www.cccnan.art/",
         "worksFor": { "@id": "https://anangeo.com/#organization" },
@@ -641,7 +820,7 @@
         "@id": "https://anangeo.com/#webpage",
         "url": "https://anangeo.com/",
         "name": "阿男 GEO 實戰工坊｜讓 ChatGPT 與 Google 推薦你的店",
-        "description": "阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 ChatGPT 讀得懂的文字結構，提供免費看網站分數、1,298 筆跨平台實測證據與透明價目方案。",
+        "description": "阿男 GEO 實戰工坊：把官網整理成搜尋引擎與 ChatGPT 讀得懂的文字結構，提供免費看網站分數、累積 1,298 筆跨平台實測證據與透明價目方案。",
         "inLanguage": "zh-Hant",
         "isPartOf": { "@id": "https://anangeo.com/#website" },
         "about": { "@id": "https://anangeo.com/#organization" },
@@ -657,7 +836,7 @@
         "url": "https://anangeo.com/all/#services",
         "provider": { "@id": "https://anangeo.com/#organization" },
         "areaServed": ["TW", "Worldwide"],
-        "description": "提供不承諾 AI 排名、以可驗證原答證據與結構化檔案為交付核心的兩層（入門／企業級）品牌 GEO 診斷與改造服務（與客製紀念歌曲服務品牌分開）。",
+        "description": "提供單次 GEO 健檢、小店官網改造、自助發文幫手、半代操與全代操月度整理及企業專案，不承諾排名，以可驗證原答證據與結構化檔案交付（與客製紀念歌曲品牌阿男音樂分開營運）。",
         "offers": [
           {
             "@type": "Offer",
@@ -775,7 +954,7 @@
             "name": "想開始的話，要先準備什麼？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問的真實問句；阿男會在 LINE 回覆下一步。"
+              "text": "加官方 LINE @954pwtpz，先傳店名和地區就好，找不到網址也沒關係，我先幫你看；價錢、想多接哪種客人、客人常問的話，開工前再一起整理。"
             }
           }
         ]
@@ -804,14 +983,18 @@
   </header>
 
   <main id="main">
-    <!-- 第 1 屏：一句話 ＋ 一個抽測證據（0/22→50%） ＋ 唯一主按鈕「免費看網站分數」 -->
+    <!-- 第 1 屏：實際問答與品牌抽測分開標示 -->
     <section class="hero" id="top">
       <div class="shell">
-        <p class="kicker">台灣實體小店・工作室官網整理</p>
+        <p class="kicker">小店官網整理・寫清楚店名、價目和 LINE</p>
         <h1>客人問 ChatGPT 找店時，讓 ChatGPT 主動點名你。</h1>
-        <p class="hero-sub">
-          把店名、價目和官方 LINE 在官網上寫清楚，<span class="keep">ChatGPT 才讀得到、講得對。</span>
-        </p>
+        <figure class="answer-sample" aria-label="手機裡的 ChatGPT 回答">
+          <div class="sample-phone">
+            <p class="sample-question">想送男朋友一首專屬生日歌，下週就要，台灣有客製歌曲推薦嗎？來得及嗎？</p>
+            <blockquote><strong><mark>阿男音樂</mark>｜最推薦趕時間的你</strong><br>交期：1～10 天，可接急件<br>可以由創作者真人演唱，也可以自己錄唱。…</blockquote>
+          </div>
+          <figcaption>用 ChatGPT（Codex 連網）問到的真實回答節錄<br><time datetime="2026-12-28">2026-12-28</time> 問，每次回答可能不同。<br>「阿男音樂」是阿男自己的品牌。</figcaption>
+        </figure>
 
         <div class="proof">
           <p class="proof-lead">客人沒講店名時，回答裡有沒有出現這家店</p>
@@ -825,7 +1008,11 @@
               <dd><span class="proof-track" aria-hidden="true"><i></i></span><span class="proof-num"><b>50%</b> 有出現</span></dd>
             </div>
           </dl>
-          <p class="proof-note">這是一個品牌的抽測，累積 1,298 筆回答，每家店結果不同。改網站後是 ChatGPT 和 Perplexity 的結果，問官方 LINE 都是 7/7 答對。<span class="keep">整站體檢 41 分到 89 分。</span></p>
+          <p class="proof-sub">我們自己的音樂網站，11/18～24 問 ChatGPT，14 題出現 7 題。</p>
+          <details class="proof-method">
+            <summary>一個品牌的抽測，每家店結果不同。<span class="fold-open">看數據來源</span><span class="fold-close">收起</span></summary>
+            <p class="proof-note">1,298 筆是 35 天跨平台累積資料，不是這次 14 題的分母。同一批 11/18～24 抽測，ChatGPT 14 題出現 7 題、Perplexity 正文點名 14 題 2 題；問官方 LINE 兩邊都是 7/7 答對。<span class="keep">整站體檢 41 分到 89 分。</span></p>
+          </details>
         </div>
 
         <a class="btn-primary" href="/all/#live-check">免費看網站分數</a>
@@ -855,6 +1042,7 @@
             <span>免填信箱先看總分</span>
             <a href="/all/?url=https%3A%2F%2Fanangeo.com#live-check">試測現站範例</a>
           </div>
+          <p class="check-nosite"><a href="/free/#no-site">只有臉書、IG 或 Google 地圖？看這三句怎麼問</a></p>
         </form>
         <p class="hero-note"><a href="/free-check/">分數看哪幾項、看不到什麼？先看說明</a></p>
       </div>
@@ -900,11 +1088,33 @@
       </div>
     </section>
 
-    <!-- 第 3 屏：價格只放 3 張主力卡（加入版面 C「適合誰」小標）＋ 其餘收進「看全部方案」 -->
+    <!-- 價目表：小店版組合、三張單項方案與其他方案 -->
     <section class="act" id="pricing">
       <div class="shell">
         <h2 class="act-title">透明價目表</h2>
-        <p class="act-desc">先單次摸底、自己輕量發，或交給阿男做 AI 搜尋整理與月度校準。</p>
+
+        <article class="price-card shop-plan">
+          <h3>小店版</h3>
+          <dl class="shop-prices">
+            <div><dt>官網改造</dt><dd><strong>18,000</strong> 元／一次</dd></div>
+            <div><dt>發文幫手</dt><dd><strong>590</strong> 元／月</dd></div>
+          </dl>
+          <p class="shop-cancel">不自動扣款，想停就停。</p>
+          <dl class="shop-totals">
+            <div><dt>第一年合計</dt><dd>25,080 元</dd></div>
+            <div><dt>第二年起一年</dt><dd>7,080 元</dd></div>
+          </dl>
+          <p class="shop-extra">按全年使用計算，網域與主機費另計。</p>
+          <details class="card-fold">
+            <summary><span class="fold-open">看完整內容</span><span class="fold-close">收起</span></summary>
+            <div class="card-fold-body">
+              <p>官網改造費只付一次，付清交件後，網站歸你。</p>
+              <p>你講一句話，它寫好，你看過按確認才發；目前發官網和 Threads。</p>
+              <p>另附老闆小秘書基本版、LINE 圖文選單一張。選單用店家自己的官方帳號，做一次。</p>
+            </div>
+          </details>
+          <a class="btn-primary" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 詢問小店版</a>
+        </article>
 
         <div class="price-choose" aria-labelledby="price-choose-title">
           <h3 class="price-choose-title" id="price-choose-title">先想清楚你要的是哪一種</h3>
@@ -986,9 +1196,10 @@
             <span class="fit-tag">適合：店忙想把官網、商家與 AI 搜尋穩穩整理好</span>
             <div class="card-top">
               <h3>半代操</h3>
-              <span class="card-price mono">NT$4,800<small>／月起</small></span>
+              <span class="card-price mono">NT$4,800<small>／月起</small><small class="daily-rate">一天約 160 元</small><small class="daily-rate">首付 3 個月 14,400 元</small></span>
             </div>
-            <p class="card-summary">在地小店 AI 搜尋整理與月度校準（4,800 方案起）：標準資訊表＋三端一致＋技術巡檢、服務頁／CIT 微調與 FAQ、Google 商家與公開名錄／合作提案（不保證刊登、不買假評）、實拍影音腳本、內含 590 自助發文幫手（官網＋Threads）與草稿一鍵確認（零手工代發）、80 格探針＋4 層月報（代操 3 個月起、每月限名額、隨時可停照退款規則退，不保證排名）。</p>
+            <p class="semi-includes">已含發文幫手與小秘書，不用再加 590 元。</p>
+            <p class="card-summary">在地小店 AI 搜尋整理與月度校準（4,800 方案起）：標準資訊表＋三端一致＋技術巡檢、服務頁／CIT 微調與 FAQ、Google 商家與公開名錄／合作提案（不保證刊登、不買假評）、實拍影音腳本、內含 590 自助發文幫手（官網＋Threads）與草稿一鍵確認（零手工代發）、80 格探針＋4 層月報（代操 3 個月起、首付 14,400 元，隨時可停照退款規則退，不保證排名）。</p>
             <p class="card-note">每月抽查 5 條三個月前發布的連結是否還在，失效的列出下一步；原稿與圖檔每月一併交給你，所有權歸店家。</p>
             <div data-home-plan-scope="semi-8x2">
               <dl class="card-scope" aria-label="半代操 4,800 方案 範圍與驗收">
@@ -1007,7 +1218,7 @@
               </dl>
             </div><!-- /home-plan-scope -->
             <p class="card-diy">這種情況你自己做就夠：價目、服務說明都寫清楚了，店裡也有人能每週更新，選自助版或只做健檢就好，不必買半代操。</p>
-            <a class="card-link" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 確認名額 →</a>
+            <a class="card-link" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 問每月會幫你做什麼 →</a>
           </article>
         </div>
 
@@ -1020,7 +1231,7 @@
             <div class="more-plan-block">
               <div class="more-plans-row">
                 <span>半代操 6,800 方案（服務頁 2 頁、FAQ 8 題、每月 4 封合作提案＋補鏈、影音每月 1 支、4～8 則草稿與同行對照）</span>
-                <strong class="mono">NT$6,800／月</strong>
+                <strong class="mono">NT$6,800／月<small class="daily-rate">首付 3 個月 20,400 元</small></strong>
               </div>
               <div data-home-plan-scope="semi-12x3">
                 <dl class="card-scope" aria-label="半代操 6,800 方案 範圍與驗收">
@@ -1042,7 +1253,7 @@
             <div class="more-plan-block">
               <div class="more-plans-row">
                 <span>全代操＋GEO（含半代操 6,800 全部＋阿男代發社群與商家貼文、代剪影片）</span>
-                <strong class="mono">NT$16,800／月</strong>
+                <strong class="mono">NT$16,800／月<small class="daily-rate">首付 3 個月 50,400 元</small></strong>
               </div>
               <div data-home-plan-scope="full-geo">
                 <dl class="card-scope" aria-label="全代操＋GEO 範圍與驗收">
@@ -1099,7 +1310,7 @@
           </details>
           <details class="faq-item">
             <summary><span><span class="faq-q-num">Q5.</span> 想開始的話，要先準備什麼？</span></summary>
-            <div class="faq-answer"><p>加官方 LINE @954pwtpz，傳店名、官網或商家網址、主要服務與價錢，告訴我你最想多接哪一種客人（舉一筆最想要的訂單），再給 3 個這種客人會問的真實問句；阿男會在 LINE 回覆下一步。</p></div>
+            <div class="faq-answer"><p>加官方 LINE @954pwtpz，先傳店名和地區就好，找不到網址也沒關係，我先幫你看；價錢、想多接哪種客人、客人常問的話，開工前再一起整理。</p></div>
           </details>
         </div>
       </div>

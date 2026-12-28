@@ -67,7 +67,10 @@ test("Q1 首頁價目區：先想清楚哪一種＋三張卡各一行「這種�
   assert.ok(text.includes("只想要固定數量的文章") && text.includes("自助發文幫手"), "只要文章數量→自助");
   assert.ok(/問ChatGPT、Google時找得到你、說得對/.test(text) && /健檢或半代操/.test(text), "要被找到、說得對→健檢或半代操");
   const cards = [...pricing.matchAll(/<article class="price-card[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
-  assert.equal(cards.length, 3, "三張主力卡");
+  assert.equal(cards.length, 4, "小店版組合與三張原有主力卡");
+  const shop = strip(cards.shift());
+  assert.match(shop, /^小店版官網改造18,000元／一次發文幫手590元／月/);
+  assert.match(shop, /第一年合計25,080元第二年起一年7,080元/);
   for (const c of cards) {
     const diy = c.match(/<p class="card-diy">([\s\S]*?)<\/p>/);
     assert.ok(diy, "每張卡要有一行 card-diy");
@@ -80,11 +83,12 @@ test("Q1 首頁價目區：先想清楚哪一種＋三張卡各一行「這種�
   assert.ok(semi.includes(strip(OWNERSHIP)), "半代操要寫原稿歸屬");
 });
 
-test("Q2 首頁 Q5：可見文字與 FAQPage 都改成先講最想多接哪一種客人", () => {
+test("Q2 首頁 Q5：可見文字與 FAQPage 都改成先傳店名和地區就好（geo-truth-1）", () => {
   const home = read("index.html");
   const visible = section(home, /<section class="act" id="home-faq">([\s\S]*?)<\/section>/, "首頁 FAQ");
-  assert.ok(visible.includes(TARGET), "可見 Q5 要有新說法");
-  assert.ok(faqLd(home).includes(TARGET), "FAQPage 要同步");
+  const homeTarget = "先傳店名和地區就好，找不到網址也沒關係，我先幫你看；價錢、想多接哪種客人、客人常問的話，開工前再一起整理。";
+  assert.ok(visible.includes(homeTarget), "可見 Q5 要有新說法");
+  assert.ok(faqLd(home).includes(homeTarget), "FAQPage 要同步");
   assert.equal(OLD_ASK.test(home), false, "舊說法要拿掉");
 });
 
