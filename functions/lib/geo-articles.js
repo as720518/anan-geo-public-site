@@ -25,7 +25,8 @@ const MEMO_TTL_MS = 60 * 1000;
 const MEMO_TTL_FAIL_MS = 10 * 1000;
 const SITE_NAME = "阿男 GEO 實戰工坊";
 const AUTHOR_NAME = "阿男";
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-cover.png`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-geo-20261229.jpg`;
+const DEFAULT_OG_ALT = "讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。";
 
 export const ARTICLE_CATEGORIES = [
   { key: "website", label: "官網改造" },
@@ -464,6 +465,7 @@ const footerHtml = (updated) => `  <footer class="site-footer">
   </script>`;
 
 function renderShell({ title, description, canonical, ogType = "website", ogImage = DEFAULT_OG_IMAGE, extraHead = "", jsonLd, body, noindex = false, updated = formatTaipeiDate(new Date().toISOString()) }) {
+  const isDefaultImage = ogImage === DEFAULT_OG_IMAGE;
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -482,11 +484,16 @@ function renderShell({ title, description, canonical, ogType = "website", ogImag
   <meta property="og:title" content="${escapeHtml(title.replace(/｜阿男 GEO 實戰工坊$/, ""))}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta property="og:image" content="${escapeHtml(ogImage)}">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">${isDefaultImage ? `
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${DEFAULT_OG_ALT}">` : ""}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImage)}">${isDefaultImage ? `
+  <meta name="twitter:image:alt" content="${DEFAULT_OG_ALT}">` : ""}
 ${extraHead}  <link rel="stylesheet" href="/styles.css">
   <script src="/share-panel.js" defer></script>
   ${jsonLdScript(jsonLd)}
