@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT 搜得到別家價錢，我的店怎麼沒有？｜阿男 GEO 實戰工坊</title>
+  <meta name="description" content="AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="阿男 GEO 實戰工坊 RSS" href="https://anangeo.com/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="阿男 GEO 實戰工坊">
+  <meta property="og:title" content="ChatGPT 搜得到別家價錢，我的店怎麼沒有？">
+  <meta property="og:description" content="AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。">
+  <meta property="og:url" content="https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/">
+  <meta property="og:image" content="https://anangeo.com/og-geo-20261229.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ChatGPT 搜得到別家價錢，我的店怎麼沒有？">
+  <meta name="twitter:description" content="AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。">
+  <meta name="twitter:image" content="https://anangeo.com/og-geo-20261229.jpg">
+  <meta name="twitter:image:alt" content="讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .post-guide p, .post-guide li { line-height: 1.85; }
+    .post-guide .subpage-card > p, .post-guide .subpage-card > ul { max-width: 42em; }
+    .post-guide h1, .post-guide h2 { text-wrap: balance; }
+    .post-guide h2 { scroll-margin-top: 88px; }
+    .post-guide .check-list { margin: 0 0 16px; }
+    .post-guide .subpage-lead a, .post-guide .subpage-card a { text-decoration: underline; text-underline-offset: 3px; }
+    .post-steps { max-width: 42em; color: var(--ink-secondary); list-style: none; counter-reset: s; margin: 6px 0 18px; padding: 0; }
+    .post-steps li { counter-increment: s; position: relative; padding: 16px 0 16px 48px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 88px; }
+    .post-steps li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 30px; height: 30px; line-height: 30px; border-radius: 8px; text-align: center; background: var(--accent-brass); color: #0b1117; font-weight: 800; }
+    .post-steps strong { display: block; color: var(--ink-primary); }
+    .post-guide .related-guides-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    @media (max-width: 720px) {
+      .post-guide .subpage-card { padding: 24px 20px; }
+    }
+    .copy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 16px; }
+    #copy-feedback { color: var(--ink-secondary); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://anangeo.com/#website",
+        "url": "https://anangeo.com/",
+        "name": "阿男 GEO 實戰工坊",
+        "inLanguage": "zh-Hant",
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://anangeo.com/#organization",
+        "name": "阿男 GEO 實戰工坊",
+        "url": "https://anangeo.com/",
+        "logo": "https://anangeo.com/og-geo-20261229.jpg",
+        "founder": {
+          "@id": "https://anangeo.com/#founder"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "name": "阿男GEO總公司官方 LINE @954pwtpz",
+          "url": "https://line.me/R/ti/p/@954pwtpz",
+          "availableLanguage": [
+            "zh-Hant"
+          ]
+        },
+        "sameAs": [
+          "https://github.com/as720518/anan-geo-public-site",
+          "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
+          "https://youtube.com/@as720518",
+          "https://www.threads.com/@cccnan.music",
+          "https://x.com/0518nan",
+          "https://www.cccnan.art/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://anangeo.com/#founder",
+        "name": "阿男",
+        "url": "https://www.cccnan.art/",
+        "worksFor": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/#webpage",
+        "url": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/",
+        "name": "ChatGPT 搜得到別家價錢，我的店怎麼沒有？｜阿男 GEO 實戰工坊",
+        "description": "AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。",
+        "inLanguage": "zh-Hant",
+        "isPartOf": {
+          "@id": "https://anangeo.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/#breadcrumb"
+        },
+        "datePublished": "2027-01-01T00:00:00+08:00",
+        "dateModified": "2027-01-01T00:00:00+08:00"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首頁",
+            "item": "https://anangeo.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "實戰教學",
+            "item": "https://anangeo.com/#guides"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI 查店家資料",
+            "item": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/#article",
+        "headline": "別家用 ChatGPT 搜得到價錢、地址、電話，我的店怎麼沒有？",
+        "description": "AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。",
+        "image": "https://anangeo.com/og-geo-20261229.jpg",
+        "inLanguage": "zh-Hant",
+        "author": {
+          "@id": "https://anangeo.com/#founder",
+          "@type": "Person",
+          "name": "阿男"
+        },
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/#webpage"
+        },
+        "datePublished": "2027-01-01T00:00:00+08:00",
+        "dateModified": "2027-01-01T00:00:00+08:00",
+        "citation": [
+          "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+          "https://support.google.com/gemini/answer/13695044?hl=zh-Hant",
+          "https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work",
+          "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=zh-tw",
+          "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization",
+          "https://developers.google.com/search/blog/2011/09/pdfs-in-google-search-results?hl=zh-tw",
+          "https://developers.google.com/search/docs/crawling-indexing/indexable-file-types?hl=zh-tw",
+          "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=zh-tw",
+          "https://anangeo.com/guides/why-ai-misses-your-site/",
+          "https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/",
+          "https://support.google.com/business/answer/3039617?hl=zh-Hant",
+          "https://support.google.com/webmasters/answer/7041154?hl=zh-Hant",
+          "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=zh-tw",
+          "https://anangeo.com/faq/",
+          "https://support.google.com/business/answer/9455399?hl=zh-Hant"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/#faq",
+        "inLanguage": "zh-Hant",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Q1：沒有網站，AI 也講得出我的店嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有可能。Gemini 會用到 Google 搜尋和地圖的公開資訊，先把商家檔案填對。不過不保證會講到你。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Q2：價目表一定要從圖片改成文字嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "圖片可以留著，旁邊再補文字就好。PDF 裡圖片上的字，Google 只說「可能」會去讀，寫成文字比較穩。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Q3：昨天問有我的店，今天問又沒有，是壞掉了嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不一定，AI 每次的回答本來就可能不同。用一樣的題目每週問，看幾週下來的變化。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="返回阿男 GEO 實戰工坊首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+            <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>阿男 GEO 實戰工坊</strong>
+          <small>讓 ChatGPT 與 Google 推薦你的店</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <a href="/#live-check">免費看網站分數</a>
+        <a class="nav-highlight" href="/guides/store-owner-lesson-1/">實戰微課</a>
+        <a href="/#dashboard">實戰案例</a>
+        <a href="/#guides">做法指南</a>
+        <a href="/enterprise/">企業專頁</a>
+        <a href="/about/">關於阿男</a>
+        <a href="/faq/">常見問答</a>
+        <a class="nav-cta" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">LINE 預約健檢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="post-guide">
+    <section class="subpage-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="麵包屑導覽">
+          <li><a href="/">首頁</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li><a href="/#guides">實戰教學</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li aria-current="page">AI 查店家資料</li>
+        </ol>
+        <h1>別家用 ChatGPT 搜得到價錢、地址、電話，我的店怎麼沒有？</h1>
+        <p class="subpage-lead">多半要看 AI 在網路上找不找得到、讀不讀得到你的資料。先問 AI 一次，有附出處的話，點開看它讀了哪裡。</p>
+        <p class="subpage-lead">我幫一間小店查過。沒登入 ChatGPT，直接問那一區有哪些店推薦，它有提到這間店，價錢引用的卻是舊網站。把新網站的網址貼給它，地址、電話、營業時間和價目都列得出來。</p>
+        <div class="subpage-meta">
+          <span>作者：阿男</span>
+          <span>發布日期：2027-01-01</span>
+          <span>對象：自己顧店的老闆</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="container subpage-stack">
+        <article class="subpage-card">
+          <h2>AI 講的價錢、地址，是從哪裡來的？</h2>
+          <ul class="check-list">
+            <li><strong>ChatGPT：</strong> 它可以<a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener noreferrer">上網找資料，有些回答會附出處</a>。問附近的店，也可能用到其他公司提供的店家資料。</li>
+            <li><strong>Gemini（Google 的 AI）：</strong> 它會<a href="https://support.google.com/gemini/answer/13695044?hl=zh-Hant" target="_blank" rel="noopener noreferrer">自動使用 Google 搜尋、Google 地圖等服務的公開資訊</a>。要讓它用到地圖，得先登入、打開 Gemini 的「記錄」設定。</li>
+            <li><strong>Perplexity（一種 AI 搜尋）：</strong> 它會<a href="https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work" target="_blank" rel="noopener noreferrer">即時上網找，用數字標出來源</a>。</li>
+          </ul>
+          <p>Google 搜尋也有 AI 回答。Google 說，<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=zh-tw" target="_blank" rel="noopener noreferrer">使用商家檔案，有助於你的服務出現在 AI 回答裡</a>。商家檔案就是地圖上有店名、電話、評論那一塊。</p>
+          <p>AI 為什麼推薦這間、不推那間？OpenAI（做 ChatGPT 的公司）只講大方向，像是<a href="https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization" target="_blank" rel="noopener noreferrer">跟問題合不合、資料新不新</a>。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>價錢放在圖片或 PDF 裡，AI 讀得到嗎？</h2>
+          <p>有時候可以，但別只放在那裡。</p>
+          <h3>Google 的說法</h3>
+          <ul class="check-list">
+            <li>PDF 裡的字如果可以複製、貼上，<a href="https://developers.google.com/search/blog/2011/09/pdfs-in-google-search-results?hl=zh-tw" target="_blank" rel="noopener noreferrer">Google 應該就讀得到；字在圖片裡，它「可能」會用文字辨識去讀</a>。這是 2011 年寫的，<a href="https://developers.google.com/search/docs/crawling-indexing/indexable-file-types?hl=zh-tw" target="_blank" rel="noopener noreferrer">現在的清單</a>也還有 PDF。</li>
+            <li>網頁上的圖片，<a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=zh-tw" target="_blank" rel="noopener noreferrer">旁邊有相關文字，Google 比較看得懂</a>。</li>
+          </ul>
+          <p>這些講的是 Google 搜尋。ChatGPT 讀不讀得到，我沒找到官方說明。</p>
+          <h3>我自己看到的</h3>
+          <p>前面那間小店，新網站的價目是用文字寫的，把網址給 ChatGPT，它就列得出來。這只是一間店，圖片和文字差多少，我沒有數字。</p>
+          <p>圖片留著，旁邊用文字再寫一次：做什麼、多久、多少錢。</p>
+          <p>AI 讀不到網站的其他原因，看<a href="https://anangeo.com/guides/why-ai-misses-your-site/" target="_blank" rel="noopener noreferrer">為什麼有官網，AI 還是找不到你？</a></p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>自己怎麼測？</h2>
+          <ol class="post-steps">
+            <li><strong>不要登入，開無痕視窗。</strong> 就是不帶登入狀態的新視窗。登入後，<a href="https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization" target="_blank" rel="noopener noreferrer">ChatGPT 可能會用它記得的事來找答案</a>，跟陌生客人看到的可能不同。</li>
+            <li><strong>問兩種題目。</strong> 不講店名的：「<span data-copy-text>○○區哪裡可以修皮鞋？多少錢？</span>」講店名的：「<span data-copy-text>○○店的價錢、地址、電話是什麼？</span>」</li>
+            <li><strong>同一題問三次。</strong> 每次都開新的對話。</li>
+            <li><strong>三家都問。</strong> 用一樣的題目。要登入才能問的，記「沒測到」。Gemini 沒登入就用不到地圖，這點也記下來。</li>
+            <li><strong>記下來。</strong> 日期、哪一家 AI、有沒有提到你、資料對不對、出處網址，再截一張圖。</li>
+          </ol>
+          <div class="copy-actions">
+            <button class="btn btn-secondary btn-sm" type="button" id="copy-questions" aria-label="複製兩個提問範例">複製</button>
+            <span id="copy-feedback" role="status"></span>
+          </div>
+          <p>三家的答案可能差很多。我拿自己的音樂品牌測過七天，每家每天問一次怎麼聯絡，ChatGPT 和 Perplexity 七天的 LINE 都對，Gemini 只有三天對。題目怎麼出，看<a href="https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/" target="_blank" rel="noopener noreferrer">用 5 個問題自己檢查</a>。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>AI 講的是舊價錢，怎麼辦？</h2>
+          <p>先點開出處，看舊價錢在哪裡；沒附的話，下面幾個地方都查一遍。OpenAI 也說，<a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener noreferrer">搜尋結果可能過時或有錯</a>。</p>
+          <ul class="check-list">
+            <li><strong>在你自己的網站、FB、IG：</strong> 直接改掉。</li>
+            <li><strong>在你的 Google 商家檔案：</strong> <a href="https://support.google.com/business/answer/3039617?hl=zh-Hant" target="_blank" rel="noopener noreferrer">按「編輯商家檔案」修改</a>。</li>
+            <li><strong>在別人管的網站：</strong> 把網址傳給對方，請他更正。</li>
+            <li><strong>改了，Google 還顯示舊的：</strong> 別人的網頁，可以用<a href="https://support.google.com/webmasters/answer/7041154?hl=zh-Hant" target="_blank" rel="noopener noreferrer">「過舊內容移除工具」</a>回報。自己的網頁，可以<a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=zh-tw" target="_blank" rel="noopener noreferrer">請 Google 再來看一次</a>。</li>
+          </ul>
+          <p>當場糾正 AI，它改口了，不代表別的客人問就會對。資料改好，再開新對話問。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>改好以後，要等多久？</h2>
+          <p>沒有一定。Google 說，<a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=zh-tw" target="_blank" rel="noopener noreferrer">重新來看網頁要幾天到幾週，也不保證馬上出現</a>。</p>
+          <p>我在<a href="https://anangeo.com/faq/" target="_blank" rel="noopener noreferrer">常見問答</a>建議觀察 8～12 週，每週問一樣的題目。會不會出現，沒辦法保證。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>今天先做這三件事</h2>
+          <ol class="post-steps">
+            <li><strong>先問一次，留底。</strong> 講店名的那題，三家 AI 都問，截圖、寫日期。</li>
+            <li><strong>把價錢用文字寫上網站。</strong> 先寫客人最常問的三項，地址、電話也放上去。沒有網站就先做下一件。</li>
+            <li><strong>打開 Google 商家檔案對一遍。</strong> 有錯就改。有些類別的店，還可以<a href="https://support.google.com/business/answer/9455399?hl=zh-Hant" target="_blank" rel="noopener noreferrer">在「服務」裡加上價格</a>。</li>
+          </ol>
+          <p>做完，客人上網查，比較有機會看到對的資料。</p>
+          <p>看不懂出處，截圖傳到<a href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">官方 LINE @954pwtpz</a>，我幫你看。</p>
+          <p>——阿男</p>
+        </article>
+
+        <article class="subpage-card" id="faq">
+          <h2>常見問題</h2>
+          <h3>Q1：沒有網站，AI 也講得出我的店嗎？</h3>
+          <p>有可能。Gemini 會用到 Google 搜尋和地圖的公開資訊，先把商家檔案填對。不過不保證會講到你。</p>
+          <h3>Q2：價目表一定要從圖片改成文字嗎？</h3>
+          <p>圖片可以留著，旁邊再補文字就好。PDF 裡圖片上的字，Google 只說「可能」會去讀，寫成文字比較穩。</p>
+          <h3>Q3：昨天問有我的店，今天問又沒有，是壞掉了嗎？</h3>
+          <p>不一定，AI 每次的回答本來就可能不同。用一樣的題目每週問，看幾週下來的變化。</p>
+        </article>
+
+        <div data-share-end></div>
+
+        <nav aria-label="延伸閱讀">
+          <h2 style="font-size:1.12rem;margin:0 0 12px;">延伸閱讀</h2>
+          <div class="related-guides-grid">
+            <a class="related-guide-link" href="/guides/lunar-new-year-business-hours/">
+              <span class="mono">指南 12</span>
+              <strong>過年要休幾天，Google、LINE、AI 上的營業時間要改哪裡？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/what-are-keywords-from-seo-vendor/">
+              <span class="mono">指南 14</span>
+              <strong>廠商說幫我做了好幾組關鍵字，到底是做了什麼？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/why-ai-misses-your-site/">
+              <span class="mono">指南 01</span>
+              <strong>為什麼有官網，AI 還是找不到你？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/ai-wrong-price-detective/">
+              <span class="mono">指南 04</span>
+              <strong>AI 報錯舊價破案實錄：為什麼官網改價了，AI 還是背出舊規則？</strong>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
+        <p class="footer-note">
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
+        </p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2027-01-01 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var copy = document.getElementById("copy-questions");
+      var feedback = document.getElementById("copy-feedback");
+      copy.addEventListener("click", async function () {
+        try {
+          var lines = Array.from(document.querySelectorAll("[data-copy-text]"), function (item) {
+            return item.textContent;
+          });
+          await navigator.clipboard.writeText(lines.join("\n"));
+          feedback.textContent = "已複製，貼上後再換成自己的店名和地區。";
+        } catch {
+          feedback.textContent = "請選取上方的文字，手動複製。";
+        }
+      });
+      var btn = document.getElementById("nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    })();
+  </script>
+  <script src="/share-panel.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
+</body>
+</html>

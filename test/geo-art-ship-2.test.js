@@ -52,8 +52,8 @@ for (const [i, [slug, contact, prior, textHash, sourceHash]] of guides.entries()
     const title = page(slug).match(/<title>(.*?)｜/)[1];
     assert.equal(JSON.parse(read("ai/summary.json")).pages.filter(p => p.url === url && p.path === path && p.title === title).length, 1);
     const all = read("all/index.html"), id = "g" + (9 + i);
-    assert.equal(all.match(/data-guide-article="/g).length, 11);
-    assert.ok(all.includes("全部 11 篇") && all.includes('data-guide="' + id + '"'));
+    assert.equal(all.match(/data-guide-article="/g).length, 14);
+    assert.ok(all.includes("全部 14 篇") && all.includes('data-guide="' + id + '"'));
     assert.ok(all.split('data-guide-article="' + id + '"')[1].split("</article>")[0].includes('href="' + path + '"'));
     for (const other of [...guides.map(g => g[0]), ...prior.map(n => old[n])]) {
       if (other === slug) continue;
