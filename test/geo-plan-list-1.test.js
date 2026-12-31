@@ -151,3 +151,21 @@ test("兩頁各卡保留一份預設收合的完整範圍，逐字比對三段�
     }
   }
 });
+
+for (const [name, section, attr, end] of pages) {
+  test(name + " 合作與搜尋結果保留不恐嚇的承諾", () => {
+    const terms = visible(section).match(/<strong>合作與搜尋結果<\/strong>(.*?)<\/p>/)?.[1];
+    assert.match(plain(terms || ""), /不恐嚇/);
+  });
+
+  for (const plan of [base, plus, full]) {
+    const id = plan.value.plan_id;
+    test(name + " " + id + " 明列每月檢查搜尋引擎能否讀取官網", () => {
+      const source = plan.value.includes_semi_12x3_modules ? plus : plan;
+      assert.match(source.display_text, /每月巡檢爬蟲/);
+      const card = section.split(attr + '="' + id + '"')[1].split(end)[0];
+      const info = visible(card).match(/<dt>店家資料<\/dt>\s*<dd>(.*?)<\/dd>/)?.[1];
+      assert.match(plain(info || ""), /每月檢查一次搜尋引擎能不能讀到你的官網/);
+    });
+  }
+}
