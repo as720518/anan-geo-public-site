@@ -56,12 +56,13 @@ test('驗收② GEO：#payment 段含完整正式退款規則（白話＋表格�
     '正在做的那個月照天數比例退',
     '已完成的文章、設定歸客人',
     '不保證排名，所以不因排名退款，但做不到承諾的工作項目就退該項',
-    '隨時一鍵取消，下期不扣',
+    '不會自動扣款，不想續就不用再付',
     '當期按天數比例退',
     '年繳按剩餘月份退',
   ]) {
     assert.ok(payment.includes(phrase), `#payment 缺少方案規則「${phrase}」`);
   }
+  assert.equal(payment.includes('下期不扣'), false, '#payment 仍暗示下期會自動扣款');
 
   // 有清楚的表格與找真人按鈕（不藏在小幫手後面）
   assert.match(payment, /<table\b/i, '#payment 應有清楚對照表格');
@@ -70,6 +71,12 @@ test('驗收② GEO：#payment 段含完整正式退款規則（白話＋表格�
 
   // 0 禁字
   assert.equal(BANNED_RE.test(payment), false, `#payment 命中禁字：${payment.match(BANNED_RE)?.[0]}`);
+});
+
+test('GEO 預算選項：一次改造顯示定價 NT$18,000，保留原選項值', () => {
+  const html = readFileSync(resolve(GEO_ROOT, 'all/index.html'), 'utf8');
+  const option = html.match(/<button\b[^>]*data-step="budget"[^>]*data-value="15k_25k"[^>]*>([^<]*)<\/button>/);
+  assert.equal(option?.[1], 'NT$18,000 一次改造');
 });
 
 test('驗收② GEO 英文摘要與結構邊界：同步移除舊模糊英文句、JSON-LD 合法、0 禁字', () => {
