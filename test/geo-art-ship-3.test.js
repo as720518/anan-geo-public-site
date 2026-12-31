@@ -113,3 +113,15 @@ test("全頁含 JSON-LD 不含本名、店家、同業或廠商識別字", () =>
     }
   }
 });
+
+test("作者自取的指南短名不用禁用字，導覽、結構化資料與教學區一致", () => {
+  const all = read("all/index.html");
+  for (const [i, label] of ["春節營業時間", "ChatGPT 查店家資料", "廠商說的關鍵字"].entries()) {
+    assert.doesNotMatch(label, /(?<![A-Za-z0-9_])AI(?![A-Za-z0-9_])|人工智慧|優惠|折扣|限時/);
+    const html = page(guides[i][0]), n = 12 + i;
+    assert.ok(html.includes('<li aria-current="page">' + label + "</li>"), label);
+    assert.ok(html.includes('"name": "' + label + '"'), label);
+    assert.match(all, new RegExp('data-guide="g' + n + '">\\S+ ' + label + "</button>"));
+    assert.ok(all.includes("指南 " + n + "・" + label + "</span>"), label);
+  }
+});
