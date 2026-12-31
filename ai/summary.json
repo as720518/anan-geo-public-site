@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2026-12-31T12:00:00+08:00",
+  "updated_at": "2027-01-01T00:00:00+08:00",
   "source_hash": "75330f2b7130a71c",
   "name": "阿男 GEO 實戰工坊",
   "alternate_names": [
@@ -119,6 +119,21 @@
       "path": "/guides/website-contract-expired-not-renewing/",
       "url": "https://anangeo.com/guides/website-contract-expired-not-renewing/",
       "title": "網站合約到期不續，客人會不會不見？"
+    },
+    {
+      "path": "/guides/geo-website-cost-small-business/",
+      "url": "https://anangeo.com/guides/geo-website-cost-small-business/",
+      "title": "GEO、小店官網要花多少錢？公開價整理"
+    },
+    {
+      "path": "/guides/why-competitors-rank-higher-google-maps/",
+      "url": "https://anangeo.com/guides/why-competitors-rank-higher-google-maps/",
+      "title": "Google 地圖別家排我前面，是網站比較好嗎？"
+    },
+    {
+      "path": "/guides/questions-before-hiring-geo-or-web-vendor/",
+      "url": "https://anangeo.com/guides/questions-before-hiring-geo-or-web-vendor/",
+      "title": "找人做 GEO 或官網，簽約前要問的 8 句話"
     },
     {
       "path": "/faq/",

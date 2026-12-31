@@ -133,7 +133,8 @@ test("TR2-5 每個有頁尾的公開頁（含動態文章頁樣板）都連到 /
   // 12-25 loop-line-1 新增 /guides/line-how-to-post/：19 個靜態頁＋樣板，共 20 個。
   // 12-25 free-check-1 新增 /free-check/：20 個靜態頁＋樣板，共 21 個。
   // 12-31 geo-art-ship-1 新增網站合約到期指南。
-  assert.equal(n, 22, "21 個靜態頁＋文章頁樣板");
+  // 01-01 geo-art-ship-2 新增費用、地圖排名與簽約指南。
+  assert.equal(n, 25, "24 個靜態頁＋文章頁樣板");
   // 完整價目與服務分頁隨舊首頁搬到 /all/。
   assert.match(read("all/index.html"), /id="services"/);
 });

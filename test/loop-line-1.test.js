@@ -124,9 +124,9 @@ test("對外文案禁用字：新頁與本單在其他檔新增的文案不含 A
   for (const a of added) assert.doesNotMatch(text(a), bad);
 });
 
-test("/all/ 指南區標題：只把篇數改成 8，其餘維持線上原文（基底 563bae1）", () => {
+test("/all/ 指南區標題：只把篇數改成 11，其餘維持線上原文（基底 563bae1）", () => {
   const h2 = text(read("all/index.html").match(/<h2>\d+ 篇白話指南[\s\S]*?<\/h2>/)[0]);
-  assert.equal(h2, "6 篇白話指南與微課：看懂怎麼讓 AI 推薦你".replace(/^6/, "8"));
+  assert.equal(h2, "11 篇白話指南與微課：看懂怎麼讓 AI 推薦你");
 });
 
 test("則數用完（剩 0 則）與還有剩（例如 1 則）分開答：剩 0 則不得教指定則數", () => {
@@ -155,7 +155,7 @@ test("同步點：sitemap、rss、llms、llms-full、summary.json 各一次；/a
   const cards = (all.match(/data-guide-article="/g) || []).length;
   assert.ok(all.includes(`href="${PATH_}"`));
   assert.ok(all.includes(`全部 ${cards} 篇`) && all.includes(`${cards} 篇白話指南`));
-  assert.equal((all.match(/data-guide="g\d"/g) || []).length, cards);
+  assert.equal((all.match(/data-guide="g\d+"/g) || []).length, cards);
 });
 
 test("內部連結：LINE 發文幫手教學與第 1 堂都連過來", () => {

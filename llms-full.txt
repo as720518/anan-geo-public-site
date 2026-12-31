@@ -1,5 +1,5 @@
 # 阿男 GEO 實戰工坊｜完整純文字知識檔（llms-full.txt）
-> 最後更新：2026-12-31｜母稿指紋：75330f2b7130a71c｜正式網域：https://anangeo.com/｜官方 LINE：@954pwtpz（https://line.me/R/ti/p/@954pwtpz）
+> 最後更新：2027-01-01｜母稿指紋：75330f2b7130a71c｜正式網域：https://anangeo.com/｜官方 LINE：@954pwtpz（https://line.me/R/ti/p/@954pwtpz）
 
 ## 1. 品牌定位與業務邊界
 - **品牌名稱**：阿男 GEO 實戰工坊（Anan GEO Workshop／阿男 GEO／GEO 發文幫手）
@@ -23,7 +23,7 @@
   - GeoLook 6 維體檢分數：由 41/100 升至 89/100。
   - 站點與跨平台擴充：累積 63 項內容主題、313 筆跨平台觸點紀錄。
 
-## 4. 八篇實戰教學、破案實錄與操作指南全文索引
+## 4. 十一篇實戰教學、破案實錄與操作指南全文索引
 
 ### 4.1 為什麼有官網，搜尋助理還是找不到你？
 - 獨立網址：https://anangeo.com/guides/why-ai-misses-your-site/
@@ -65,6 +65,21 @@
 - 獨立網址：https://anangeo.com/guides/website-contract-expired-not-renewing/
 - 核心結論：先看客人從哪裡來。Google 地圖上的商家檔案和網站是分開的，網站停了它還在；從舊網站來的客人，要先請對方轉址，或把各處網址換成新的，再停。
 - 到期前 30 天確認客源、帳號和轉址，前 14 天確認新站可用並更新各處網址，前 1 天從舊網址與 Google 地圖實際點進去看。
+
+### 4.9 幫小店做 GEO、做官網，要花多少錢？
+- 獨立網址：https://anangeo.com/guides/geo-website-cost-small-business/
+- 介紹：打開 12 家公司的報價頁，整理 GEO 月費、健檢、小型官網第一年和第二年的公開價，還有報價單要看的 5 件事，預算少可以先自己做什麼。
+- 市面公開價：GEO 月費有 3,800 元起，也有 58,000 元起；小型官網第一年 2.5～5.5 萬元，第二年 0.8～2 萬元。
+
+### 4.10 Google 地圖上別家都排我前面，是他們網站做得比較好嗎？
+- 獨立網址：https://anangeo.com/guides/why-competitors-rank-higher-google-maps/
+- 介紹：地圖排名不是只看網站。用白話講 Google 看哪三件事、類別和店名怎麼填、怎麼請客人留評論才不違規，還有自己怎麼查比較準。
+- 不一定。Google 說地圖排名主要看三件事：跟客人搜的字合不合、離客人多遠、店有多少人知道。光看網站，看不出誰會排前面。
+
+### 4.11 找人做 GEO 或官網，簽約前要問什麼？
+- 獨立網址：https://anangeo.com/guides/questions-before-hiring-geo-or-web-vendor/
+- 介紹：找人做 GEO 或官網，簽約前先問這 8 句，可以直接複製傳給廠商。每句都寫了怎麼看對方的回答，我們自己也照實答一遍。
+- 對方漏寫，不代表有問題，請他補上就好。
 
 ## 5. 完整 12 題常見問答（FAQ 專頁摘要）
 - 獨立網址：https://anangeo.com/faq/
