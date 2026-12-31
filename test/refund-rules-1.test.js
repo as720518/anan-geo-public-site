@@ -87,6 +87,7 @@ test('驗收② GEO 英文摘要與結構邊界：同步移除舊模糊英文句
     false,
     '英文摘要仍殘留舊「逐筆說明」英文句'
   );
+  assert.equal(english.includes('no next-cycle charge'), false, '英文摘要仍暗示下期會自動扣款');
   assert.ok(english.includes('15 days'), '英文摘要應含 15 days');
   assert.ok(english.includes('no fee') || english.includes('zero fee'), '英文摘要應含免手續費');
   assert.equal(BANNED_RE.test(english.split('</footer>')[0].split('<footer')[0]), false, '英文摘要含禁字');
