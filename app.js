@@ -2895,7 +2895,7 @@
         planId: "entry-rebuild",
         badge: "推薦方案｜入門 02",
         title: "小型官網 GEO 地基一次改造（NT$18,000）",
-        reason: "直接一次整理好全站數位名片、重點導覽、純文字價目對比表與 3～5 個主力服務頁，並附改前改後複測對照。",
+        reason: "整理店家資料，改寫 3～5 個主要服務頁，做好網站檢查和設定，再用同樣 20 題給你改前改後對照。",
         kicker: applyCredit ? "已套用 30 天內 NT$3,800 全額折抵" : "單次改造原定價（未套用折抵）",
         figure: applyCredit ? "折抵後只需補 NT$14,200" : "NT$18,000／專案",
         formula: applyCredit

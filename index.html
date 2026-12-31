@@ -342,7 +342,8 @@
     body.geo-landing .cmp-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(217, 167, 74, 0.45); text-underline-offset: 5px; }
     body.geo-landing .cmp-links a:focus-visible, body.geo-landing .card-fold summary:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: 3px; border-radius: 6px; }
 
-    /* 小店版：費率與全年合計在收合時也可讀。 */
+    /* 小店版：一次改造和每月費用分列，明細不需開合。 */
+    body.geo-landing .shop-shell { max-width: 800px; }
     body.geo-landing .price-card.shop-plan {
       border-color: var(--accent-brass);
       background: linear-gradient(160deg, var(--accent-brass-soft), var(--bg-surface) 60%);
@@ -355,12 +356,29 @@
     .shop-plan dd { margin: 0; font-variant-numeric: tabular-nums; }
     .shop-prices dd { color: var(--ink-secondary); font-size: 14px; }
     .shop-prices strong { color: var(--accent-brass); font-size: 24px; }
-    .shop-cancel, .shop-extra { margin: 4px 0 0; font-size: 14px; color: var(--ink-secondary); }
-    .shop-cancel { text-align: right; }
+    .shop-billing p { margin: 6px 0 0; font-size: 14px; color: var(--ink-secondary); text-wrap: pretty; }
     .shop-totals { padding-top: 14px; border-top: 1px solid var(--border-strong); }
     .shop-totals dd { font-weight: 700; }
-    .shop-plan .card-fold-body p { margin: 0 0 12px; font-size: 15px; text-wrap: pretty; }
-    .shop-plan .btn-primary { margin-top: 8px; }
+    .shop-plan h4 { margin: 24px 0 0; font: 700 19px/1.5 var(--font-display); color: var(--accent-brass); }
+    .rebuild-list { margin: 6px 0 0; }
+    .shop-plan .rebuild-list > div {
+      display: grid;
+      gap: 3px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .rebuild-list dt, .shop-terms strong { color: var(--ink-primary); font-weight: 700; }
+    .rebuild-list dd, .shop-terms { color: var(--ink-secondary); text-wrap: pretty; }
+    .shop-terms { display: grid; gap: 12px; margin: 18px 0; }
+    .shop-terms p { margin: 0; }
+    .shop-terms span, .rebuild-list span { display: inline-block; }
+    .shop-terms strong { display: block; }
+    @media (min-width: 740px) {
+      body.geo-landing .price-card.shop-plan { padding: 28px 32px; }
+      .shop-billing, .shop-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+      .shop-totals { padding-top: 0; border: 0; grid-auto-rows: 40px; align-items: center; }
+      .shop-plan .rebuild-list > div { grid-template-columns: 14rem 1fr; gap: 20px; }
+    }
     .shop-plan .btn-primary:active { transform: translateY(1px); }
     body.geo-landing .card-price .daily-rate { display: block; text-align: right; font: 500 14px/1.5 var(--font-sans); }
     .semi-includes { margin: 10px 0; font-size: 15px; text-wrap: pretty; }
@@ -866,7 +884,7 @@
             "price": "18000",
             "priceCurrency": "TWD",
             "availability": "https://schema.org/InStock",
-            "description": "限小型官網、不含代寫大量文章；含技術地基部署與核心服務頁高引用結構改造。",
+            "description": "改之前先問聊天助理 20 題，看聊天助理現在怎麼講你的店。整理店家資料，把店名、服務、價格、地址，統一成一份。改寫 3～5 個主要服務頁，每項寫清楚多久、包含什麼、多少錢，附常見問答。網站檢查和設定一次做好，讓 Google 和聊天助理讀得到。改完再問同樣 20 題，給你改前改後對照。加送老闆小秘書基本版、LINE 圖文選單一張（做一次）。資料給齊後 14 個工作天交件，可以改 2 次。付清交件後，網站歸店家。開工前全退。開工後，還沒做的部分退。15 天內原路退回，不收手續費。已交付的東西歸客人。網域與主機照實際金額另付。不包含大量寫文章、廣告費，不承諾排名。正式報價單會逐項列給你看。做完 3,800 元健檢，30 天內升級可全額折抵，只需補 14,200 元。",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
               "price": 18000,
@@ -1093,32 +1111,48 @@
 
     <!-- 價目表：小店版組合、三張單項方案與其他方案 -->
     <section class="act" id="pricing">
-      <div class="shell">
+      <div class="shell shop-shell">
         <h2 class="act-title">透明價目表</h2>
 
         <article class="price-card shop-plan">
           <h3>小店版</h3>
-          <dl class="shop-prices">
-            <div><dt>官網改造</dt><dd><strong>18,000</strong> 元／一次</dd></div>
-            <div><dt>發文幫手</dt><dd><strong>590</strong> 元／月</dd></div>
-          </dl>
-          <p class="shop-cancel">不自動扣款，想停就停。</p>
-          <dl class="shop-totals">
-            <div><dt>第一年合計</dt><dd>25,080 元</dd></div>
-            <div><dt>第二年起一年</dt><dd>7,080 元</dd></div>
-          </dl>
-          <p class="shop-extra">按全年使用計算，網域與主機費另計。</p>
-          <details class="card-fold">
-            <summary><span class="fold-open">看完整內容</span><span class="fold-close">收起</span></summary>
-            <div class="card-fold-body">
-              <p>官網改造費只付一次，付清交件後，網站歸你。</p>
-              <p>你講一句話，它寫好，你看過按確認才發；目前發官網和 Threads。</p>
-              <p>另附老闆小秘書基本版、LINE 圖文選單一張。選單用店家自己的官方帳號，做一次。</p>
+          <div class="shop-billing">
+            <div>
+              <dl class="shop-prices">
+                <div><dt>官網改造</dt><dd><strong>18,000</strong> 元／一次</dd></div>
+                <div><dt>發文幫手</dt><dd><strong>590</strong> 元／月</dd></div>
+              </dl>
+              <p>發文幫手不自動扣款，想停就停。你講一句話，它寫好，你看過按確認才發；目前發官網和 Threads。</p>
             </div>
-          </details>
+            <div>
+              <dl class="shop-totals">
+                <div><dt>第一年合計</dt><dd>25,080 元</dd></div>
+                <div><dt>第二年起一年</dt><dd>7,080 元</dd></div>
+              </dl>
+              <p>按全年使用計算。網域與主機照實際金額另付。</p>
+            </div>
+          </div>
+
+          <h4>官網改造包含什麼？</h4>
+          <dl class="rebuild-list">
+            <div><dt>改之前先問 AI 20 題</dt><dd>看 AI 現在怎麼講你的店</dd></div>
+            <div><dt>整理店家資料</dt><dd>店名、服務、價格、地址，統一成一份</dd></div>
+            <div><dt>改寫 3～5 個主要服務頁</dt><dd>每項寫清楚多久、包含什麼、<span>多少錢，附常見問答</span></dd></div>
+            <div><dt>讓 Google 和 AI 讀得到</dt><dd>網站檢查和設定一次做好</dd></div>
+            <div><dt>改完再問同樣 20 題</dt><dd>改前改後對照</dd></div>
+            <div><dt>加送</dt><dd>老闆小秘書基本版、<span>LINE 圖文選單一張（做一次）</span></dd></div>
+          </dl>
+          <div class="shop-terms">
+            <p><strong>交件與修改</strong>資料給齊後 14 個工作天交件，<span>可以改 2 次。</span>付清交件後，網站歸店家。</p>
+            <p><strong>退款</strong>開工前全退。開工後，還沒做的部分退。<span>15 天內原路退回，不收手續費。</span><span>已交付的東西歸客人。</span></p>
+            <p><strong>報價範圍</strong>不包含大量寫文章、廣告費，不承諾排名。<span>正式報價單會逐項列給你看。</span></p>
+            <p><strong>健檢折抵</strong>做完 3,800 元健檢，30 天內升級可<span>全額折抵，</span><span>只需補 14,200 元。</span></p>
+          </div>
           <a class="btn-primary" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">加 LINE 詢問小店版</a>
         </article>
+      </div>
 
+      <div class="shell">
         <div class="price-choose" aria-labelledby="price-choose-title">
           <h3 class="price-choose-title" id="price-choose-title">先想清楚你要的是哪一種</h3>
           <ul class="price-choose-list">
