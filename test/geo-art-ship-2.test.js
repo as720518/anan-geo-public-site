@@ -10,7 +10,7 @@ const lineUrl = "https://line.me/R/ti/p/@954pwtpz";
 const old = { 1: "why-ai-misses-your-site", 4: "ai-wrong-price-detective", 8: "website-contract-expired-not-renewing" };
 // 核定稿「---」前去 Markdown、清單自動序號。表格逐格、引文逐行，另核對連結文字與目的地的有序配對。
 const guides = [
-  ["geo-website-cost-small-business", "把項目傳來問我", [8, 4], "5cc050a192f194bbff20ba2b4120780c29a133cf45f052976a3fbb6ac3b1ec26", "1865c095a199b2e81f50c4849d1e69a67a5a9fae3698cf149b51d95c049a5618"],
+  ["geo-website-cost-small-business", "把項目傳來問我", [8, 4], "d74c40e1426ed0144b55c8474bb6cb2190d1c301aae3ee255c4bc320cec9bfae", "1865c095a199b2e81f50c4849d1e69a67a5a9fae3698cf149b51d95c049a5618"],
   ["why-competitors-rank-higher-google-maps", "把店名和地區傳給我", [1, 8], "067097f8677c0b1eab58d487423f45dd22bba31c6491f1c792bd459e369feebf", "4700d4f2c6fdbb9157add1f0daa5a47e0947ababd48488b53f6ff1ab763960a9"],
   ["questions-before-hiring-geo-or-web-vendor", "不確定再來問我", [8], "93dde25be3aaa0f2c3a40821fead87e6f8a05431acb5a600078d65c61ac77916", "691aeab5084db44f4410a5e651cef8134c7ef6e5d094d2673bac2ff446a46c68"]
 ];
@@ -74,7 +74,7 @@ test("本店方案、首年與續年合計、健檢折抵、簽約篇報價逐�
     .map(row => [...row[1].matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/g)].slice(0, 2).map(m => plain(m[1])));
   assert.equal(amount("free_check_10s"), 0);
   assert.deepEqual(rows, [
-    ["網站初檢", "免費"], ["GEO 健檢", money(audit.amount) + " 元／一次"],
+    ["免費看網站分數", "免費"], ["GEO 健檢", money(audit.amount) + " 元／一次"],
     ["小型官網改造", money(rebuild.amount) + " 元／一次"], ["發文幫手", money(post) + " 元／月"],
     ["半代操", money(basic) + " 或 " + money(plus) + " 元／月"], ["全代操", money(amount("full_geo_16800")) + " 元／月"]
   ]);
