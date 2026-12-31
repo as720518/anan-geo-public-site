@@ -1,5 +1,6 @@
 import { isRefBindV2 } from "./functions/lib/geo-pay.js";
 import { runRefBindDailyJobs } from "./functions/lib/ref-bind-cron.js";
+import { publicName } from "./functions/lib/public-name.js";
 import { onRequest as handleApiCheck } from "./functions/api/check.js";
 import { onRequest as handleApiLead } from "./functions/api/lead.js";
 import { onRequest as handleApiPointsPublic } from "./functions/api/points-public.js";
@@ -514,7 +515,7 @@ async function handleHelpProxy({ request, env, pathname }) {
       signal: typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(8000) : undefined,
     });
     const text = await res.text();
-    return new Response(text, {
+    return new Response(publicName(text), {
       status: res.status,
       headers: {
         "content-type": "application/json; charset=utf-8",

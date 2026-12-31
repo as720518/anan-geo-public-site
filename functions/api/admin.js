@@ -120,7 +120,7 @@ const LIGHT_LABELS = {
 
 const FALLBACK_BASELINE = {
   version: "2026.11.25-public-v2",
-  brand_name: "阿男音樂｜張簡俊男",
+  brand_name: "阿男音樂",
   domain: "www.cccnan.art",
   window: "2026-09-23 ～ 2026-11-24（2026-11-25 案例包）",
   total_samples: 1298,

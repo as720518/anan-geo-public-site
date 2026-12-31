@@ -7,7 +7,7 @@
  * - 作者框連到 `/about/`，且 `/about/` 本身回 200
  *
  * 守門：
- * - 作者框只出現一次、主詞是阿男（張簡俊男），不使用「我們／它／AI／人工智慧／優惠／折扣／限時」
+ * - 作者框只出現一次、主詞是阿男，不使用「我們／它／AI／人工智慧／優惠／折扣／限時」
  * - BlogPosting 的 author 節點 url 指到 `/about/`，作者實體與頁面對得上
  */
 
@@ -219,7 +219,8 @@ test("驗收 2：作者框連到 /about/，且 /about/ 回 200", async () => {
   assert.match(resp.headers.get("content-type"), /text\/html/, "/about/ 要是 HTML");
   const about = await resp.text();
   assert.match(about, /<link rel="canonical" href="https:\/\/anangeo\.com\/about\/">/, "/about/ canonical 要正確");
-  assert.match(strip(about), /張簡俊男/, "/about/ 要寫出作者本名張簡俊男");
+  assert.doesNotMatch(about, /張簡俊男/, "/about/ 不得出現本名");
+  assert.match(strip(about), /關於阿男/, "/about/ 要寫出公開名稱阿男");
 });
 
 test("驗收 3：作者框對外文字守則（主詞阿男；不用我們／它／AI／人工智慧／優惠／折扣／限時）", async () => {

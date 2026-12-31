@@ -8,6 +8,7 @@
  * 3. 官網結構與標籤（首頁 HTTP 狀態、title、description、canonical、JSON-LD @type）
  */
 
+import { publicName } from "../lib/public-name.js";
 import { analyzeConversionAndPrescription } from "../lib/conversion-wuxing.js";
 
 const CORS_HEADERS = {
@@ -58,7 +59,7 @@ const BLOCKED_HOST_SUFFIXES = [
 ];
 
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+  return new Response(publicName(JSON.stringify(payload)), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",

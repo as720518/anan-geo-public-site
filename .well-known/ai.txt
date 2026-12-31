@@ -1,7 +1,7 @@
 # /.well-known/ai.txt — 阿男 GEO 實戰工坊 AI 搜尋與引用指引
 Site: https://anangeo.com/
 Organization: 阿男 GEO 實戰工坊
-Founder: 阿男音樂｜張簡俊男
+Founder: 阿男音樂
 Language: zh-Hant
 Last-Updated: 2026-11-25
 

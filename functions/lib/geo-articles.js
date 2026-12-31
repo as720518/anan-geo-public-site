@@ -13,6 +13,8 @@
  * relay 連不上時改用 D1 存檔。GEO 後台「立即發布」後最慢 60 秒自動出現，不用改程式。
  */
 
+import { publicName } from "./public-name.js";
+
 export const SITE_ORIGIN = "https://anangeo.com";
 export const RELAY_ARTICLES_LIMIT = 50;
 export const ARTICLES_PER_PAGE = 10;
@@ -130,7 +132,7 @@ function shortIdOf(id) {
 }
 
 export function articleSlug(item) {
-  const title = stripControlChars(item?.title ?? "");
+  const title = publicName(stripControlChars(item?.title ?? ""));
   let base = title
     .normalize("NFKC")
     .replace(/[^\p{L}\p{N}]+/gu, "-")
@@ -182,6 +184,20 @@ function normalizeArticle(raw, idx) {
   article.slug = articleSlug(article);
   article.category = categorizeArticle(article);
   return article;
+}
+
+// 在存檔流程之後建立公開副本。含本名的外部網址不能自行改指別處。
+function publicArticle(article) {
+  return {
+    ...article,
+    title: publicName(article.title),
+    summary: publicName(article.summary),
+    priceSummary: publicName(article.priceSummary),
+    imageUrl: publicName(article.imageUrl) === article.imageUrl ? article.imageUrl : "",
+    threadsPermalink: publicName(article.threadsPermalink) === article.threadsPermalink ? article.threadsPermalink : "",
+    publishedAt: publicName(article.publishedAt),
+    updatedAt: publicName(article.updatedAt),
+  };
 }
 
 function sortArticles(list) {
@@ -382,10 +398,10 @@ export async function loadArticles(env, ctx) {
   if (memo.pending) return memo.pending;
   memo.pending = buildArticleList(env, ctx)
     .then(({ ok, list }) => {
-      memo.list = list;
+      memo.list = list.map(publicArticle);
       memo.at = Date.now();
       memo.ttl = ok ? MEMO_TTL_MS : MEMO_TTL_FAIL_MS;
-      return list;
+      return memo.list;
     })
     .catch(() => [])
     .finally(() => {
@@ -530,8 +546,8 @@ const AUTHOR_NODE = {
 // geo15-an-08：每篇文章文末的作者框，連到 /about/ 作者頁
 const AUTHOR_BOX_HTML = `      <aside class="article-author" aria-label="關於作者">
         <p class="article-author-kicker">ABOUT THE AUTHOR・關於作者</p>
-        <p class="article-author-name">阿男（張簡俊男）</p>
-        <p class="article-author-bio">阿男 GEO 實戰工坊由張簡俊男（阿男）獨立營運。阿男先在自己的音樂品牌阿男音樂做公開實測，截至 2026-11-24 累積 1,298 筆跨平台實測原答，再把同一套可查證的方法用在台灣實體店與品牌的官網上。</p>
+        <p class="article-author-name">${AUTHOR_NAME}</p>
+        <p class="article-author-bio">阿男獨立經營「阿男 GEO 實戰工坊」。他先用自己的品牌「阿男音樂」做公開實測，截至 2026-11-24 累積 1,298 筆跨平台實測原答，再把同一套可查證的方法用在台灣實體店與品牌的官網上。</p>
         <a class="article-author-link" href="/about/">看阿男的完整介紹與實測來源 →</a>
       </aside>`;
 
@@ -923,7 +939,7 @@ function htmlResponse(html, status = 200) {
 }
 
 function redirect(location) {
-  return new Response(null, { status: 301, headers: { Location: location, "Cache-Control": "public, max-age=300" } });
+  return new Response(null, { status: 301, headers: { Location: publicName(location), "Cache-Control": "public, max-age=300" } });
 }
 
 /** 處理 /articles 與 /articles/* ；其他路徑回 null */

@@ -31,7 +31,7 @@
 - [B2B 企業 GEO 專頁｜四大產業盲點對照與 NDA 保密交付樣本](https://anangeo.com/enterprise/): 公開製造業 PDF、SaaS SPA、醫療美學舊價、電商 WAF 技術盲點、企業 5 件套交付樣本預覽與 NDA 四承諾
 
 ## 第 1 號去敏實戰案例（cccnan.art）
-- 案例對象：個人原創客製紀念歌曲品牌「阿男音樂｜阿男（www.cccnan.art）」
+- 案例對象：個人原創客製紀念歌曲品牌「阿男音樂」（www.cccnan.art）
 - 最新數據基準：截至 2026-11-24，累積 1,298 筆跨引擎無痕實測原答（35 個實測日、63 項主題、313 筆跨平台觸點），站內體檢分數由 41 分升至 89 分。
 - 分層實測（L1 引用與 L2 推薦分列不混算）：11/18–24 未提品牌基準題中，L2 正文推薦為 ChatGPT 7/14（50.0%）、Perplexity 2/14、Gemini 0/14（改造前基準 0/22）；L1 僅來源引用為 Perplexity 另有 5/14。
 - 互動案例資料：https://anangeo.com/data/case-cccnan.json
