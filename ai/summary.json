@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2026-12-06T10:30:00+08:00",
+  "updated_at": "2026-12-31T12:00:00+08:00",
   "source_hash": "75330f2b7130a71c",
   "name": "阿男 GEO 實戰工坊",
   "alternate_names": [
@@ -114,6 +114,11 @@
       "path": "/guides/line-how-to-post/",
       "url": "https://anangeo.com/guides/line-how-to-post/",
       "title": "LINE 怎麼發文？現在還能用的發法、步驟、費用與範例"
+    },
+    {
+      "path": "/guides/website-contract-expired-not-renewing/",
+      "url": "https://anangeo.com/guides/website-contract-expired-not-renewing/",
+      "title": "網站合約到期不續，客人會不會不見？"
     },
     {
       "path": "/faq/",

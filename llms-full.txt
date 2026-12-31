@@ -1,5 +1,5 @@
 # 阿男 GEO 實戰工坊｜完整純文字知識檔（llms-full.txt）
-> 最後更新：2026-12-06｜母稿指紋：75330f2b7130a71c｜正式網域：https://anangeo.com/｜官方 LINE：@954pwtpz（https://line.me/R/ti/p/@954pwtpz）
+> 最後更新：2026-12-31｜母稿指紋：75330f2b7130a71c｜正式網域：https://anangeo.com/｜官方 LINE：@954pwtpz（https://line.me/R/ti/p/@954pwtpz）
 
 ## 1. 品牌定位與業務邊界
 - **品牌名稱**：阿男 GEO 實戰工坊（Anan GEO Workshop／阿男 GEO／GEO 發文幫手）
@@ -23,7 +23,7 @@
   - GeoLook 6 維體檢分數：由 41/100 升至 89/100。
   - 站點與跨平台擴充：累積 63 項內容主題、313 筆跨平台觸點紀錄。
 
-## 4. 七篇實戰教學、破案實錄與操作指南全文索引
+## 4. 八篇實戰教學、破案實錄與操作指南全文索引
 
 ### 4.1 為什麼有官網，搜尋助理還是找不到你？
 - 獨立網址：https://anangeo.com/guides/why-ai-misses-your-site/
@@ -60,6 +60,11 @@
 - LINE 官方帳號月費（2026-11-01 起，未稅，由 LINE 收取，與本工坊服務費無關）：輕用量 0 元含 200 則；中用量 1,000 元含 3,000 則；高用量 1,400 元含 6,000 則，加購第 1～50,000 則每則 0.2 元、第 50,001 則起每則 0.15 元。
 - 則數算法：傳送的好友數 × 每月群發次數；一對一聊天、自動回應、加入好友的歡迎訊息不計費。
 - 官方出處：https://notice.line.me/line/ios/document/notice?documentId=100027593&lang=zh-Hant 、https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/ 、https://tw.linebiz.com/manual/line-official-account/oa-manager-sendmsg/ （查證日期 2026-12-25）。
+
+### 4.8 舊廠商的網站合約到期不續，客人會不會不見？
+- 獨立網址：https://anangeo.com/guides/website-contract-expired-not-renewing/
+- 核心結論：先看客人從哪裡來。Google 地圖上的商家檔案和網站是分開的，網站停了它還在；從舊網站來的客人，要先請對方轉址，或把各處網址換成新的，再停。
+- 到期前 30 天確認客源、帳號和轉址，前 14 天確認新站可用並更新各處網址，前 1 天從舊網址與 Google 地圖實際點進去看。
 
 ## 5. 完整 12 題常見問答（FAQ 專頁摘要）
 - 獨立網址：https://anangeo.com/faq/

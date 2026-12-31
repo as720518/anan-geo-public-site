@@ -124,9 +124,9 @@ test("對外文案禁用字：新頁與本單在其他檔新增的文案不含 A
   for (const a of added) assert.doesNotMatch(text(a), bad);
 });
 
-test("/all/ 指南區標題：只把篇數改成 7，其餘維持線上原文（基底 563bae1）", () => {
+test("/all/ 指南區標題：只把篇數改成 8，其餘維持線上原文（基底 563bae1）", () => {
   const h2 = text(read("all/index.html").match(/<h2>\d+ 篇白話指南[\s\S]*?<\/h2>/)[0]);
-  assert.equal(h2, "6 篇白話指南與微課：看懂怎麼讓 AI 推薦你".replace(/^6/, "7"));
+  assert.equal(h2, "6 篇白話指南與微課：看懂怎麼讓 AI 推薦你".replace(/^6/, "8"));
 });
 
 test("則數用完（剩 0 則）與還有剩（例如 1 則）分開答：剩 0 則不得教指定則數", () => {
