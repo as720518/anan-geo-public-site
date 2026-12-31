@@ -6725,3 +6725,64 @@ html.has-cat-tabs .category-panel.is-cat-collapsed {
 .help-geo-inline .btn {
   min-height: 44px;
 }
+
+/* 每月代操明細，首頁和完整價目表共用。 */
+.monthly-list {
+  margin: 0 0 16px;
+  font: 400 16px/1.6 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.monthly-list > div {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.monthly-list dt, .monthly-list b, .monthly-terms strong { color: var(--ink-primary); font-weight: 700; }
+.monthly-list dd, .monthly-terms p, .monthly-note {
+  color: var(--ink-secondary);
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.monthly-list b { white-space: nowrap; }
+.monthly-policy { scroll-margin-top: 90px; margin: 24px 0 0; font-size: 1.15rem; }
+.monthly-terms, .monthly-intro {
+  display: grid;
+  gap: 14px 32px;
+  margin: 20px 0;
+  font: 400 16px/1.65 var(--font-sans);
+}
+.monthly-terms strong { display: block; margin-bottom: 3px; }
+.monthly-terms a, .monthly-intro a { white-space: nowrap; text-underline-offset: 3px; }
+.monthly-terms a:active, .monthly-intro a:active { opacity: .8; }
+@media (min-width: 760px) {
+  .monthly-terms, .monthly-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .gp-group:has(.monthly-list) { padding: 12px; }
+  .gp-grid .gp-card:has(.monthly-list) { padding: 18px 14px; }
+  .monthly-list > div { gap: 12px; padding: 11px 0; }
+}
+@media (max-width: 359px) {
+  .monthly-list > div { grid-template-columns: 1fr; gap: 3px; }
+}
+
+.monthly-list dt { word-break: keep-all; }
+.gp-card:has(.monthly-list) .gp-sub span { white-space: nowrap; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 961px) {
+    .gp-grid:has([data-gp-plan="semi-8x2"]) { row-gap: 0; }
+    .gp-grid:has([data-gp-plan="semi-8x2"]) > .gp-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 17;
+    }
+    .gp-grid:has([data-gp-plan="semi-8x2"]) .monthly-list {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 12;
+    }
+  }
+}
