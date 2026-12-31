@@ -50,9 +50,29 @@ test("驗收 1：首頁 H1 不再用「它」指 ChatGPT，直接寫出 ChatGPT"
   assert.ok(h1Text.includes("主動點名你"), `首頁 H1 要保留「主動點名你」的意思：${h1Text}`);
 });
 
-test("驗收 2：除了首屏自家音樂網站指定出處句，首頁與方案頁（/all/）可見文字 0 處「我們」", () => {
-  assert.equal(countWord(homeText.replace("我們自己的音樂網站，11/18～24 問 ChatGPT，14 題出現 7 題", ""), "我們"), 0, "首頁仍有「我們」");
-  assert.equal(countWord(allText, "我們"), 0, "方案頁 /all/ 仍有「我們」");
+// geo-own-1 裁定：依 visibleText 的空白格式，連標題與全文只扣一次。
+const hosting = "網站放哪裡 網址和雲端帳號用你的名字開，我們陪你弄好。你不會弄，也可以先放我們這邊，想拿回去時幫你搬一次，不另收錢。網址和主機的費用你直接付給雲端公司，我們不加價。";
+
+function assertNoExtraWe(text, page) {
+  assert.ok(text.includes(hosting), `${page}缺少完整的「網站放哪裡」核定段落`);
+  text = text.replace(hosting, "");
+  if (page === "首頁") {
+    text = text.replace("我們自己的音樂網站，11/18～24 問 ChatGPT，14 題出現 7 題", "");
+  }
+  assert.equal(countWord(text, "我們"), 0, `${page}仍有「我們」`);
+}
+
+test("驗收 2：除首頁指定出處句與兩頁各一次的「網站放哪裡」核定段落，其他位置不得有「我們」", () => {
+  assertNoExtraWe(homeText, "首頁");
+  assertNoExtraWe(allText, "方案頁 /all/");
+});
+
+test("驗收 2 反向：核定段落外多一個「我們」就要失敗", () => {
+  for (const [page, text] of [["首頁", homeText], ["方案頁 /all/", allText]]) {
+    assert.throws(() => assertNoExtraWe(text + " 我們", page), {
+      code: "ERR_ASSERTION", actual: 1, expected: 0,
+    });
+  }
 });
 
 test("驗收 3：除了發文幫手指定句，首頁與方案頁（/all/）可見文字 0 處獨立「它」", () => {
