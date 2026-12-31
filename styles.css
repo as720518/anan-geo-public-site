@@ -6747,6 +6747,25 @@ html.has-cat-tabs .category-panel.is-cat-collapsed {
   overflow-wrap: anywhere;
 }
 .monthly-list b { white-space: nowrap; }
+.monthly-limit { display: block; margin-top: 6px; }
+.monthly-scope {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font: 400 16px/1.7 var(--font-sans);
+}
+.monthly-scope summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.monthly-scope summary::marker { color: var(--accent-brass); }
+.monthly-scope summary:focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
+.monthly-scope p { margin: 0 0 12px; }
+#monthly-plans .monthly-scope :is(dt, dd), .gp-card .monthly-scope :is(dt, dd) {
+  font-size: 16px;
+  line-height: 1.7;
+}
 .monthly-policy { scroll-margin-top: 90px; margin: 24px 0 0; font-size: 1.15rem; }
 .monthly-terms, .monthly-intro {
   display: grid;
@@ -6777,12 +6796,12 @@ html.has-cat-tabs .category-panel.is-cat-collapsed {
     .gp-grid:has([data-gp-plan="semi-8x2"]) > .gp-card {
       display: grid;
       grid-template-rows: subgrid;
-      grid-row: span 17;
+      grid-row: span 20;
     }
     .gp-grid:has([data-gp-plan="semi-8x2"]) .monthly-list {
       display: grid;
       grid-template-rows: subgrid;
-      grid-row: span 12;
+      grid-row: span 14;
     }
   }
 }
