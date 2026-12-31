@@ -54,8 +54,10 @@ for (const [i, [slug, contact, prior, textHash, sourceHash, title, desc]] of gui
       ["llms.txt", url], ["llms-full.txt", url]]) assert.equal(read(file).split(target).length, 2, file);
     const item = read("rss.xml").split("<item>").find(s => s.includes(url)).split("</item>")[0];
     assert.ok(item.includes("<title>" + title + "</title>") && item.includes("<description>" + desc + "</description>"));
-    assert.ok(read("llms.txt").includes(url + "): " + desc));
-    assert.ok(read("llms-full.txt").includes(url + "\n- 介紹：" + desc));
+    // 兩份純文字索引依 Q8 使用核定介紹的摘句。頁面與 RSS 仍比對完整介紹。
+    const excerpt = desc.replace(/^AI 講的價錢、地址從哪裡來，/, "");
+    assert.ok(read("llms.txt").includes(title + "](" + url + "): " + excerpt));
+    assert.ok(read("llms-full.txt").includes(url + "\n- 介紹：" + excerpt));
     assert.equal(JSON.parse(read("ai/summary.json")).pages.filter(p => p.url === url && p.path === path && p.title === title).length, 1);
     const all = read("all/index.html"), id = "g" + (12 + i);
     assert.equal(all.match(/data-guide-article="/g).length, 14);

@@ -32,7 +32,7 @@
 - [教學 10｜Google 地圖別家排我前面，是網站比較好嗎？](https://anangeo.com/guides/why-competitors-rank-higher-google-maps/): 地圖排名不是只看網站。用白話講 Google 看哪三件事、類別和店名怎麼填、怎麼請客人留評論才不違規，還有自己怎麼查比較準。
 - [教學 11｜找人做 GEO 或官網，簽約前要問的 8 句話](https://anangeo.com/guides/questions-before-hiring-geo-or-web-vendor/): 找人做 GEO 或官網，簽約前先問這 8 句，可以直接複製傳給廠商。每句都寫了怎麼看對方的回答，我們自己也照實答一遍。
 - [教學 12｜過年休幾天？Google、LINE 營業時間改哪裡](https://anangeo.com/guides/lunar-new-year-business-hours/): 過年連休 6 天以內和 7 天以上，Google 的設法不一樣。官網、FB、IG、LINE 各改哪裡，附可複製的休假公告和開工檢查清單。
-- [教學 13｜ChatGPT 搜得到別家價錢，我的店怎麼沒有？](https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/): AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。
+- [教學 13｜ChatGPT 搜得到別家價錢，我的店怎麼沒有？](https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/): 價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。
 - [教學 14｜廠商說做了好幾組關鍵字，是做了什麼？](https://anangeo.com/guides/what-are-keywords-from-seo-vendor/): 廠商說的關鍵字，常見有三種：搜尋廣告、網頁上的字、後台關鍵字欄。各自要不要錢、停了會怎樣、簽約前問哪四句，還有怎麼自己查客人搜什麼字。
 - [完整常見問答（12 題 FAQ 專頁）](https://anangeo.com/faq/): 涵蓋入門折抵、小型官網改造範圍、企業 NDA 資安承諾、月費陪跑、GA4 參照流量追蹤與 WAF 誤擋排錯
 - [B2B 企業 GEO 專頁｜四大產業盲點對照與 NDA 保密交付樣本](https://anangeo.com/enterprise/): 公開製造業 PDF、SaaS SPA、醫療美學舊價、電商 WAF 技術盲點、企業 5 件套交付樣本預覽與 NDA 四承諾
