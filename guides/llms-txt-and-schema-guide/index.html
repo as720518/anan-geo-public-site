@@ -165,7 +165,7 @@
         <article class="subpage-card">
           <h2>一、第一步：<code>robots.txt</code> 分清「搜尋引用爬蟲」與「模型訓練爬蟲」</h2>
           <p>
-            不要再只寫一條籠統的萬用規則。現代網站應在 <code>/robots.txt</code> 把爬蟲分成兩群，並特別檢查 HTTP 回應標頭帶有 <code>text/plain; charset=utf-8</code>，避免標準爬蟲把中文解成亂碼：
+            不要再只寫一條籠統的萬用規則。現代網站應在 <code><a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec" title="Google｜網站根目錄與爬蟲規則" style="text-decoration: underline; text-underline-offset: 3px;">/robots.txt</a></code> 把爬蟲分成兩群，並特別檢查 HTTP 回應標頭帶有 <code><a href="https://www.rfc-editor.org/rfc/rfc9309.html" title="RFC 9309 §2.3｜純文字與 UTF-8 編碼" style="text-decoration: underline; text-underline-offset: 3px;">text/plain; charset=utf-8</a></code>，避免標準爬蟲把中文解成亂碼：
           </p>
           <div class="table-wrap">
             <table>
@@ -179,13 +179,13 @@
               <tbody>
                 <tr>
                   <td><strong>AI 搜尋與即時引用爬蟲</strong></td>
-                  <td><code>OAI-SearchBot</code>、<code>ChatGPT-User</code>、<code>Claude-SearchBot</code>、<code>PerplexityBot</code>、<code>DeepSeekBot</code>、<code>xAI-Bot</code>、<code>Googlebot</code>、<code>Bingbot</code>、<code>Yeti</code></td>
-                  <td><strong>明確 <code>Allow: /</code></strong>：負責在用戶提問時即時查證你的品牌價格、規格與官網網址</td>
+                  <td><code><a href="https://developers.openai.com/api/docs/bots" title="OpenAI｜ChatGPT 搜尋爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">OAI-SearchBot</a></code>、<code><a href="https://developers.openai.com/api/docs/bots" title="OpenAI｜使用者觸發的網頁存取" style="text-decoration: underline; text-underline-offset: 3px;">ChatGPT-User</a></code>、<code><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" title="Anthropic｜搜尋爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">Claude-SearchBot</a></code>、<code><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" title="Perplexity｜搜尋爬蟲與防火牆設定" style="text-decoration: underline; text-underline-offset: 3px;">PerplexityBot</a></code>、<code>DeepSeekBot</code>、<code>xAI-Bot</code>、<code><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers" title="Google｜搜尋爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">Googlebot</a></code>、<code><a href="https://blogs.bing.com/webmaster/2018/12/bingbot-Series-Getting-most-of-Bingbot-via-Bing-Webmaster-Tools/" title="Bing｜爬取排程與索引報表" style="text-decoration: underline; text-underline-offset: 3px;">Bingbot</a></code>、<code><a href="https://searchadvisor.naver.com/guide/seo-basic-robots" title="Naver｜Yeti 的 robots.txt 設定範例" style="text-decoration: underline; text-underline-offset: 3px;">Yeti</a></code></td>
+                  <td><strong>明確 <code><a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec" title="Google｜允許檢索的路徑規則" style="text-decoration: underline; text-underline-offset: 3px;">Allow: /</a></code></strong>：負責在用戶提問時即時查證你的品牌價格、規格與官網網址</td>
                 </tr>
                 <tr>
                   <td><strong>基礎模型訓練爬蟲</strong></td>
-                  <td><code>GPTBot</code>、<code>ClaudeBot</code>、<code>Google-Extended</code>、<code>Applebot-Extended</code>、<code>Bytespider</code>、<code>meta-externalagent</code>、<code>CCBot</code></td>
-                  <td><strong>可依版權政策 <code>Disallow: /</code></strong>：防止原創內容進入未授權訓練語料，且不影響即時搜尋引用</td>
+                  <td><code><a href="https://developers.openai.com/api/docs/bots" title="OpenAI｜模型訓練爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">GPTBot</a></code>、<code><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" title="Anthropic｜模型訓練爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">ClaudeBot</a></code>、<code><a href="https://developers.google.com/crawling/docs/google-extended" title="Google｜訓練與部分產品回答時的資料使用控制" style="text-decoration: underline; text-underline-offset: 3px;">Google-Extended</a></code>、<code><a href="https://support.apple.com/en-us/119829" title="Apple｜控制生成式模型訓練用途" style="text-decoration: underline; text-underline-offset: 3px;">Applebot-Extended</a></code>、<code>Bytespider</code>、<code><a href="https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers" title="Meta｜模型訓練及內容索引" style="text-decoration: underline; text-underline-offset: 3px;">meta-externalagent</a></code>、<code><a href="https://commoncrawl.org/ccbot" title="Common Crawl｜辨識及封鎖 CCBot" style="text-decoration: underline; text-underline-offset: 3px;">CCBot</a></code></td>
+                  <td><strong>可依版權政策 <code><a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec" title="Google｜禁止檢索的路徑規則" style="text-decoration: underline; text-underline-offset: 3px;">Disallow: /</a></code></strong>：防止原創內容進入未授權訓練語料，且不影響即時搜尋引用</td>
                 </tr>
               </tbody>
             </table>
@@ -195,7 +195,7 @@
         <article class="subpage-card">
           <h2>二、第二步：撰寫 5～8 頁精簡 <code>/llms.txt</code>（並與 <code>/llms-full.txt</code> 分流）</h2>
           <p>
-            <code>/llms.txt</code> 像是一頁式名片與目錄，切忌把幾百篇過期文章或 404 壞連結塞進去。標準結構只需四個區塊：一句話定位、公開方案價格、不承接邊界、以及 5～8 個回傳 HTTP 200 的核心正式頁連結；更詳盡的全文摘要則獨立放到 <code>/llms-full.txt</code>。
+            <code><a href="https://llmstxt.org/" title="llms.txt 提案｜檔案位置與格式" style="text-decoration: underline; text-underline-offset: 3px;">/llms.txt</a></code> 像是一頁式名片與目錄，切忌把幾百篇過期文章或 404 壞連結塞進去。標準結構只需四個區塊：一句話定位、公開方案價格、不承接邊界、以及 5～8 個回傳 HTTP 200 的核心正式頁連結；更詳盡的全文摘要則獨立放到 <code>/llms-full.txt</code>。
           </p>
           <pre class="code-block"><code># 你的品牌名稱｜創辦人或核心定位
 &gt; 一句話說明你是誰、服務哪類對象、服務地區與核心交付方式。
@@ -219,7 +219,7 @@
         <article class="subpage-card">
           <h2>三、第三步：單一 <code>@graph</code> JSON-LD 與 <code>UnitPriceSpecification</code></h2>
           <p>
-            不要在同一個 HTML 裡零散塞進四、五段互不關聯的 JSON-LD。建議合併為單一 <code>@graph</code>，用 <code>@id</code> 串起 <code>Organization</code>（含權威 <code>sameAs</code> 與 <code>contactPoint</code>）、<code>Person</code>、<code>WebSite</code>、<code>WebPage</code>（含 <code>dateModified</code>）、<code>Service</code>、<code>Offer</code>（月費或起跳價必加 <code>UnitPriceSpecification</code>）與 <code>FAQPage</code>。
+            不要在同一個 HTML 裡零散塞進四、五段互不關聯的 JSON-LD。建議合併為單一 <code><a href="https://www.w3.org/TR/json-ld11/" title="W3C｜JSON-LD 共用上下文" style="text-decoration: underline; text-underline-offset: 3px;">@graph</a></code>，用 <code><a href="https://www.w3.org/TR/json-ld11/" title="W3C｜以識別碼參照節點" style="text-decoration: underline; text-underline-offset: 3px;">@id</a></code> 串起 <code><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" title="Google｜組織的 sameAs 與 contactPoint" style="text-decoration: underline; text-underline-offset: 3px;">Organization</a></code>（含權威 <code>sameAs</code> 與 <code>contactPoint</code>）、<code>Person</code>、<code>WebSite</code>、<code>WebPage</code>（含 <code>dateModified</code>）、<code>Service</code>、<code>Offer</code>（月費或起跳價必加 <code><a href="https://schema.org/UnitPriceSpecification" title="Schema.org｜單價及計費單位" style="text-decoration: underline; text-underline-offset: 3px;">UnitPriceSpecification</a></code>）與 <code>FAQPage</code>。
           </p>
           <pre class="code-block"><code>{
   "@context": "https://schema.org",
@@ -260,7 +260,7 @@
 }</code></pre>
           <h3>第四步：寫出真正容易被引用的「倒金字塔問答段落」</h3>
           <p>
-            實證研究顯示，單純把文章硬切成零碎 Q&amp;A 並不會自動加分（甚至略降 5.7%）；真正高引用的寫法是用<strong>買家真實會問的完整問句當 H2／H3 小標</strong>，在段落前 150 字內直接給出明確結論與數字，再補上 HTML 比較表與操作步驟，且 JSON-LD 內容與頁面可見文字保持 100% 一致。
+            實證研究顯示，單純把文章硬切成零碎 Q&amp;A 並不會自動加分（甚至略降 5.7%）；真正高引用的寫法是用<strong>買家真實會問的完整問句當 H2／H3 小標</strong>，在段落前 150 字內直接給出明確結論與數字，再補上 HTML 比較表與操作步驟，且 <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies" title="Google｜標記內容須能在頁面上看到" style="text-decoration: underline; text-underline-offset: 3px;">JSON-LD 內容與頁面可見文字</a>保持 100% 一致。
           </p>
         </article>
 

@@ -172,8 +172,8 @@
           <ol class="check-list">
             <li><strong>第一步｜全站抓取驗證現行正式頁</strong>：用自動化腳本抓回全站 44 個公開頁的 HTML 正文、Meta 描述與 JSON-LD，確認正式網站 100% 沒有任何過期詞彙，排除自己漏改內頁的可能。</li>
             <li><strong>第二步｜回翻版本歷史做逐字比對</strong>：把 AI 答出的「30–45 分鐘訪談」「1～10 天」「依需求報價」「故事卡」拿去比對 2026-10-09 改版前的歷史接案頁原始碼，在第 27 行、第 32 行與第 78 行的舊表格裡找到一字不差的原句，證實 AI 是讀到歷史版本留影。</li>
-            <li><strong>第三步｜沿引文抓出三大影子分身</strong>：核對索引紀錄與外部頁面後，定位出三個真正元兇：① 搜尋引擎尚未換版的 <code>/work/</code> 舊快照；② 早年部署測試後忘記關閉、仍回傳 HTTP 200 的兩個舊預覽網址；③ 站外早期公開筆記與舊社群簡介。</li>
-            <li><strong>第四步｜封堵舊源並避開「否定句強化舊詞」陷阱</strong>：將兩個舊測試域全面改為 <strong>HTTP 308 永久轉址</strong>＋<code>noindex</code>；官網文案不再反覆用否定句重複舊詞，改為正面直寫現行規則，避免摘要器斷章取義。</li>
+            <li><strong>第三步｜沿引文抓出三大影子分身</strong>：核對索引紀錄與外部頁面後，定位出三個真正元兇：① <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl" title="Google｜重新檢索需要時間" style="text-decoration: underline; text-underline-offset: 3px;">搜尋引擎尚未換版</a>的 <code>/work/</code> 舊快照；② 早年部署測試後忘記關閉、仍回傳 HTTP 200 的兩個舊預覽網址；③ 站外早期公開筆記與舊社群簡介。</li>
+            <li><strong>第四步｜封堵舊源並避開「否定句強化舊詞」陷阱</strong>：將兩個舊測試域全面改為 <strong><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" title="Google｜永久重新導向" style="text-decoration: underline; text-underline-offset: 3px;">HTTP 308 永久轉址</a></strong>＋<code><a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" title="Google｜須能檢索到 noindex 才會生效" style="text-decoration: underline; text-underline-offset: 3px;">noindex</a></code>；官網文案不再反覆用否定句重複舊詞，改為正面直寫現行規則，避免摘要器斷章取義。</li>
           </ol>
         </article>
 
@@ -199,7 +199,7 @@
                 <tr>
                   <td>「30–45 分鐘訪談／1～10 天」</td>
                   <td>搜尋引擎舊快照與未關閉的兩個舊預覽測試站</td>
-                  <td>舊測試域全面改為 308 永久轉址＋<code>noindex</code> 切斷索引</td>
+                  <td>舊測試域全面改為 <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" title="Google｜永久重新導向" style="text-decoration: underline; text-underline-offset: 3px;">308 永久轉址</a>＋<code><a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" title="Google｜須能檢索到 noindex 才會生效" style="text-decoration: underline; text-underline-offset: 3px;">noindex</a></code> 切斷索引</td>
                   <td>每週以無痕新對話複測 Q03–Q05，記錄舊說法消退週次</td>
                 </tr>
                 <tr>
@@ -211,7 +211,7 @@
                 <tr>
                   <td>「被誤認成別縣市樂器行」</td>
                   <td>早年實體欄位缺別名與 <code>sameAs</code>，模型資料不足時自行推測</td>
-                  <td>單一 <code>@graph</code> 補齊別名、<code>sameAs</code> 與服務邊界說明</td>
+                  <td>單一 <code><a href="https://www.w3.org/TR/json-ld11/" title="W3C｜JSON-LD 共用上下文" style="text-decoration: underline; text-underline-offset: 3px;">@graph</a></code> 補齊別名、<code><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" title="Google｜組織的別名與外部資料頁" style="text-decoration: underline; text-underline-offset: 3px;">sameAs</a></code> 與服務邊界說明</td>
                   <td>獨立測試消歧問題，確認解除同名店家誤認</td>
                 </tr>
               </tbody>
@@ -220,7 +220,7 @@
 
           <h3>為什麼不能在同一個登入帳號裡「自己問自己」驗收？</h3>
           <p>
-            許多團隊改完網站當天就在同一個登入對話框裡糾正 AI，看到它改口便以為已經修正——那只是單一視窗的短期記憶。正確紀律是每次開啟全新無痕視窗、不餵任何提示詞、定期記錄原始回覆。11/18–24 最新實測顯示，ChatGPT 與 Perplexity 的官方 LINE 命中率皆已穩定維持 7/7（100%），未提品牌自然露出也站上 50%。
+            許多團隊改完網站當天就在<a href="https://help.openai.com/en/articles/12677804-getting-started-with-chatgpt" title="OpenAI｜ChatGPT 會參考同一對話的先前訊息" style="text-decoration: underline; text-underline-offset: 3px;">同一個登入對話框裡糾正 AI</a>，看到它改口便以為已經修正——那只是單一視窗的短期記憶。正確紀律是每次開啟全新無痕視窗、不餵任何提示詞、定期記錄原始回覆。11/18–24 最新實測顯示，ChatGPT 與 Perplexity 的官方 LINE 命中率皆已穩定維持 7/7（100%），未提品牌自然露出也站上 50%。
           </p>
         </article>
 

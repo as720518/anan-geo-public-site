@@ -170,7 +170,7 @@
             傳統 SEO 與 GEO 的目標存在本質差異：傳統 SEO 追求在搜尋結果頁拿到點擊，而 GEO 追求在 AI 生成的最終答案裡被點名，並且把你的價格、流程與聯絡方式說對。
           </p>
           <p>
-            當使用者向 AI 提問時，引擎會經過三道關卡：第一關判斷問題是否需要即時連網查詢；第二關透過搜尋索引與檢索爬蟲決定哪些網頁進入候選清單；第三關則將抓回來的網頁切分成獨立段落，挑選最對題、證據最明確的文字寫入回答。因此，<strong>GEO 的最小單位不是整個網站，而是一段可以單獨拿來當證據的事實段落</strong>。
+            當使用者向 AI 提問時，引擎會經過三道關卡：第一關<a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" title="OpenAI｜ChatGPT 何時會自動搜尋" style="text-decoration: underline; text-underline-offset: 3px;">判斷問題是否需要即時連網查詢</a>；第二關透過<a href="https://developers.google.com/search/docs/fundamentals/how-search-works" title="Google｜檢索、索引與搜尋結果" style="text-decoration: underline; text-underline-offset: 3px;">搜尋索引與檢索爬蟲</a>決定哪些網頁進入候選清單；第三關則將抓回來的網頁切分成獨立段落，挑選最對題、證據最明確的文字寫入回答。因此，<strong>GEO 的最小單位不是整個網站，而是一段可以單獨拿來當證據的事實段落</strong>。
           </p>
 
           <h3>傳統 SEO 與 GEO 評估重點比較</h3>
@@ -191,7 +191,7 @@
                 </tr>
                 <tr>
                   <td><strong>讀取方式</strong></td>
-                  <td>Googlebot 具備完整無頭瀏覽器渲染能力</td>
+                  <td><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" title="Google｜無頭 Chromium 如何執行 JavaScript" style="text-decoration: underline; text-underline-offset: 3px;">Googlebot</a> 具備完整無頭瀏覽器渲染能力</td>
                   <td>多數 AI 檢索爬蟲僅抓靜態 HTML，遇純前端 SPA 易見空白</td>
                 </tr>
                 <tr>
@@ -212,7 +212,7 @@
         <article class="subpage-card">
           <h2>二、實測中最常見的 4 個致命地雷</h2>
           <ul class="check-list">
-            <li><strong>地雷 1：爬蟲根本抓不到（SPA 空殼或防火牆誤殺）</strong>——大量官網仰賴前端 JavaScript 動態繪製文字，瀏覽器肉眼可見，但 <code>OAI-SearchBot</code>、<code>ChatGPT-User</code>、<code>Claude-SearchBot</code>、<code>PerplexityBot</code>、<code>DeepSeekBot</code> 抓回來的原始碼幾乎空白；或 <code>robots.txt</code> 寫了開放，CDN 防火牆卻對無頭爬蟲回傳 HTTP 403。</li>
+            <li><strong>地雷 1：爬蟲根本抓不到（<a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" title="Google｜初始 HTML 可能沒有正文" style="text-decoration: underline; text-underline-offset: 3px;">SPA 空殼</a>或防火牆誤殺）</strong>——大量官網仰賴前端 JavaScript 動態繪製文字，瀏覽器肉眼可見，但 <code><a href="https://developers.openai.com/api/docs/bots" title="OpenAI｜ChatGPT 搜尋爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">OAI-SearchBot</a></code>、<code><a href="https://developers.openai.com/api/docs/bots" title="OpenAI｜使用者觸發的網頁存取" style="text-decoration: underline; text-underline-offset: 3px;">ChatGPT-User</a></code>、<code><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" title="Anthropic｜搜尋爬蟲" style="text-decoration: underline; text-underline-offset: 3px;">Claude-SearchBot</a></code>、<code><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" title="Perplexity｜搜尋爬蟲與防火牆設定" style="text-decoration: underline; text-underline-offset: 3px;">PerplexityBot</a></code>、<code>DeepSeekBot</code> 抓回來的原始碼幾乎空白；或 <code>robots.txt</code> 寫了開放，CDN 防火牆卻對無頭爬蟲回傳 <a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes" title="Google｜403 拒絕存取" style="text-decoration: underline; text-underline-offset: 3px;">HTTP 403</a>。</li>
             <li><strong>地雷 2：把核心價格與方案做在圖片裡</strong>——將價目表、規格表做成 PNG 海報或鎖在 PDF 裡，缺乏對應的純文字 HTML 表格，導致爬蟲無法抽取確切金額與交付天數，回答時不是跳過你，就是憑舊記憶猜測。</li>
             <li><strong>地雷 3：舊測試站與站外舊文案持續打架</strong>——在 <code>cccnan.art</code> 1,298 筆實測中，即使正式站早已更新，早年未關閉的測試網域與外部舊筆記仍讓 AI 反覆背出過期規則，甚至將同名品牌誤認成其他縣市店家。</li>
             <li><strong>地雷 4：全篇抒情形容詞，缺少「可抽取事實」</strong>——「用心傾聽、質感滿分」這類空話無法作為推薦依據。實證數據顯示，段落包含具體數字（引用影響力 +61.6%）、一句話定義（+57.3%）、比較表格（+55.3%）與步驟（+41.2%），被引用機率遠高於感性口號。</li>
@@ -225,9 +225,9 @@
             切忌在基礎尚未打通前就盲目大量寫部落格文章。在 <code>cccnan.art</code> 實戰中，我們依照以下 4 個步驟將站點體檢分數從 41 分拉升至 89 分、未提品牌自然露出由 0% 提升至 50%：
           </p>
           <ol class="check-list">
-            <li><strong>第一步｜打通訪問層（Access）</strong>：確認公開頁回傳 HTTP 200 且原始碼直接可見正文；<code>robots.txt</code> 明確放行 AI 搜尋爬蟲、封鎖未授權訓練爬蟲；將舊測試網域改為 308 永久轉址並關閉索引；實測 CDN 防火牆未對搜尋爬蟲回傳 403。</li>
-            <li><strong>第二步｜校準定向層（Orientation）</strong>：整理乾淨的 <code>sitemap.xml</code>（只收錄公開 HTML 頁面），每頁加上唯一 <code>canonical</code> 標準網址，並在根目錄部署 5～8 個核心頁的精簡 <code>/llms.txt</code> 與 <code>/llms-full.txt</code>。</li>
-            <li><strong>第三步｜補齊理解層（Understanding）</strong>：使用單一 <code>@graph</code> JSON-LD 串連 <code>Organization</code>、<code>Person</code>、<code>WebSite</code>、<code>Service</code>、<code>Offer</code> 與 <code>FAQPage</code>，透過 <code>sameAs</code> 連結所有官方外部帳號，確保結構化資料與頁面可見文字 100% 一致。</li>
+            <li><strong>第一步｜打通訪問層（Access）</strong>：確認公開頁回傳 <a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes" title="Google｜200 回應與索引條件" style="text-decoration: underline; text-underline-offset: 3px;">HTTP 200</a> 且原始碼直接可見正文；<code>robots.txt</code> 明確<a href="https://developers.openai.com/api/docs/bots" title="OpenAI｜分別設定 OAI-SearchBot 與 GPTBot" style="text-decoration: underline; text-underline-offset: 3px;">放行 AI 搜尋爬蟲、封鎖未授權訓練爬蟲</a>；將舊測試網域改為 <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" title="Google｜永久重新導向" style="text-decoration: underline; text-underline-offset: 3px;">308 永久轉址</a>並關閉索引；實測 CDN 防火牆未對搜尋爬蟲回傳 403。</li>
+            <li><strong>第二步｜校準定向層（Orientation）</strong>：整理乾淨的 <code><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" title="Google｜網站地圖的網址選擇" style="text-decoration: underline; text-underline-offset: 3px;">sitemap.xml</a></code>（只收錄公開 HTML 頁面），每頁加上唯一 <code><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" title="Google｜指定標準網址" style="text-decoration: underline; text-underline-offset: 3px;">canonical</a></code> 標準網址，並在根目錄部署 5～8 個核心頁的精簡 <code><a href="https://llmstxt.org/" title="llms.txt 提案｜檔案位置與格式" style="text-decoration: underline; text-underline-offset: 3px;">/llms.txt</a></code> 與 <code>/llms-full.txt</code>。</li>
+            <li><strong>第三步｜補齊理解層（Understanding）</strong>：使用單一 <code><a href="https://www.w3.org/TR/json-ld11/" title="W3C｜JSON-LD 共用上下文" style="text-decoration: underline; text-underline-offset: 3px;">@graph</a></code> JSON-LD 串連 <code>Organization</code>、<code>Person</code>、<code>WebSite</code>、<code>Service</code>、<code>Offer</code> 與 <code>FAQPage</code>，透過 <code><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" title="Google｜組織的外部資料頁" style="text-decoration: underline; text-underline-offset: 3px;">sameAs</a></code> 連結所有官方外部帳號，確保<a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies" title="Google｜標記內容須能在頁面上看到" style="text-decoration: underline; text-underline-offset: 3px;">結構化資料與頁面可見文字</a> 100% 一致。</li>
             <li><strong>第四步｜強化可引用層（Quotability）</strong>：在核心頁首段前 2 句直答「幫誰做、多少錢、不接什麼」，將方案差異寫成純文字 HTML 比較表，並長期累積獨立第三方真實回饋與跨平台討論。</li>
           </ol>
         </article>
