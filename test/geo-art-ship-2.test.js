@@ -14,8 +14,10 @@ const guides = [
   ["why-competitors-rank-higher-google-maps", "把店名和地區傳給我", [1, 8], "067097f8677c0b1eab58d487423f45dd22bba31c6491f1c792bd459e369feebf", "4700d4f2c6fdbb9157add1f0daa5a47e0947ababd48488b53f6ff1ab763960a9"],
   ["questions-before-hiring-geo-or-web-vendor", "不確定再來問我", [8], "93dde25be3aaa0f2c3a40821fead87e6f8a05431acb5a600078d65c61ac77916", "691aeab5084db44f4410a5e651cef8134c7ef6e5d094d2673bac2ff446a46c68"]
 ];
-const body = html => html.slice(html.indexOf("<h1>")).split("<div data-share-end>")[0]
-  .replace(/<div class="subpage-meta">[\s\S]*?<\/div>/, "").replace(/<button\b.*?<\/button>/g, "");
+// link-ship-geo-1（總經理 2027-01-01 裁定）：只拿掉後來核定加上的整句，原文與出處仍逐字核對。
+const linkShip = ["<p><a href=\"/#pricing\">首頁的價目表</a>把自己發文跟請人代發的月費列在一起，方便你比。</p>", "<p>拿我的報價來比時，可以對照<a href=\"/all/#services\">完整價目表</a>，把一次付的錢和每月要付的錢分開算。</p>"];
+const body = html => linkShip.reduce((s, x) => s.replace(x, ""), html.slice(html.indexOf("<h1>")).split("<div data-share-end>")[0]
+  .replace(/<div class="subpage-meta">[\s\S]*?<\/div>/, "").replace(/<button\b.*?<\/button>/g, ""));
 const plain = s => s.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&");
 const related = html => html.match(/<nav aria-label="延伸閱讀">([\s\S]*?)<\/nav>/)[1];
 

@@ -10,8 +10,10 @@ const read = file => readFileSync(new URL(".." + file, import.meta.url), "utf8")
 const page = () => read(path + "index.html");
 const hash = text => createHash("sha256").update(text).digest("hex");
 const graph = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-const body = html => html.slice(html.indexOf("<h1>"))
-  .split("<div data-share-end>")[0].replace(/<div class="subpage-meta">[\s\S]*?<\/div>/, "");
+// link-ship-geo-1（總經理 2027-01-01 裁定）：只拿掉後來核定加上的整句，原文與出處仍逐字核對。
+const linkShip = ["<p>換好網址後，可以到<a href=\"/\">阿男 GEO 首頁</a>貼上新網址，看看網站的文字讀不讀得到。</p>"];
+const body = html => linkShip.reduce((s, x) => s.replace(x, ""), html.slice(html.indexOf("<h1>"))
+  .split("<div data-share-end>")[0].replace(/<div class="subpage-meta">[\s\S]*?<\/div>/, ""));
 
 test("核准稿逐字、出處順序、LINE 及分享入口", () => {
   const html = page();

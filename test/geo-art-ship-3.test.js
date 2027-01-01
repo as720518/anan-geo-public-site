@@ -14,8 +14,10 @@ const guides = [
   ["why-chatgpt-not-showing-my-shop-price","官方 LINE @954pwtpz",[1,4],"143295032e3064dc3818c0798c8ae67dc0a5c969cdb97825322e30869fb04a92","7ec3de067bddc1a89871bd9a7d53c5caf4a40b92c99a2b27ace35c9dd9856876","ChatGPT 搜得到別家價錢，我的店怎麼沒有？","AI 講的價錢、地址從哪裡來，價目表放圖片讀不讀得到，自己怎麼測、講舊價錢怎麼改，還有今天可以先做的三件事。"],
   ["what-are-keywords-from-seo-vendor","把店名和地區傳來問我",[11,8],"e8a4332468dcf9e0f6b7dbced0ffa5c5720c739ee302acb59f9f19353078623b","89e74dbcc799d6a2b8f17f4ddc15045c09e058f1e4b4a34e5611643e71cf4927","廠商說做了好幾組關鍵字，是做了什麼？","廠商說的關鍵字，常見有三種：搜尋廣告、網頁上的字、後台關鍵字欄。各自要不要錢、停了會怎樣、簽約前問哪四句，還有怎麼自己查客人搜什麼字。"]
 ];
-const body = html => html.slice(html.indexOf("<h1>")).split("<div data-share-end>")[0]
-  .replace(/<div class="subpage-meta">[\s\S]*?<\/div>/, "").replace(/<button\b.*?<\/button>/g, "");
+// link-ship-geo-1（總經理 2027-01-01 裁定）：只拿掉後來核定加上的整句，原文與出處仍逐字核對。
+const linkShip = ["<p>想看看官網首頁有沒有把服務寫清楚，可以<a href=\"/#quick-check\">貼上網址，免費看分數</a>。</p>"];
+const body = html => linkShip.reduce((s, x) => s.replace(x, ""), html.slice(html.indexOf("<h1>")).split("<div data-share-end>")[0]
+  .replace(/<div class="subpage-meta">[\s\S]*?<\/div>/, "").replace(/<button\b.*?<\/button>/g, ""));
 const plain = s => s.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&");
 const related = html => html.match(/<nav aria-label="延伸閱讀">([\s\S]*?)<\/nav>/)[1];
 
