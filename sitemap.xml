@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://anangeo.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://anangeo.com/guides/llms-txt-and-schema-guide/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://anangeo.com/guides/line-assistant-guide/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -128,13 +128,13 @@
   </url>
   <url>
     <loc>https://anangeo.com/faq/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://anangeo.com/enterprise/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://anangeo.com/terms/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

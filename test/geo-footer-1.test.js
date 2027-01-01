@@ -71,9 +71,12 @@ function checkFooter(name, footer, { dynamicDate = false } = {}) {
     [["/", "首頁"], ["/faq/", "常見問答"], ["/guides/why-ai-misses-your-site/", "實戰教學"], ["/wallet/?from=footer#voucher", "兌換體驗券"], ["/terms/", "服務條款"]],
     `${name} 頁尾連結只留首頁／常見問答／實戰教學`,
   );
-  // 頁尾全部 <a>：三個導覽＋阿男音樂＋開源授權，不能多
+  // 原來的七個連結以外，只多一個官方 LINE 回報入口。
+  const correction = 'https://line.me/R/ti/p/@954pwtpz';
   const allA = [...footer.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(allA.length, 7, `${name} 頁尾只該有 7 個連結（總經理 1128-2150：加回兌換體驗券入口；threads-review-2 工作單：加服務條款），現在是 ${allA.join(", ")}`);
+  assert.equal(allA.filter(url => url !== correction).length, 7, name);
+  assert.equal(allA.filter(url => url === correction).length, 1, name);
+  assert.ok(footer.includes('href="' + correction + '" target="_blank" rel="noopener noreferrer">看到寫錯的地方，請用 LINE 告訴我</a>'), name);
   // 最後一行小字灰色：最後更新：日期 ｜ 開源授權（連 MIT LICENSE）
   const legal = /<p class="footer-legal">([\s\S]*?)<\/p>/.exec(footer)?.[1] || "";
   assert.ok(legal, `${name} 頁尾要有 footer-legal 小字行`);
