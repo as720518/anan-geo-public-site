@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 找得到我的店，客人約得到嗎？｜阿男 GEO 實戰工坊</title>
+  <meta name="description" content="請一位沒來過的朋友，從 AI 的回答走到預約前一步。網站、Google 商家、LINE 各看什麼，附兩則可以複製的 LINE 回覆。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anangeo.com/guides/ai-found-can-customers-book/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="阿男 GEO 實戰工坊 RSS" href="https://anangeo.com/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="阿男 GEO 實戰工坊">
+  <meta property="og:title" content="AI 找得到我的店，客人約得到嗎？">
+  <meta property="og:description" content="請一位沒來過的朋友，從 AI 的回答走到預約前一步。網站、Google 商家、LINE 各看什麼，附兩則可以複製的 LINE 回覆。">
+  <meta property="og:url" content="https://anangeo.com/guides/ai-found-can-customers-book/">
+  <meta property="og:image" content="https://anangeo.com/og-geo-20261229.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 找得到我的店，客人約得到嗎？">
+  <meta name="twitter:description" content="請一位沒來過的朋友，從 AI 的回答走到預約前一步。網站、Google 商家、LINE 各看什麼，附兩則可以複製的 LINE 回覆。">
+  <meta name="twitter:image" content="https://anangeo.com/og-geo-20261229.jpg">
+  <meta name="twitter:image:alt" content="讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .post-guide p, .post-guide li { line-height: 1.85; }
+    .post-guide .subpage-card > p, .post-guide .subpage-card > ul { max-width: 42em; }
+    .post-guide h1, .post-guide h2 { text-wrap: balance; }
+    .post-guide h2 { scroll-margin-top: 88px; }
+    .post-guide .check-list { margin: 0 0 16px; }
+    .post-guide .subpage-lead a, .post-guide .subpage-card a { text-decoration: underline; text-underline-offset: 3px; }
+    .post-steps { max-width: 42em; color: var(--ink-secondary); list-style: none; counter-reset: s; margin: 6px 0 18px; padding: 0; }
+    .post-steps li { counter-increment: s; position: relative; padding: 16px 0 16px 48px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 88px; }
+    .post-steps li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 30px; height: 30px; line-height: 30px; border-radius: 8px; text-align: center; background: var(--accent-brass); color: #0b1117; font-weight: 800; }
+    .post-steps strong { display: block; color: var(--ink-primary); }
+    .post-guide .related-guides-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    @media (max-width: 720px) {
+      .post-guide .subpage-card { padding: 24px 20px; }
+    }
+    .copy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 16px; }
+    .copy-actions [role="status"] { color: var(--ink-secondary); }
+    .post-guide blockquote { max-width: 42em; margin: 0 0 14px; padding: 18px; background: var(--bg-canvas); border-left: 3px solid var(--accent-brass); white-space: pre-wrap; line-height: 1.85; }
+    .post-guide table { margin: 0 0 18px; table-layout: fixed; font-size: 1rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
+    .post-guide th { white-space: normal; }
+    .post-guide tbody th { background: transparent; }
+    .post-guide th:first-child { width: 29%; }
+    @media (max-width: 720px) {
+      .post-guide th, .post-guide td { padding: 10px 4px; overflow-wrap: anywhere; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://anangeo.com/#website",
+        "url": "https://anangeo.com/",
+        "name": "阿男 GEO 實戰工坊",
+        "inLanguage": "zh-Hant",
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://anangeo.com/#organization",
+        "name": "阿男 GEO 實戰工坊",
+        "url": "https://anangeo.com/",
+        "logo": "https://anangeo.com/og-geo-20261229.jpg",
+        "founder": {
+          "@id": "https://anangeo.com/#founder"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "name": "阿男GEO總公司官方 LINE @954pwtpz",
+          "url": "https://line.me/R/ti/p/@954pwtpz",
+          "availableLanguage": [
+            "zh-Hant"
+          ]
+        },
+        "sameAs": [
+          "https://github.com/as720518/anan-geo-public-site",
+          "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
+          "https://youtube.com/@as720518",
+          "https://www.threads.com/@cccnan.music",
+          "https://x.com/0518nan",
+          "https://www.cccnan.art/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://anangeo.com/#founder",
+        "name": "阿男",
+        "url": "https://www.cccnan.art/",
+        "worksFor": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://anangeo.com/guides/ai-found-can-customers-book/#webpage",
+        "url": "https://anangeo.com/guides/ai-found-can-customers-book/",
+        "name": "AI 找得到我的店，客人約得到嗎？｜阿男 GEO 實戰工坊",
+        "description": "請一位沒來過的朋友，從 AI 的回答走到預約前一步。網站、Google 商家、LINE 各看什麼，附兩則可以複製的 LINE 回覆。",
+        "inLanguage": "zh-Hant",
+        "isPartOf": {
+          "@id": "https://anangeo.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://anangeo.com/guides/ai-found-can-customers-book/#breadcrumb"
+        },
+        "datePublished": "2027-01-01T00:00:00+08:00",
+        "dateModified": "2027-01-01T00:00:00+08:00"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://anangeo.com/guides/ai-found-can-customers-book/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首頁",
+            "item": "https://anangeo.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "實戰教學",
+            "item": "https://anangeo.com/#guides"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "預約流程檢查",
+            "item": "https://anangeo.com/guides/ai-found-can-customers-book/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://anangeo.com/guides/ai-found-can-customers-book/#article",
+        "headline": "AI 找得到我的店，客人約得到嗎？",
+        "description": "請一位沒來過的朋友，從 AI 的回答走到預約前一步。網站、Google 商家、LINE 各看什麼，附兩則可以複製的 LINE 回覆。",
+        "image": "https://anangeo.com/og-geo-20261229.jpg",
+        "inLanguage": "zh-Hant",
+        "author": {
+          "@id": "https://anangeo.com/#founder",
+          "@type": "Person",
+          "name": "阿男"
+        },
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://anangeo.com/guides/ai-found-can-customers-book/#webpage"
+        },
+        "datePublished": "2027-01-01T00:00:00+08:00",
+        "dateModified": "2027-01-01T00:00:00+08:00",
+        "citation": [
+          "https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/",
+          "https://support.google.com/business/answer/6218037?hl=zh-Hant",
+          "https://support.google.com/business/answer/13769188?hl=zh-Hant",
+          "https://tw.linebiz.com/manual/line-official-account/20200514welcomemessage/",
+          "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/",
+          "https://anangeo.com/guides/ai-wrong-price-detective/",
+          "https://anangeo.com/",
+          "https://web.dev/articles/ai-agent-site-ux?hl=zh-tw"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://anangeo.com/guides/ai-found-can-customers-book/#faq",
+        "inLanguage": "zh-Hant",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Q1：我沒有網站，也可以這樣檢查嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。請朋友從 Google 商家開始，看價錢、時間、電話找不找得到，再走到 LINE。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Q2：我自己走一次，可以嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以先走，但你知道按鈕在哪裡，容易漏看。最好再找一位沒來過的人。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Q3：設了自動回覆，還要真人回嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "自動回覆如果只說「收到了」，就還要。時間有沒有排進去，要有人看過再回一次。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="返回阿男 GEO 實戰工坊首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+            <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>阿男 GEO 實戰工坊</strong>
+          <small>讓 ChatGPT 與 Google 推薦你的店</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <a href="/#live-check">免費看網站分數</a>
+        <a class="nav-highlight" href="/guides/store-owner-lesson-1/">實戰微課</a>
+        <a href="/#dashboard">實戰案例</a>
+        <a href="/#guides">做法指南</a>
+        <a href="/enterprise/">企業專頁</a>
+        <a href="/about/">關於阿男</a>
+        <a href="/faq/">常見問答</a>
+        <a class="nav-cta" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">LINE 預約健檢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="post-guide">
+    <section class="subpage-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="麵包屑導覽">
+          <li><a href="/">首頁</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li><a href="/#guides">實戰教學</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li aria-current="page">預約流程檢查</li>
+        </ol>
+        <h1>AI 找得到我的店，客人約得到嗎？</h1>
+        <p class="subpage-lead">不一定。找一位沒來過的朋友，從 AI 的回答一路走到預約前一步。他停在哪裡，你就先改哪裡。</p>
+        <p class="subpage-lead">AI 有提到你，客人還要查得到價錢、怎麼去、怎麼約。AI 會不會提到你，測法看<a href="https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/" target="_blank" rel="noopener noreferrer">這篇</a>，今天只看後面這一段。</p>
+        <div class="subpage-meta">
+          <span>作者：阿男</span>
+          <span>發布日期：2027-01-01</span>
+          <span>對象：自己顧店的老闆</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="container subpage-stack">
+        <article class="subpage-card">
+          <h2>請朋友照順序走一次</h2>
+          <p>用一間虛構的「半顆鈕扣改衣店」示範。你先跟朋友說：「你有一條褲子要改短，星期六下午想拿去這間店。」第一句怎麼問 AI，可以先跟他說。後面去哪裡找，就不要提示。</p>
+          <ol class="post-steps">
+            <li><strong>問 AI。</strong> 「半顆鈕扣改衣店，改褲長多少錢？幾天好？星期六有開嗎？怎麼預約？」</li>
+            <li><strong>點連結。</strong> AI 有附連結就點進去，看是不是你的店。沒附，就用 Google 搜店名。</li>
+            <li><strong>找價錢。</strong> 請他唸出改褲長多少錢、幾天好。</li>
+            <li><strong>找路。</strong> 請他說出地址，還有星期六開到幾點。</li>
+            <li><strong>找預約的地方。</strong> 請他指給你看，要按哪裡、打哪支電話，還是加哪個 LINE。</li>
+            <li><strong>停下來，先別真的約。</strong> 問他：「按了送出，這樣算約好了嗎？」</li>
+          </ol>
+          <p>你在旁邊看就好，先不要教。他停下來、往回滑、開口問你，就記下是第幾步。</p>
+          <p>比方說，他第 3 步找到「改褲長 150 元，三天好」，第 4 步卻看到官網寫開到六點，Google 寫開到八點。那就先改營業時間，不用急著重做網站。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>網站、Google 商家、LINE，各看什麼？</h2>
+          <p>Google 商家，就是地圖上有店名、電話、評論的那一塊。</p>
+          <table aria-label="網站、Google 商家、LINE，各看什麼？">
+            <thead>
+              <tr>
+                <th scope="col">哪裡</th>
+                <th scope="col">看這幾項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">網站</th>
+                <td>價錢有沒有用文字寫；預約按鈕在手機上找不找得到、點了有沒有反應</td>
+              </tr>
+              <tr>
+                <th scope="row">Google 商家</th>
+                <td>營業時間、電話、地址對不對；網站連結點下去，是不是現在的官網</td>
+              </tr>
+              <tr>
+                <th scope="row">LINE</th>
+                <td>加好友後，第一則訊息有沒有說要傳什麼、多久會回</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Google 商家還可以<a href="https://support.google.com/business/answer/6218037?hl=zh-Hant" target="_blank" rel="noopener noreferrer">放預約連結</a>。不過它要的是<a href="https://support.google.com/business/answer/13769188?hl=zh-Hant" target="_blank" rel="noopener noreferrer">能直接完成預約的網頁，訊息連結和縮網址都不行</a>。照這條看，LINE 連結不適合放這一格。沒有線上預約頁就先空著，把電話和官網填對。</p>
+          <p>LINE 的第一則訊息，在官方帳號後台的<a href="https://tw.linebiz.com/manual/line-official-account/20200514welcomemessage/" target="_blank" rel="noopener noreferrer">「加入好友的歡迎訊息」</a>裡改。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>最常斷在這四個地方</h2>
+          <ul class="check-list">
+            <li><strong>價目只有圖片：</strong> 圖片留著，旁邊補上文字。原因寫在<a href="https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/" target="_blank" rel="noopener noreferrer">這篇</a>。</li>
+            <li><strong>營業時間不一樣：</strong> 先決定哪個才對，再把網站、Google、LINE 一次改完。</li>
+            <li><strong>連結點了沒反應：</strong> 用手機的行動網路，每個按鈕點一次。有壞掉的，先在旁邊用文字寫上電話或 LINE ID。</li>
+            <li><strong>送出後沒人回：</strong> 走完以後，另外請朋友傳一句話到店裡的 LINE，看多久有人回。然後跟店裡的人講好每天誰看、幾點看。</li>
+          </ul>
+        </article>
+
+        <article class="subpage-card">
+          <h2>收到申請，不等於約好</h2>
+          <p>客人按了送出，可能以為位子已經留好了。你這邊呢，其實還沒看當天排不排得下。</p>
+          <p>所以分兩次回。先說「收到了」，排得進去再說「約好了」。下面兩則可以直接複製。</p>
+          <h3>剛收到的時候：</h3>
+          <blockquote data-copy-text="reply-1">您好，收到您的預約申請了，時間還沒確定。
+您想約：＿＿（項目），＿月＿日＿點。
+我看一下當天的時間，＿月＿日＿點以前回您。
+等我回「已約好」，才算約好喔。</blockquote>
+          <div class="copy-actions">
+            <button class="btn btn-secondary btn-sm" type="button" data-copy="reply-1" aria-label="複製收到預約申請的回覆">複製</button>
+            <span role="status"></span>
+          </div>
+          <h3>確定可以的時候：</h3>
+          <blockquote data-copy-text="reply-2">已約好：＿月＿日＿點，＿＿（項目），＿＿元。
+地址：＿＿＿＿
+要改時間，直接回這則訊息就可以。</blockquote>
+          <div class="copy-actions">
+            <button class="btn btn-secondary btn-sm" type="button" data-copy="reply-2" aria-label="複製確認預約的回覆">複製</button>
+            <span role="status"></span>
+          </div>
+          <p>那天排不下，也回一聲，順便給他兩個可以的時間。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>我們自己怎麼做</h2>
+          <p><strong>遇到什麼：</strong> 我自己的音樂官網，四個方案的價錢都寫上去了，我去問 ChatGPT，它還在說「依需求報價」，連流程都是舊的。</p>
+          <p><strong>做了什麼：</strong> <a href="https://anangeo.com/guides/ai-wrong-price-detective/" target="_blank" rel="noopener noreferrer">一路往回查</a>，找到兩個忘記關的舊測試網站。我讓那兩個測試網站不再出現舊內容，再把四個價錢寫在音樂官網的頁面開頭。</p>
+          <p><strong>看到什麼：</strong> 後來我另外測了聯絡方式。11 月 18 到 24 日，每天問一次「怎麼聯絡」。<a href="https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/" target="_blank" rel="noopener noreferrer">ChatGPT 和 Perplexity（一種 AI 搜尋）七天都講對我的 LINE，Gemini 只對三天</a>。</p>
+          <p><strong>還沒做到什麼：</strong> 上面這個成績只有聯絡方式，不代表價錢也都講對，更不是客人有沒有約成。</p>
+          <p>還有你現在看的這個網站，<a href="https://anangeo.com/" target="_blank" rel="noopener noreferrer">首頁</a>最上面的「LINE 預約」按鈕，旁邊也沒寫多久會回。要點開右下角的小幫手，才看得到真人回覆時間是週一至週五 10:00～18:00，可是傳了要等多久，還是沒寫。這個我們自己也要補。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>AI 已經會操作網站，店家要準備什麼？</h2>
+          <p>Google 給網站開發者的說明提到，<a href="https://web.dev/articles/ai-agent-site-ux?hl=zh-tw" target="_blank" rel="noopener noreferrer">已經有人把事情交給 AI，讓它代替自己操作網站</a>。它也說，對 AI 友善的設計，一般人用起來也會比較順。我的看法是，先把人走的路弄通，這件事不用等。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>今天先改這三件事</h2>
+          <ol class="post-steps">
+            <li><strong>對營業時間。</strong> 網站、Google、LINE 三邊改成一樣。</li>
+            <li><strong>點預約按鈕。</strong> 用手機點一次，旁邊補一句「多久會回」。</li>
+            <li><strong>存好那兩則回覆。</strong> 下一位客人來約，就用得到。</li>
+          </ol>
+          <p>做完再請朋友走一次。卡住了，把那一頁截圖傳到我的<a href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">官方 LINE @954pwtpz</a>，我幫你看。</p>
+          <p>——阿男</p>
+        </article>
+
+        <article class="subpage-card" id="faq">
+          <h2>常見問題</h2>
+          <h3>Q1：我沒有網站，也可以這樣檢查嗎？</h3>
+          <p>可以。請朋友從 Google 商家開始，看價錢、時間、電話找不找得到，再走到 LINE。</p>
+          <h3>Q2：我自己走一次，可以嗎？</h3>
+          <p>可以先走，但你知道按鈕在哪裡，容易漏看。最好再找一位沒來過的人。</p>
+          <h3>Q3：設了自動回覆，還要真人回嗎？</h3>
+          <p>自動回覆如果只說「收到了」，就還要。時間有沒有排進去，要有人看過再回一次。</p>
+        </article>
+
+        <div data-share-end></div>
+
+        <nav aria-label="延伸閱讀">
+          <h2 style="font-size:1.12rem;margin:0 0 12px;">延伸閱讀</h2>
+          <div class="related-guides-grid">
+            <a class="related-guide-link" href="/guides/ai-recommend-self-test/">
+              <span class="mono">指南 15</span>
+              <strong>怎麼自己測 AI 有沒有推薦我的店？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/how-long-does-geo-take/">
+              <span class="mono">指南 17</span>
+              <strong>做 GEO 多久看得出有沒有用？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/already-have-website-seo-need-geo/">
+              <span class="mono">指南 18</span>
+              <strong>我已經有官網、也做過 SEO，還要做 GEO 嗎？要另外開一個網站嗎？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/why-chatgpt-not-showing-my-shop-price/">
+              <span class="mono">指南 13</span>
+              <strong>別家用 ChatGPT 搜得到價錢、地址、電話，我的店怎麼沒有？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/ai-wrong-price-detective/">
+              <span class="mono">指南 04</span>
+              <strong>AI 報錯舊價破案實錄：為什麼官網改價了，AI 還是背出舊規則？</strong>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
+        <p class="footer-note">
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
+        </p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
+        <p class="footer-updated"><a href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">看到寫錯的地方，請用 LINE 告訴我</a></p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2027-01-01 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      document.querySelectorAll("button[data-copy]").forEach(function (copy) {
+        copy.addEventListener("click", async function () {
+          var feedback = copy.parentElement.querySelector('[role="status"]');
+          try {
+            var items = document.querySelectorAll('[data-copy-text="' + copy.dataset.copy + '"]');
+            var lines = Array.from(items, function (item) {
+              return item.textContent;
+            });
+            await navigator.clipboard.writeText(lines.join("\n"));
+            feedback.textContent = "已複製，可以貼上了。";
+          } catch {
+            feedback.textContent = "請選取上方的文字，手動複製。";
+          }
+        });
+      });
+      var btn = document.getElementById("nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    })();
+  </script>
+  <script src="/share-panel.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
+</body>
+</html>

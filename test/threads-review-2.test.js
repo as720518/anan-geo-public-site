@@ -135,7 +135,7 @@ test("TR2-5 每個有頁尾的公開頁（含動態文章頁樣板）都連到 /
   // 12-31 geo-art-ship-1 新增網站合約到期指南。
   // 01-01 geo-art-ship-2 新增費用、地圖排名與簽約指南。
   // 01-01 geo-art-ship-3 新增春節營業時間、AI 查店家資料與關鍵字指南。
-  assert.equal(n, 28, "27 個靜態頁＋文章頁樣板");
+  assert.equal(n, 32, "31 個靜態頁＋文章頁樣板");
   // 完整價目與服務分頁隨舊首頁搬到 /all/。
   assert.match(read("all/index.html"), /id="services"/);
 });

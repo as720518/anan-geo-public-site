@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>怎麼自己測 AI 有沒有推薦我的店？｜阿男 GEO 實戰工坊</title>
+  <meta name="description" content="兩個題目、兩家 AI、各問三次，大約 15 分鐘。附可以照抄的紀錄表、填好的例子，還有 AI 講錯時先改哪裡。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://anangeo.com/guides/ai-recommend-self-test/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="阿男 GEO 實戰工坊 RSS" href="https://anangeo.com/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="阿男 GEO 實戰工坊">
+  <meta property="og:title" content="怎麼自己測 AI 有沒有推薦我的店？">
+  <meta property="og:description" content="兩個題目、兩家 AI、各問三次，大約 15 分鐘。附可以照抄的紀錄表、填好的例子，還有 AI 講錯時先改哪裡。">
+  <meta property="og:url" content="https://anangeo.com/guides/ai-recommend-self-test/">
+  <meta property="og:image" content="https://anangeo.com/og-geo-20261229.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="怎麼自己測 AI 有沒有推薦我的店？">
+  <meta name="twitter:description" content="兩個題目、兩家 AI、各問三次，大約 15 分鐘。附可以照抄的紀錄表、填好的例子，還有 AI 講錯時先改哪裡。">
+  <meta name="twitter:image" content="https://anangeo.com/og-geo-20261229.jpg">
+  <meta name="twitter:image:alt" content="讓搜尋助理找得到你的店。陽光下，花店老闆在一盆玫瑰後微笑迎客。">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .post-guide p, .post-guide li { line-height: 1.85; }
+    .post-guide .subpage-card > p, .post-guide .subpage-card > ul { max-width: 42em; }
+    .post-guide h1, .post-guide h2 { text-wrap: balance; }
+    .post-guide h2 { scroll-margin-top: 88px; }
+    .post-guide .check-list { margin: 0 0 16px; }
+    .post-guide .subpage-lead a, .post-guide .subpage-card a { text-decoration: underline; text-underline-offset: 3px; }
+    .post-steps { max-width: 42em; color: var(--ink-secondary); list-style: none; counter-reset: s; margin: 6px 0 18px; padding: 0; }
+    .post-steps li { counter-increment: s; position: relative; padding: 16px 0 16px 48px; border-top: 1px solid var(--border-subtle); scroll-margin-top: 88px; }
+    .post-steps li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 30px; height: 30px; line-height: 30px; border-radius: 8px; text-align: center; background: var(--accent-brass); color: #0b1117; font-weight: 800; }
+    .post-steps strong { display: block; color: var(--ink-primary); }
+    .post-guide .related-guides-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    @media (max-width: 720px) {
+      .post-guide .subpage-card { padding: 24px 20px; }
+    }
+    .copy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 16px; }
+    .copy-actions [role="status"] { color: var(--ink-secondary); }
+    .post-guide table { margin: 0 0 18px; table-layout: fixed; font-size: 1rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
+    .post-guide th { white-space: normal; }
+    .post-guide tbody th { background: transparent; }
+    .post-guide th:first-child { width: 29%; }
+    @media (max-width: 720px) {
+      .post-guide th, .post-guide td { padding: 10px 4px; overflow-wrap: anywhere; }
+      .post-guide table { font-size: .9rem; text-align: center; }
+      .post-guide th, .post-guide td { text-align: center; vertical-align: middle; }
+      .post-guide th:nth-child(4) { width: 23%; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://anangeo.com/#website",
+        "url": "https://anangeo.com/",
+        "name": "阿男 GEO 實戰工坊",
+        "inLanguage": "zh-Hant",
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://anangeo.com/#organization",
+        "name": "阿男 GEO 實戰工坊",
+        "url": "https://anangeo.com/",
+        "logo": "https://anangeo.com/og-geo-20261229.jpg",
+        "founder": {
+          "@id": "https://anangeo.com/#founder"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "name": "阿男GEO總公司官方 LINE @954pwtpz",
+          "url": "https://line.me/R/ti/p/@954pwtpz",
+          "availableLanguage": [
+            "zh-Hant"
+          ]
+        },
+        "sameAs": [
+          "https://github.com/as720518/anan-geo-public-site",
+          "https://www.linkedin.com/in/%E9%98%BF%E7%94%B7-cc-6bb966205/",
+          "https://youtube.com/@as720518",
+          "https://www.threads.com/@cccnan.music",
+          "https://x.com/0518nan",
+          "https://www.cccnan.art/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://anangeo.com/#founder",
+        "name": "阿男",
+        "url": "https://www.cccnan.art/",
+        "worksFor": {
+          "@id": "https://anangeo.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://anangeo.com/guides/ai-recommend-self-test/#webpage",
+        "url": "https://anangeo.com/guides/ai-recommend-self-test/",
+        "name": "怎麼自己測 AI 有沒有推薦我的店？｜阿男 GEO 實戰工坊",
+        "description": "兩個題目、兩家 AI、各問三次，大約 15 分鐘。附可以照抄的紀錄表、填好的例子，還有 AI 講錯時先改哪裡。",
+        "inLanguage": "zh-Hant",
+        "isPartOf": {
+          "@id": "https://anangeo.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://anangeo.com/guides/ai-recommend-self-test/#breadcrumb"
+        },
+        "datePublished": "2027-01-01T00:00:00+08:00",
+        "dateModified": "2027-01-01T00:00:00+08:00"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://anangeo.com/guides/ai-recommend-self-test/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首頁",
+            "item": "https://anangeo.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "實戰教學",
+            "item": "https://anangeo.com/#guides"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "推薦自測紀錄表",
+            "item": "https://anangeo.com/guides/ai-recommend-self-test/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://anangeo.com/guides/ai-recommend-self-test/#article",
+        "headline": "怎麼自己測 AI 有沒有推薦我的店？",
+        "description": "兩個題目、兩家 AI、各問三次，大約 15 分鐘。附可以照抄的紀錄表、填好的例子，還有 AI 講錯時先改哪裡。",
+        "image": "https://anangeo.com/og-geo-20261229.jpg",
+        "inLanguage": "zh-Hant",
+        "author": {
+          "@id": "https://anangeo.com/#founder",
+          "@type": "Person",
+          "name": "阿男"
+        },
+        "publisher": {
+          "@id": "https://anangeo.com/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://anangeo.com/guides/ai-recommend-self-test/#webpage"
+        },
+        "datePublished": "2027-01-01T00:00:00+08:00",
+        "dateModified": "2027-01-01T00:00:00+08:00",
+        "citation": [
+          "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization",
+          "https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/",
+          "https://support.google.com/gemini/answer/13275745?hl=zh-Hant",
+          "https://support.google.com/business/answer/3039617?hl=zh-Hant",
+          "https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/",
+          "https://anangeo.com/guides/why-ai-misses-your-site/",
+          "https://anangeo.com/faq/",
+          "https://support.google.com/webmasters/answer/7042828?hl=zh-Hant",
+          "https://support.google.com/business/answer/9918094?hl=zh-Hant"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://anangeo.com/guides/ai-recommend-self-test/#faq",
+        "inLanguage": "zh-Hant",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Q1：我用自己的手機問，AI 有推薦我，這樣算嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "先當參考。它可能記得你以前聊過的事。開臨時聊天，不講店名，再問三次看看。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Q2：一定要兩家 AI 都測嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "建議至少兩家。同一題，兩家的答案可能差很多，只看一家容易誤會。先挑你的客人常用的。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Q3：AI 講錯，我當場糾正它，這樣就好了嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "還不夠。它在這個對話改口，別的客人問，不一定會跟著改。先看出處有沒有寫錯，有就改掉，再重新問。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ann-banner" data-announcement-banner hidden></div>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="返回阿男 GEO 實戰工坊首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect x="1.5" y="1.5" width="31" height="31" rx="8" stroke="#D9A74A" stroke-width="1.6"/>
+            <path d="M9 22.5L14.2 11.5L18.5 19.5L22 14.2L25.5 22.5" stroke="#ECF1F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="10.5" r="2.5" fill="#34B399"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>阿男 GEO 實戰工坊</strong>
+          <small>讓 ChatGPT 與 Google 推薦你的店</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <a href="/#live-check">免費看網站分數</a>
+        <a class="nav-highlight" href="/guides/store-owner-lesson-1/">實戰微課</a>
+        <a href="/#dashboard">實戰案例</a>
+        <a href="/#guides">做法指南</a>
+        <a href="/enterprise/">企業專頁</a>
+        <a href="/about/">關於阿男</a>
+        <a href="/faq/">常見問答</a>
+        <a class="nav-cta" href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">LINE 預約健檢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="post-guide">
+    <section class="subpage-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="麵包屑導覽">
+          <li><a href="/">首頁</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li><a href="/#guides">實戰教學</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li aria-current="page">推薦自測紀錄表</li>
+        </ol>
+        <h1>怎麼自己測 AI 有沒有推薦我的店？</h1>
+        <p class="subpage-lead">準備兩題，一題不講店名，一題講店名。兩家 AI 每題問三次，記下有沒有提到你、推薦你、引用官網、講對資料，大約 15 分鐘。</p>
+        <p class="subpage-lead">拿自己的手機問一次，看到自己的店，不代表客人也看得到。沒看到，也不代表 AI 都不認識你。</p>
+        <div class="subpage-meta">
+          <span>作者：阿男</span>
+          <span>發布日期：2027-01-01</span>
+          <span>對象：自己顧店的老闆</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-body">
+      <div class="container subpage-stack">
+        <article class="subpage-card">
+          <h2>先寫好兩題</h2>
+          <p>下面用一間虛構的店來示範：青石鎮的「小齒輪修錶店」。</p>
+          <ul class="check-list">
+            <li><strong>第一題，不講店名：</strong>「<span data-copy-text="questions">青石鎮換手錶電池，推薦去哪一家？</span>」這題看 AI 會不會自己想到你。</li>
+            <li><strong>第二題，講店名：</strong>「<span data-copy-text="questions">青石鎮的小齒輪修錶店，換電池多少錢？營業到幾點？電話幾號？</span>」這題看它有沒有把你的資料講對。</li>
+          </ul>
+          <div class="copy-actions">
+            <button class="btn btn-secondary btn-sm" type="button" data-copy="questions" aria-label="複製提問範例">複製</button>
+            <span role="status"></span>
+          </div>
+          <p>兩題要分開算。第二題是你先把店名告訴它的，它講到你，不能算推薦。</p>
+          <p>題目裡直接寫地名，不要寫「我家附近」。ChatGPT 的官方說明提到，<a href="https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization" target="_blank" rel="noopener noreferrer">位置會影響搜尋，它也可能從你的網路推測你大概在哪一區</a>。</p>
+          <p>想多準備幾題，可以看<a href="https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/" target="_blank" rel="noopener noreferrer">用 5 個問題自己檢查</a>。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>用臨時聊天問，不要接著舊對話問</h2>
+          <p>你平常跟 AI 聊過自己的店，它可能會記得。臨時聊天，就是另外開一個不留在紀錄裡的對話。</p>
+          <ul class="check-list">
+            <li><strong>ChatGPT：</strong> 開新對話，選「臨時聊天」（Temporary chat）。如果有出現個人化的選項，<a href="https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization" target="_blank" rel="noopener noreferrer">送出第一句之前，先選 Unpersonalized</a>，就是這次不用它記得的事。</li>
+            <li><strong>Gemini（Google 的 AI）：</strong> 用個人帳號登入，<a href="https://support.google.com/gemini/answer/13275745?hl=zh-Hant" target="_blank" rel="noopener noreferrer">點「新對話」旁邊的「臨時對話」</a>。這個模式有些功能不能用，結果可能跟客人看到的不一樣。</li>
+          </ul>
+          <p>兩題、兩家、各三次，一共 12 次。第一次做會比較久，沒問完的晚一點再問。每次都重開一個臨時聊天，一次只貼一題，答完先截圖、點開出處，再關掉。</p>
+          <p>為什麼要問三次？同一題再問，答案可能就不一樣。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>四格怎麼記？</h2>
+          <ol class="post-steps">
+            <li><strong>提到：</strong> 第一題的答案裡有你的店名，就算。</li>
+            <li><strong>推薦：</strong> 它明講推薦你，或說出你適合這位客人的理由，就算。只列出店名和地址，記「提到」就好。</li>
+            <li><strong>引用官網：</strong> 答案附的出處，有一個點下去就是你的官網，才算。出處是臉書或別人的網站，就不算。</li>
+            <li><strong>講對：</strong> 第二題問的價錢、時間、電話，三項都答對才算。少講或講錯的，寫下來。</li>
+          </ol>
+          <p>「提到」和「推薦」只記第一題，「講對」只記第二題，「引用官網」兩題都記。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>空白紀錄表，可以直接照抄</h2>
+          <p>斜線前面填次數，例如三次裡有兩次，就寫 2／3。</p>
+          <table aria-label="空白紀錄表，可以直接照抄" data-copy-text="record">
+            <thead>
+              <tr>
+                <th scope="col">問哪一家</th>
+                <th scope="col">提到</th>
+                <th scope="col">推薦</th>
+                <th scope="col">引用官網</th>
+                <th scope="col">講對</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ChatGPT 第一題</th>
+                <td>＿／3</td>
+                <td>＿／3</td>
+                <td>＿／3</td>
+                <td>不記</td>
+              </tr>
+              <tr>
+                <th scope="row">ChatGPT 第二題</th>
+                <td>不記</td>
+                <td>不記</td>
+                <td>＿／3</td>
+                <td>＿／3</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 第一題</th>
+                <td>＿／3</td>
+                <td>＿／3</td>
+                <td>＿／3</td>
+                <td>不記</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 第二題</th>
+                <td>不記</td>
+                <td>不記</td>
+                <td>＿／3</td>
+                <td>＿／3</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="check-list">
+            <li data-copy-text="record">日期：</li>
+            <li data-copy-text="record">哪裡講錯、正確的是什麼：</li>
+            <li data-copy-text="record">錯的那句，出處網址（沒附就寫「沒附」）：</li>
+          </ul>
+          <div class="copy-actions">
+            <button class="btn btn-secondary btn-sm" type="button" data-copy="record" aria-label="複製空白紀錄表">複製</button>
+            <span role="status"></span>
+          </div>
+          <p>有一次沒問成，晚一點補問；補不了，總數就從 3 改成 2。整題都問不了，寫「沒測到」，不要寫 0。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>填好長這樣</h2>
+          <p>小齒輪修錶店是虛構的，數字也是編來示範的：</p>
+          <table aria-label="填好長這樣">
+            <thead>
+              <tr>
+                <th scope="col">問哪一家</th>
+                <th scope="col">提到</th>
+                <th scope="col">推薦</th>
+                <th scope="col">引用官網</th>
+                <th scope="col">講對</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ChatGPT 第一題</th>
+                <td>2／3</td>
+                <td>1／3</td>
+                <td>1／3</td>
+                <td>不記</td>
+              </tr>
+              <tr>
+                <th scope="row">ChatGPT 第二題</th>
+                <td>不記</td>
+                <td>不記</td>
+                <td>3／3</td>
+                <td>3／3</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 第一題</th>
+                <td>0／3</td>
+                <td>0／3</td>
+                <td>0／3</td>
+                <td>不記</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 第二題</th>
+                <td>不記</td>
+                <td>不記</td>
+                <td>0／3</td>
+                <td>1／3</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="check-list">
+            <li>哪裡講錯：Gemini 有兩次說開到晚上九點，其實七點就關門。</li>
+            <li>出處：店裡自己的臉書，一篇三年前的貼文。</li>
+          </ul>
+          <p>老闆如果只問 ChatGPT 一次，剛好碰到有推薦的那次，會覺得沒事了。只問 Gemini 第一題，又會覺得完全沒希望。</p>
+          <p>點開 Gemini 附的出處，才知道要先改那篇三年前的貼文。不然客人八點拿著手錶過來，門已經關了。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>講錯了，先改哪裡？</h2>
+          <p><strong>先改會讓客人白跑一趟的，</strong> 也就是營業時間、地址、電話。再來改價錢，最後才是介紹寫得好不好。</p>
+          <p>先點開出處，看是上面就寫錯，還是 AI 自己講錯。上面寫錯的，從那裡改起：</p>
+          <ul class="check-list">
+            <li><strong>是你自己的官網或臉書：</strong> 直接改。</li>
+            <li><strong>是 Google 地圖上的店家資料：</strong> 到<a href="https://support.google.com/business/answer/3039617?hl=zh-Hant" target="_blank" rel="noopener noreferrer">商家檔案裡編輯</a>。</li>
+            <li><strong>是別人的網站：</strong> 把網址和正確資料傳給對方，請他幫忙改。</li>
+            <li><strong>沒附出處，或出處明明寫對：</strong> 官網、商家檔案、臉書上的店家資料都對一遍，下次再測。</li>
+          </ul>
+          <p>AI 一直講舊價錢，看這篇的後半段：<a href="https://anangeo.com/guides/why-chatgpt-not-showing-my-shop-price/" target="_blank" rel="noopener noreferrer">別家搜得到價錢，我的店怎麼沒有</a>。</p>
+          <p>如果是第一題都沒提到你，那不是講錯。先看官網有沒有用文字寫清楚：你在哪一區、做什麼服務。其他原因，看<a href="https://anangeo.com/guides/why-ai-misses-your-site/" target="_blank" rel="noopener noreferrer">為什麼有官網，AI 還是找不到你</a>。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>這次有、下次沒有，是壞掉了嗎？</h2>
+          <p>不一定。我拿自己的音樂品牌測過一週，不講名字，兩家 AI 各問 14 次，<a href="https://anangeo.com/articles/%E5%AE%A2%E4%BA%BA%E5%95%8F-chatgpt-%E6%9C%83%E4%B8%8D%E6%9C%83%E6%8E%A8%E8%96%A6%E6%88%91%E7%9A%84%E5%BA%97-%E7%94%A8-5-%E5%80%8B%E5%95%8F%E9%A1%8C%E8%87%AA%E5%B7%B1%E6%AA%A2%E6%9F%A5-9b73a0c0/" target="_blank" rel="noopener noreferrer">ChatGPT 提到 7 次，Gemini 是 0 次</a>。</p>
+          <p>光看 ChatGPT，也是一半有、一半沒有，只看一次不準。兩家也要分開看。</p>
+          <p>資料改好以後，每週同一天，用一樣的題目再問，<a href="https://anangeo.com/faq/" target="_blank" rel="noopener noreferrer">建議看 8～12 週</a>。會不會被推薦，沒有人能保證。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>網站點擊變多，是 AI 推薦來的嗎？</h2>
+          <p>光看數字分不出來。Google 有個給網站主人用的免費工具，叫 Search Console，<a href="https://support.google.com/webmasters/answer/7042828?hl=zh-Hant" target="_blank" rel="noopener noreferrer">裡面的「點擊」</a>，是有人在 Google 上點了你的網站；<a href="https://support.google.com/business/answer/9918094?hl=zh-Hant" target="_blank" rel="noopener noreferrer">商家檔案的「瀏覽次數」</a>，是有多少人看過你的店家檔案。兩個都不是在算 AI 有沒有推薦你。</p>
+        </article>
+
+        <article class="subpage-card">
+          <h2>做完先留著</h2>
+          <p>表格留著，下週才有得比。看不懂，把表格截圖傳到我的<a href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">官方 LINE @954pwtpz</a>，我幫你看。</p>
+          <p>——阿男</p>
+        </article>
+
+        <article class="subpage-card" id="faq">
+          <h2>常見問題</h2>
+          <h3>Q1：我用自己的手機問，AI 有推薦我，這樣算嗎？</h3>
+          <p>先當參考。它可能記得你以前聊過的事。開臨時聊天，不講店名，再問三次看看。</p>
+          <h3>Q2：一定要兩家 AI 都測嗎？</h3>
+          <p>建議至少兩家。同一題，兩家的答案可能差很多，只看一家容易誤會。先挑你的客人常用的。</p>
+          <h3>Q3：AI 講錯，我當場糾正它，這樣就好了嗎？</h3>
+          <p>還不夠。它在這個對話改口，別的客人問，不一定會跟著改。先看出處有沒有寫錯，有就改掉，再重新問。</p>
+        </article>
+
+        <div data-share-end></div>
+
+        <nav aria-label="延伸閱讀">
+          <h2 style="font-size:1.12rem;margin:0 0 12px;">延伸閱讀</h2>
+          <div class="related-guides-grid">
+            <a class="related-guide-link" href="/guides/ai-found-can-customers-book/">
+              <span class="mono">指南 16</span>
+              <strong>AI 找得到我的店，客人約得到嗎？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/how-long-does-geo-take/">
+              <span class="mono">指南 17</span>
+              <strong>做 GEO 多久看得出有沒有用？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/already-have-website-seo-need-geo/">
+              <span class="mono">指南 18</span>
+              <strong>我已經有官網、也做過 SEO，還要做 GEO 嗎？要另外開一個網站嗎？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/why-ai-misses-your-site/">
+              <span class="mono">指南 01</span>
+              <strong>為什麼有官網，AI 還是找不到你？</strong>
+            </a>
+            <a class="related-guide-link" href="/guides/why-chatgpt-not-showing-my-shop-price/">
+              <span class="mono">指南 13</span>
+              <strong>別家用 ChatGPT 搜得到價錢、地址、電話，我的店怎麼沒有？</strong>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">阿男 GEO 實戰工坊</strong>
+        <p class="footer-note">
+          幫店家檢查 AI 會不會推薦你，並一起修好。與創辦人的客製歌曲品牌
+          <a href="https://www.cccnan.art/work/" target="_blank" rel="noopener noreferrer">阿男音樂（cccnan.art）</a>分開營運。
+        </p>
+        <p class="footer-updated">官方 LINE：@954pwtpz</p>
+        <p class="footer-updated"><a href="https://line.me/R/ti/p/@954pwtpz" target="_blank" rel="noopener noreferrer">看到寫錯的地方，請用 LINE 告訴我</a></p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾連結">
+        <a href="/">首頁</a>
+        <a href="/faq/">常見問答</a>
+        <a href="/guides/why-ai-misses-your-site/">實戰教學</a>
+        <a href="/wallet/?from=footer#voucher" rel="nofollow">兌換體驗券</a>
+        <a href="/terms/">服務條款</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="footer-legal">最後更新：2027-01-01 ｜ <a href="/LICENSE" rel="license nofollow">開源授權</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      document.querySelectorAll("button[data-copy]").forEach(function (copy) {
+        copy.addEventListener("click", async function () {
+          var feedback = copy.parentElement.querySelector('[role="status"]');
+          try {
+            var items = document.querySelectorAll('[data-copy-text="' + copy.dataset.copy + '"]');
+            var lines = Array.from(items, function (item) {
+              if (item.tagName === "TABLE") {
+                return Array.from(item.rows, function (row) {
+                  return Array.from(row.cells, function (cell) { return cell.textContent; }).join("\t");
+                }).join("\n");
+              }
+              return item.textContent;
+            });
+            await navigator.clipboard.writeText(lines.join("\n"));
+            feedback.textContent = "已複製，可以貼上了。";
+          } catch {
+            feedback.textContent = "請選取上方的文字，手動複製。";
+          }
+        });
+      });
+      var btn = document.getElementById("nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+      }
+    })();
+  </script>
+  <script src="/share-panel.js" defer></script>
+  <script src="/announcements.js" defer></script>
+  <script src="/help-entry-geo.js" defer></script>
+</body>
+</html>
