@@ -4,7 +4,7 @@
  * 守門：
  * - /articles/<易讀 slug>/：canonical、og:url、Article JSON-LD（作者、發布日、修改日）、麵包屑、三題快答、免費健檢
  * - /articles/、/articles/page/N/、/articles/category/<分類>/：每頁 10 篇，可被搜尋引擎讀的網址
- * - 首頁只放最新 3 篇＋「看全部文章 →」
+ * - 首頁只放最新 3 篇＋「看實戰筆記 →」
  * - sitemap.xml、llms.txt、llms-full.txt、rss.xml 收錄每篇文章網址
  * - 舊網址（/articles/<relay id>/、標題改過的 slug）301 到正確網址；首頁 #relay-updates 錨點導到 /articles/
  * - relay 只回最新 50 篇：較舊的文章存在 D1，不會從網站消失；下架的文章會消失
@@ -283,7 +283,7 @@ test("文章列表 /articles/：每頁 10 篇、/articles/page/N/ 分頁、分�
   }
 });
 
-test("首頁瘦身：完整站 /all/ 只放最新 3 篇文章卡＋「看全部文章 →」", async () => {
+test("首頁瘦身：完整站 /all/ 只放最新 3 篇文章卡＋「看實戰筆記 →」", async () => {
   resetArticlesCache();
   const items = Array.from({ length: 8 }, (_, i) => makeItem(i + 1));
   const relay = installRelay(() => items);
@@ -297,7 +297,7 @@ test("首頁瘦身：完整站 /all/ 只放最新 3 篇文章卡＋「看全部�
       assert.ok(html.includes(`href="/articles/${encodeURIComponent(articleSlug(it))}/"`));
     }
     assert.ok(!html.includes(encodeURIComponent(articleSlug(order[3]))), "第 4 篇不在 /all/");
-    assert.match(html, /<a[^>]+href="\/articles\/"[^>]*>看全部文章 →<\/a>/);
+    assert.match(html, /<a[^>]+href="\/articles\/"[^>]*>看實戰筆記 →<\/a>/);
     assert.ok(!html.includes("data-relay-open"), "不再用彈窗整串閱讀");
   } finally {
     relay.restore();

@@ -599,7 +599,7 @@ export function renderHomeLatestSection(articles) {
     `        <div class="home-articles-grid">`,
     ...latest.map((a) => `          ${renderArticleCard(a, { headingTag: "h3", extraClass: "relay-update-card" })}`),
     `        </div>`,
-    `        <div class="home-articles-more"><a class="btn btn-secondary" href="/articles/">看全部文章 →</a></div>`,
+    `        <div class="home-articles-more"><a class="btn btn-secondary" href="/articles/">看實戰筆記 →</a></div>`,
     `      </div>`,
     `    </section>`,
   ].join("\n");
@@ -704,7 +704,7 @@ function renderArticlePage(article, all) {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "首頁", item: `${SITE_ORIGIN}/` },
-          { "@type": "ListItem", position: 2, name: "全部文章", item: `${SITE_ORIGIN}/articles/` },
+          { "@type": "ListItem", position: 2, name: "實戰筆記", item: `${SITE_ORIGIN}/articles/` },
           { "@type": "ListItem", position: 3, name: article.title, item: url },
         ],
       },
@@ -833,12 +833,9 @@ function renderListPage(all, categoryKey, page) {
   const pageSuffix = page > 1 ? `（第 ${page} 頁）` : "";
   const heading = cat ? `${cat.label}文章` : "實戰筆記";
   const title = `${heading}${pageSuffix}｜${SITE_NAME}`;
-  // 本次只改畫面與分享文案，保留既有 CollectionPage 的名稱和介紹。
-  const schemaDescription = cat
+  const description = cat
     ? `阿男 GEO 實戰工坊「${cat.label}」分類的實戰筆記，共 ${list.length} 篇${pageSuffix}，白話講解老闆做得到的做法。`
-    : `阿男 GEO 實戰工坊的全部實戰筆記，共 ${list.length} 篇${pageSuffix}：官網改造、Google 商家、AI 搜尋與實戰案例。`;
-
-  const description = cat ? schemaDescription : `阿男的實戰筆記${pageSuffix}，聊官網改造、Google 商家和 AI 搜尋。`;
+    : `阿男的實戰筆記${pageSuffix}，聊官網改造、Google 商家和 AI 搜尋。`;
 
   const counts = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.key, all.filter((a) => a.category === c.key).length]));
   const chips = [
@@ -856,7 +853,7 @@ function renderListPage(all, categoryKey, page) {
 
   const crumbs = [
     { "@type": "ListItem", position: 1, name: "首頁", item: `${SITE_ORIGIN}/` },
-    { "@type": "ListItem", position: 2, name: "全部文章", item: `${SITE_ORIGIN}/articles/` },
+    { "@type": "ListItem", position: 2, name: "實戰筆記", item: `${SITE_ORIGIN}/articles/` },
   ];
   if (cat) crumbs.push({ "@type": "ListItem", position: 3, name: cat.label, item: `${SITE_ORIGIN}/articles/category/${cat.key}/` });
 
@@ -867,8 +864,8 @@ function renderListPage(all, categoryKey, page) {
         "@type": "CollectionPage",
         "@id": `${canonical}#page`,
         url: canonical,
-        name: cat ? title : `全部文章${pageSuffix}｜${SITE_NAME}`,
-        description: schemaDescription,
+        name: title,
+        description,
         inLanguage: "zh-Hant",
         isPartOf: { "@type": "Blog", "@id": `${SITE_ORIGIN}/articles/#blog`, name: "阿男實戰筆記", url: `${SITE_ORIGIN}/articles/`, publisher: { "@id": `${SITE_ORIGIN}/#organization` } },
         breadcrumb: { "@id": `${canonical}#breadcrumb` },
@@ -1029,7 +1026,7 @@ export function injectArticlesIntoSitemap(xml, articles) {
 }
 
 export function injectArticlesIntoLlms(text, articles) {
-  const lines = ["", "## 實戰文章（每篇獨立網址）", `- 全部文章：${SITE_ORIGIN}/articles/`];
+  const lines = ["", "## 實戰文章（每篇獨立網址）", `- 實戰筆記：${SITE_ORIGIN}/articles/`];
   for (const a of articles) {
     const date = formatTaipeiDate(a.publishedAt);
     const cat = CATEGORY_BY_KEY[a.category]?.label || "實戰筆記";
@@ -1041,7 +1038,7 @@ export function injectArticlesIntoLlms(text, articles) {
 export function injectArticlesIntoLlmsFull(text, articles) {
   if (!articles.length) return null;
   const latestDate = formatTaipeiDate(articles[0].publishedAt);
-  const lines = ["", "## 9. 最新實戰文章（每篇獨立網址，自動同步）", `- **全部文章**：${SITE_ORIGIN}/articles/`];
+  const lines = ["", "## 9. 最新實戰文章（每篇獨立網址，自動同步）", `- **實戰筆記**：${SITE_ORIGIN}/articles/`];
   if (latestDate) lines.push(`- **最新同步日期**：${latestDate}`);
   for (const a of articles) {
     const date = formatTaipeiDate(a.publishedAt);
