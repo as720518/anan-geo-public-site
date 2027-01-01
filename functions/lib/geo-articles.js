@@ -733,7 +733,7 @@ function renderArticlePage(article, all) {
       <ol class="breadcrumb" aria-label="麵包屑導覽">
         <li><a href="/">首頁</a></li>
         <li class="breadcrumb-sep" aria-hidden="true">/</li>
-        <li><a href="/articles/">全部文章</a></li>
+        <li><a href="/articles/">實戰筆記</a></li>
         <li class="breadcrumb-sep" aria-hidden="true">/</li>
         <li aria-current="page">${escapeHtml(article.title)}</li>
       </ol>
@@ -782,7 +782,9 @@ ${related.map((a) => `          ${renderArticleCard(a, { headingTag: "h3" })}`).
 `
     : ""
 }
-      <p class="article-back"><a href="/articles/">← 回全部文章</a></p>
+      <nav class="article-back" aria-label="繼續閱讀">
+        <a href="/articles/">← 回實戰筆記</a>　<a href="/guides/">看實用文章 →</a>
+      </nav>
     </div>`;
 
   return renderShell({
@@ -829,11 +831,14 @@ function renderListPage(all, categoryKey, page) {
   const pageItems = list.slice((page - 1) * ARTICLES_PER_PAGE, page * ARTICLES_PER_PAGE);
   const canonical = `${SITE_ORIGIN}${pagePath(categoryKey, page)}`;
   const pageSuffix = page > 1 ? `（第 ${page} 頁）` : "";
-  const heading = cat ? `${cat.label}文章` : "全部文章";
+  const heading = cat ? `${cat.label}文章` : "實戰筆記";
   const title = `${heading}${pageSuffix}｜${SITE_NAME}`;
-  const description = cat
+  // 本次只改畫面與分享文案，保留既有 CollectionPage 的名稱和介紹。
+  const schemaDescription = cat
     ? `阿男 GEO 實戰工坊「${cat.label}」分類的實戰筆記，共 ${list.length} 篇${pageSuffix}，白話講解老闆做得到的做法。`
     : `阿男 GEO 實戰工坊的全部實戰筆記，共 ${list.length} 篇${pageSuffix}：官網改造、Google 商家、AI 搜尋與實戰案例。`;
+
+  const description = cat ? schemaDescription : `阿男的實戰筆記${pageSuffix}，聊官網改造、Google 商家和 AI 搜尋。`;
 
   const counts = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.key, all.filter((a) => a.category === c.key).length]));
   const chips = [
@@ -862,8 +867,8 @@ function renderListPage(all, categoryKey, page) {
         "@type": "CollectionPage",
         "@id": `${canonical}#page`,
         url: canonical,
-        name: title,
-        description,
+        name: cat ? title : `全部文章${pageSuffix}｜${SITE_NAME}`,
+        description: schemaDescription,
         inLanguage: "zh-Hant",
         isPartOf: { "@type": "Blog", "@id": `${SITE_ORIGIN}/articles/#blog`, name: "阿男實戰筆記", url: `${SITE_ORIGIN}/articles/`, publisher: { "@id": `${SITE_ORIGIN}/#organization` } },
         breadcrumb: { "@id": `${canonical}#breadcrumb` },
@@ -882,21 +887,24 @@ function renderListPage(all, categoryKey, page) {
   };
 
   const crumbHtml = cat
-    ? `<li><a href="/">首頁</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="/articles/">全部文章</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">${escapeHtml(cat.label)}</li>`
-    : `<li><a href="/">首頁</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">全部文章</li>`;
+    ? `<li><a href="/">首頁</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="/articles/">實戰筆記</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">${escapeHtml(cat.label)}</li>`
+    : `<li><a href="/">首頁</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">實戰筆記</li>`;
 
   const body = `    <div class="container articles-container">
       <ol class="breadcrumb" aria-label="麵包屑導覽">${crumbHtml}</ol>
       <header class="articles-head">
-        <p class="eyebrow">EDITORIAL JOURNAL・阿男實戰筆記</p>
+        <p class="eyebrow">EDITORIAL JOURNAL</p>
         <h1>${escapeHtml(heading)}${escapeHtml(pageSuffix)}</h1>
-        <p class="section-lede">阿男在發文幫手同步發布的實戰筆記，依分類挑你想看的。每頁 ${ARTICLES_PER_PAGE} 篇，舊文都還在。</p>
+        <p class="subpage-lead">筆記按日期排，想查 AI 為什麼報錯價錢，可以到實用文章按問題找。</p>
+        <a class="btn btn-secondary" href="/guides/">看實用文章 →</a>
       </header>
       <nav class="articles-filter" aria-label="文章分類">${chips}</nav>
 ${
   pageItems.length
     ? `      <div class="articles-grid">\n${pageItems.map((a) => `        ${renderArticleCard(a)}`).join("\n")}\n      </div>`
-    : `      <p class="articles-empty">這個分類還沒有文章，先看看<a href="/articles/">全部文章</a>。</p>`
+    : all.length
+      ? `      <p class="articles-empty">這個分類還沒有筆記，可以看看<a href="/articles/">其他分類的筆記</a>。</p>`
+      : `      <p class="articles-empty">目前沒有筆記可以顯示，晚點再來看看。</p>`
 }
       ${renderPagination(categoryKey, page, totalPages)}
       <div class="article-cta articles-list-cta">
@@ -914,11 +922,11 @@ function renderNotFound() {
         <h1>找不到這篇文章</h1>
         <p class="section-lede">文章可能已經下架或網址打錯了。</p>
       </header>
-      <p><a class="btn btn-primary" href="/articles/">看全部文章 →</a></p>
+      <p><a class="btn btn-primary" href="/articles/">看實戰筆記 →</a> <a class="btn btn-secondary" href="/guides/">看實用文章 →</a></p>
     </div>`;
   return renderShell({
     title: `找不到這篇文章｜${SITE_NAME}`,
-    description: "找不到這篇文章，請回全部文章列表。",
+    description: "找不到這篇文章，可以看實戰筆記或實用文章。",
     canonical: `${SITE_ORIGIN}/articles/`,
     jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "找不到這篇文章" },
     body,
