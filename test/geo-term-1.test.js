@@ -18,6 +18,7 @@ const definitions = [
 for (const [where, text] of definitions) {
   test(where + " 先問有沒有提到、講得對不對，再說整理資料", () => {
     assert.doesNotMatch(text, /生成式引擎最佳化|@graph|索引指引|信源工程/);
+    assert.doesNotMatch(text, /(?<![A-Za-z0-9_])AI(?![A-Za-z0-9_])|人工智慧|優惠|折扣|限時/);
     assert.match(text, /^客人問[^。？]+答案裡有沒有你/);
     assert.match(text, /講得對不對|有沒有講對/);
     assert.match(text, /GEO 就是查清楚這兩件事，[^。]*資料整理好。/);
