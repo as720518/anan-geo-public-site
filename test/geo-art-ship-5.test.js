@@ -66,14 +66,16 @@ for (const [i, [slug, label, group, prior, textHash, sourceHash, title, desc]] o
     const section = read("guides/index.html").split('aria-labelledby="' + group + '"')[1].split("</section>")[0];
     const headline = page(slug).match(/<h1>(.*?)<\/h1>/)[1];
     assert.ok(section.includes('<a href="' + path + '">' + headline + '</a>') && section.includes("<p>" + desc + "</p>"));
-    assert.ok(read("llms.txt").includes(title + "](" + url + "): " + desc));
-    assert.ok(read("llms-full.txt").includes(url + "\n- 介紹：" + desc));
+    // Q8 及方案頁代名詞限制，入門篇教學卡與純文字索引摘錄原稿首段。
+    const excerpt = group === "ai" ? "客人問 ChatGPT、Gemini「附近哪家好」，答案裡有沒有你、講得對不對？GEO 就是查清楚這兩件事，把資料整理好。" : desc;
+    assert.ok(read("llms.txt").includes(title + "](" + url + "): " + excerpt));
+    assert.ok(read("llms-full.txt").includes(url + "\n- 介紹：" + excerpt));
     assert.equal(JSON.parse(read("ai/summary.json")).pages.filter(p => p.url === url && p.path === path && p.title === title).length, 1);
     const all = read("all/index.html"), id = "g" + (19 + i);
     assert.equal(all.match(/data-guide-article="/g).length, 21);
     assert.ok(all.includes("全部 21 篇") && all.includes('data-guide="' + id + '"'));
     const card = all.split('data-guide-article="' + id + '"')[1].split("</article>")[0];
-    assert.ok(card.includes('href="' + path + '"') && card.includes(desc));
+    assert.ok(card.includes('href="' + path + '"') && card.includes(excerpt));
     assert.match(read("llms.txt"), /全站 21 篇/);
     assert.match(read("llms-full.txt"), /二十一篇實戰教學/);
     for (const other of [...guides.map(g => g[0]), ...prior.map(n => old[n])]) {
