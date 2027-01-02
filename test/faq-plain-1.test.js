@@ -18,6 +18,7 @@ test("Q01 題目不變，白話回答兩到四句，和 FAQPage 逐字一致", (
   assert.equal(questions[0].name, title);
   assert.equal(questions[0].acceptedAnswer.text, answer.replace(/<[^>]*>/g, ""));
   assert.doesNotMatch(answer, /@graph|生成式引擎|索引指引/);
+  assert.doesNotMatch(answer, /(?<![A-Za-z0-9_])AI(?![A-Za-z0-9_])|人工智慧|優惠|折扣|限時/);
   assert.match(answer, /^(?:[^。！？]+[。！？]){2,4}$/);
 });
 
