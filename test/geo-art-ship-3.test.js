@@ -62,8 +62,8 @@ for (const [i, [slug, contact, prior, textHash, sourceHash, title, desc]] of gui
     assert.ok(read("llms-full.txt").includes(url + "\n- 介紹：" + excerpt));
     assert.equal(JSON.parse(read("ai/summary.json")).pages.filter(p => p.url === url && p.path === path && p.title === title).length, 1);
     const all = read("all/index.html"), id = "g" + (12 + i);
-    assert.equal(all.match(/data-guide-article="/g).length, 18);
-    assert.ok(all.includes("全部 18 篇") && all.includes('data-guide="' + id + '"'));
+    assert.equal(all.match(/data-guide-article="/g).length, 21);
+    assert.ok(all.includes("全部 21 篇") && all.includes('data-guide="' + id + '"'));
     assert.ok(all.split('data-guide-article="' + id + '"')[1].split("</article>")[0].includes('href="' + path + '"'));
     for (const other of [...guides.map(g => g[0]), ...prior.map(n => old[n])]) {
       if (other === slug) continue;

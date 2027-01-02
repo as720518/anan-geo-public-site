@@ -39,7 +39,7 @@ test("站點索引、指南篩選、兩篇延伸閱讀雙向互連", () => {
   }
   assert.equal(JSON.parse(read("/ai/summary.json")).pages.filter(p => p.url === url && p.path === path).length, 1);
   const all = read("/all/index.html");
-  assert.ok(all.includes('data-guide="g8"') && all.includes("全部 18 篇"));
+  assert.ok(all.includes('data-guide="g8"') && all.includes("全部 21 篇"));
   assert.ok(all.match(/data-guide-article="g8"[\s\S]*?<\/article>/)[0].includes('href="' + path + '"'));
   for (const slug of related) {
     assert.ok(page().includes('href="/guides/' + slug + '/"'));

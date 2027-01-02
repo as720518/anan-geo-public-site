@@ -62,12 +62,12 @@ for (const [i, [slug, indexTitle, prior, textHash, sourceHash, title, desc, exce
     assert.ok(read("llms-full.txt").includes(url + "\n- 介紹：" + excerpt));
     assert.equal(JSON.parse(read("ai/summary.json")).pages.filter(p => p.url === url && p.path === path && p.title === indexTitle).length, 1);
     const all = read("all/index.html"), id = "g" + (15 + i);
-    assert.equal(all.match(/data-guide-article="/g).length, 18);
-    assert.ok(all.includes("全部 18 篇") && all.includes('data-guide="' + id + '"'));
+    assert.equal(all.match(/data-guide-article="/g).length, 21);
+    assert.ok(all.includes("全部 21 篇") && all.includes('data-guide="' + id + '"'));
     const card = all.split('data-guide-article="' + id + '"')[1].split("</article>")[0];
     assert.ok(card.includes('href="' + path + '"') && card.includes(excerpt));
-    assert.match(read("llms.txt"), /全站 18 篇/);
-    assert.match(read("llms-full.txt"), /十八篇實戰教學/);
+    assert.match(read("llms.txt"), /全站 21 篇/);
+    assert.match(read("llms-full.txt"), /二十一篇實戰教學/);
     for (const other of [...guides.map(g => g[0]), ...prior.map(n => old[n])]) {
       if (other === slug) continue;
       assert.ok(related(page(slug)).includes('href="/guides/' + other + '/"'));

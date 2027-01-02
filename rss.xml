@@ -5,8 +5,32 @@
     <link>https://anangeo.com/</link>
     <description>以 1,298 筆跨引擎實測原答、GeoLook (MIT) 延伸體檢與透明工程證據為核心的繁體中文生成式引擎最佳化（GEO）公開知識庫。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:00:00 +0000</lastBuildDate>
     <atom:link href="https://anangeo.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>GEO 是什麼？跟我開店有什麼關係？</title>
+      <link>https://anangeo.com/guides/what-is-geo-for-small-shops/</link>
+      <guid isPermaLink="true">https://anangeo.com/guides/what-is-geo-for-small-shops/</guid>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 +0000</pubDate>
+      <description>GEO 就是查清楚客人問 AI 時，你的店在不在答案裡、講得對不對。用一間修車店當例子，講它在做什麼、做不到什麼，哪些店可以先不做。</description>
+    </item>
+
+    <item>
+      <title>臉書叫我花錢推廣，要投嗎？GEO 能取代嗎？</title>
+      <link>https://anangeo.com/guides/facebook-boost-post-or-geo/</link>
+      <guid isPermaLink="true">https://anangeo.com/guides/facebook-boost-post-or-geo/</guid>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 +0000</pubDate>
+      <description>廣告和 GEO 差在哪、加強推廣按鈕和廣告管理員怎麼選，按之前先確認五件事。想試投，有一張先寫好花多少、哪天停的紙條。</description>
+    </item>
+
+    <item>
+      <title>免費工具這麼多，小店做網站還要花錢嗎？</title>
+      <link>https://anangeo.com/guides/free-website-or-hire-someone/</link>
+      <guid isPermaLink="true">https://anangeo.com/guides/free-website-or-hire-someone/</guid>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 +0000</pubDate>
+      <description>免費的可以做到哪裡、有哪些限制，哪些一定會花錢。自己做、先不做、請人做，三種情況分開看，附上線前後要檢查的六件事。</description>
+    </item>
 
     <item>
       <title>過年休幾天？Google、LINE 營業時間改哪裡</title>

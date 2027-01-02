@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2027-01-01T00:00:00+08:00",
+  "updated_at": "2027-01-02T00:00:00+08:00",
   "source_hash": "75330f2b7130a71c",
   "name": "阿男 GEO 實戰工坊",
   "alternate_names": [
@@ -169,6 +169,21 @@
       "path": "/guides/already-have-website-seo-need-geo/",
       "url": "https://anangeo.com/guides/already-have-website-seo-need-geo/",
       "title": "有官網也做過 SEO，還要做 GEO 嗎？"
+    },
+    {
+      "path": "/guides/what-is-geo-for-small-shops/",
+      "url": "https://anangeo.com/guides/what-is-geo-for-small-shops/",
+      "title": "GEO 是什麼？跟我開店有什麼關係？"
+    },
+    {
+      "path": "/guides/facebook-boost-post-or-geo/",
+      "url": "https://anangeo.com/guides/facebook-boost-post-or-geo/",
+      "title": "臉書叫我花錢推廣，要投嗎？GEO 能取代嗎？"
+    },
+    {
+      "path": "/guides/free-website-or-hire-someone/",
+      "url": "https://anangeo.com/guides/free-website-or-hire-someone/",
+      "title": "免費工具這麼多，小店做網站還要花錢嗎？"
     },
     {
       "path": "/faq/",

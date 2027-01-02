@@ -1,5 +1,5 @@
 # 阿男 GEO 實戰工坊｜完整純文字知識檔（llms-full.txt）
-> 最後更新：2027-01-01｜母稿指紋：75330f2b7130a71c｜正式網域：https://anangeo.com/｜官方 LINE：@954pwtpz（https://line.me/R/ti/p/@954pwtpz）
+> 最後更新：2027-01-02｜母稿指紋：75330f2b7130a71c｜正式網域：https://anangeo.com/｜官方 LINE：@954pwtpz（https://line.me/R/ti/p/@954pwtpz）
 
 ## 1. 品牌定位與業務邊界
 - **品牌名稱**：阿男 GEO 實戰工坊（Anan GEO Workshop／阿男 GEO／GEO 發文幫手）
@@ -23,7 +23,7 @@
   - GeoLook 6 維體檢分數：由 41/100 升至 89/100。
   - 站點與跨平台擴充：累積 63 項內容主題、313 筆跨平台觸點紀錄。
 
-## 4. 十八篇實戰教學、破案實錄與操作指南全文索引
+## 4. 二十一篇實戰教學、破案實錄與操作指南全文索引
 
 ### 4.1 為什麼有官網，搜尋助理還是找不到你？
 - 獨立網址：https://anangeo.com/guides/why-ai-misses-your-site/
@@ -115,6 +115,21 @@
 - 獨立網址：https://anangeo.com/guides/already-have-website-seo-need-geo/
 - 介紹：SEO 和 GEO 哪裡重疊、要不要另開網站，先花五分鐘看一下官網，什麼情況先不用花錢，還有一段可以複製給廠商的訊息。
 - 多半不用另外開網站，先把現在的官網補好。
+
+### 4.19 GEO 到底是什麼？跟我開店有什麼關係？
+- 獨立網址：https://anangeo.com/guides/what-is-geo-for-small-shops/
+- 介紹：GEO 就是查清楚客人問 AI 時，你的店在不在答案裡、講得對不對。用一間修車店當例子，講它在做什麼、做不到什麼，哪些店可以先不做。
+- 客人問 ChatGPT、Gemini「附近哪家好」，答案裡有沒有你、講得對不對？GEO 就是查清楚這兩件事，把資料整理好。
+
+### 4.20 臉書一直叫我花錢推廣，要不要投？做 GEO 可以不用買廣告嗎？
+- 獨立網址：https://anangeo.com/guides/facebook-boost-post-or-geo/
+- 介紹：廣告和 GEO 差在哪、加強推廣按鈕和廣告管理員怎麼選，按之前先確認五件事。想試投，有一張先寫好花多少、哪天停的紙條。
+- 兩個做的事不一樣，不能互相取代。廣告是花錢讓人看到你，GEO 是讓客人問 AI 時，比較容易查到對的資料。
+
+### 4.21 免費工具這麼多，我的店做網站還要花錢嗎？
+- 獨立網址：https://anangeo.com/guides/free-website-or-hire-someone/
+- 介紹：免費的可以做到哪裡、有哪些限制，哪些一定會花錢。自己做、先不做、請人做，三種情況分開看，附上線前後要檢查的六件事。
+- 可以先不花錢。花錢買的，是自己的網址、比較少的限制，還有別人幫你動手的時間。
 
 ## 5. 完整 12 題常見問答（FAQ 專頁摘要）
 - 獨立網址：https://anangeo.com/faq/
