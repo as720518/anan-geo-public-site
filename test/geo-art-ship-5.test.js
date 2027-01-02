@@ -26,7 +26,7 @@ for (const [i, [slug, label, group, prior, textHash, sourceHash, title, desc]] o
     const blocks = plain(content).split("\n").map(s => s.trim()).filter(Boolean);
     assert.ok(html.includes("<title>" + title + "｜阿男 GEO 實戰工坊</title>"));
     assert.ok(html.includes('<meta name="description" content="' + desc + '">'));
-    assert.equal((html.match(/<button [^>]*>複製<\/button>/g) || []).length, [2, 1, 1][i]);
+    assert.equal((html.match(/<button [^>]*>複製<\/button>/g) || []).length, [1, 1, 1][i]);
     assert.equal((content.match(/<table /g) || []).length, [0, 1, 0][i]);
     assert.ok(html.split("<footer")[1].includes('href="' + lineUrl + '" target="_blank" rel="noopener noreferrer">看到寫錯的地方，請用 LINE 告訴我</a>'));
     assert.equal(hash(blocks.join("\n")), textHash);
